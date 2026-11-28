@@ -202,6 +202,12 @@ edit. Tree-specific rules go BELOW this block, never inside it.
        (the claims hook's own id, `<session_id>.main` in the main thread;
        per-tree lock, stale break once and logged, leftover index.lock
        cleared safely, staged paths claimed by another live agent refused).
+       The message goes in a file unique to the agent
+       (`commitmsg-<session_id>.<agent_id>-<task>.txt`, never a shared
+       name), written fresh in its own call and read back - its first line
+       and `git diff --cached --stat` - right before `git commit -F <file>`.
+       Why: sub-agents of one session share a scratchpad, and a shared
+       message file put one agent's commit under another's message.
     b. `fleet_claims.py hook` (PreToolUse) claims each file an agent edits and
        denies another live agent's edit, redirect or `git add` of it, and a
        bare commit, push or whole suite; SubagentStop releases the claims.
@@ -343,8 +349,6 @@ or write verbose output to a file. Operator directive, 2026-09-06.
 - **Do NOT poll a background task in a loop of one-line turns.** Each poll is a whole turn;
   supervise a long run per FLEET item 12, saying nothing between its bounded slices.
 
-Why: `docs/history_notes.md`, "From section 2.3".
-
 ### 2.3.1 The session checklist, and caveman-ultra as the default - filed 2026-10-02 by operator directive
 
 **Every session is caveman-ultra.** The main session stays CLEAR for operator use: prose
@@ -393,8 +397,6 @@ Owned here (CS-814), the same echo rule one domain over:
     renders it leaks them. No hook, gate, test assertion or error path echoes an
     environment value - name a variable, never its value. Debug dumps, `env` and
     `set -x` traces, exception context and assertion rendering all count as echo paths.
-
-Rule 4 has a mechanism, not just a preference behind it: `CONVENTIONS.md` section 10.
 
 ---
 
@@ -463,15 +465,12 @@ justification is recorded.
   criteria. **The agent that produced a thing never grades it.** **THE CANDIDATE IS FROZEN
   BEFORE DISPATCH** - pin it at a SHA or a worktree, as read-only adversaries already are,
   and witness it with `tools/freeze_witness.py`.
-  Rationale: `docs/history_notes.md`, the CS-1290 relocation.
 - **Self-adversarial.** Findings and done-claims get an independent pass whose job is to
   REFUTE them, defaulting to refuted when uncertain.
 
 The only exception is genuinely trivial work: a one-line cosmetic edit, a doc typo, a
 single string, a conversational answer. Substance decides, not file count. A one-file
 engine change is substantive; a five-file rename is not.
-
-Supporting facts are owned by `CONVENTIONS.md` sections 5.1 to 5.3.
 
 Work-item states, one per item, one file each: OPEN in `ROADMAP.md`, ASPIRATIONAL in
 `BACKLOG.md`, GATED in `docs/GATED.md`, CLOSED in `docs/LEDGER.md` plus a Settled line
@@ -594,8 +593,7 @@ MAIN note stands in), then recorded as an ADR in `docs/adr/`.
   save itself, or extraction from the shipped assets - are cleaner. The official wiki's
   licence conflicts with `LICENSE` (`docs/LEDGER.md`, CS-485). Reading it and citing a URL is CLEARED and carries no obligation. *Do not re-pitch:*
   lifting a node dataset, a table or a data dump from any wiki or community source; nor an
-  automated poller against the wiki, which its platform terms appear to forbid. Why "it is
-  official" does not change this: `docs/history_notes.md`, the kit v23 relocation.
+  automated poller against the wiki, which its platform terms appear to forbid.
   *Reversed by:* a named source whose licence CLEARS the `CONVENTIONS.md` section 14
   gate in `THIRD_PARTY.md`, plus an operator ADR - never the CC BY-NC-SA wiki under
   `LICENSE`.
@@ -615,8 +613,7 @@ MAIN note stands in), then recorded as an ADR in `docs/adr/`.
   of real game data. *Do not re-pitch:* checking in a trimmed real docs file or a trimmed
   real save "just for tests". The rule suite must run on a machine with no game installed.
   *Reversed by:* an operator ADR.
-- **Product before process - filed 2026-10-03 by operator directive.** The measurement
-  behind it: `docs/history_notes.md`, the kit v23 relocation. No NEW tooling,
+- **Product before process - filed 2026-10-03 by operator directive.** No NEW tooling,
   guard, CI, citation or provenance item is opened unless it blocks a product item or
   turns a suite red; such findings go to `BACKLOG.md`. The next work is CS-400, then the
   Phase 5 advisor. An adversary loop on low-risk hardening stops by cost against risk and

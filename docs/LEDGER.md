@@ -75,6 +75,23 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1447 - CLOSED: fleet kit v33 adopted - note_pause epoch, commit message file rule, inbox forbids_reply, E: root sidecar paths, AL chart slot, identity guard trigger filter
+Verification: `ops/fleet_kit/MANIFEST.json` sha256 c096f7b0c015792cd32a9ec7acb815b84293bdeef152d0c3b0fb45304c9d5129,
+version 33, its 25 files re-hashed equal to MAIN's 2026-11-27 16:18 ORDER note section 1;
+`tests/test_fleet_kit.py::test_fleet_kit_conformance` and that file's KIT_VERSION 33 and hash pins;
+`.github/workflows/fleet-identity-guard.yml` hashing equal to `ops/fleet_kit/fleet_identity_guard.yml`
+(`tests/test_fleet_kit.py::test_the_identity_guard_workflow_is_a_byte_copy_of_the_kit_template`).
+SCOPE. Adopts MAIN ORDER 2026-11-27-1618 FLEET-KIT v33 (cumulative over v32) sections 3, 4 and 5 as the one commit
+"chore(kit): adopt fleet kit v33"; G3-FIX (GitHub protection) is a separate act and is NOT part of this entry.
+FLEET-COMMON block re-embedded (item 16a: the agent-unique commit message file rule); conformance() == []. To hold
+`CLAUDE.md` under its 40 KB budget six passages moved, not deleted, to `docs/history_notes.md`, "The kit v33
+relocation". `tests/test_fleet_kit.py` carries the version and the changed digests; `tests/test_exception_rendering.py`
+re-pinned by `tools/repin_kit.py`. No local commit message file addendum existed to retire. The waited-on item of MAIN
+2145 section 5 - the lane worktree fallback that never makes a NEW `<drive>/<code>-worktrees` at a drive root, and the
+`child_env(code=...)` TEMP, TMP and FLEET_SCRATCH variables - now ships in kit v33 (E-ROOT-KIT K1 and K2). Board: this
+tree stays OPTED OUT. Item id: CS-1447, the next free id after CS-1446 across `ROADMAP.md`, `BACKLOG.md`,
+`docs/GATED.md`, this file and `CS-NEXT-SESSION.txt`.
+
 ### 2026-11-25 - CS-1413 - NOT A COMPLETION RECORD. NOTHING CLOSED. CS-1413 STAYS OPEN: the WAVE STATE stanza and its rule line written by the session 163 /done, and that ritual's steps 0 to 6
 Verification: `CS-NEXT-SESSION.txt` (the eight-line stanza directly under its next-action heading and the one "- WAVE
 STATE:" line in its BRIEF RULES AND TRAPS block), plus

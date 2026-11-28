@@ -2360,6 +2360,27 @@ STILL OWED: the rest of the real-world comparison re-read, an adjudicator on the
 
 ADJUDICATED 2026-11-13 by the session 156 adjudicator on 7b090f80: LAND; factual cap clause ratified under rules 7 and 8; owed library comparison is BACKLOG CS-1388.
 
+## The kit v33 relocation - relocated from `CLAUDE.md` 2026-11-28 by the kit v33 adoption
+
+Moved when the FLEET-KIT version 33 common block (+416 B, the item 16a commit message file
+rule) took `CLAUDE.md` past its 40 KB budget; relocated, not deleted (`CLAUDE.md` section 4).
+No rule changed.
+
+From section 3, after rule 13: rule 4 has a mechanism, not just a preference behind it -
+`CONVENTIONS.md` section 10.
+
+From section 2.3: why the output constraints exist is in this file, "From section 2.3".
+
+From section 5: the self-adjudicating bullet's rationale lives in this file, the CS-1290
+relocation; the supporting facts it leans on are `CONVENTIONS.md` sections 5.1 to 5.3.
+
+From section 7's "No lifted datasets" entry: why "it is official" does not change the
+verdict is in this file, the kit v23 relocation.
+
+From section 7's "Product before process" entry: the measurement behind it is in this
+file, the kit v23 relocation.
+
+
 ## The kit v32 relocation - relocated from `CLAUDE.md` 2026-11-17 by the kit v32 adoption
 
 Moved when the FLEET-KIT version 32 common block (+457 B, items 17 and 18) took `CLAUDE.md`
