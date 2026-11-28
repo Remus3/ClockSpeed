@@ -9587,6 +9587,17 @@ grant reaches it and no tracked test can pin it. Also unmeasured: whether a work
 lane session gates against its own tree.
 
 
+## Session 161 - archived 2026-11-28 from `WAKEUP_NOTES.md`, verbatim
+
+## Session 161 - 2026-11-25 - wave 0 run to its exit and wave 1 group 1 begun: CS-1408, CS-1416 and CS-1401 closed, THE PLAN's rows filed as CS-1409 to CS-1440, CS-1366's read FAIL
+
+- Shipped: CS-1408 (the game build re-pinned to CL-520140), CS-1416 (ADR numbers by one writer, OPERATIONS 10.9) and CS-1401 (the advice list served domain-interleaved, visible cards first) closed; THE PLAN's rows filed as CS-1409 to CS-1440 in the phase 7, phase 5 and phase 6 batches, 60 rows staged unfiled; U-158's citation line; the wave 0 exit record. Detail in docs/LEDGER.md.
+- In flight: nothing dirty. The next merger unit is U-138.5, then U-138.6 and the wave 1 group 1 order the hand-off lists. CS-1366's closing read FAILED (31 gated exit-nonzero rows after the window opened have no failing-id log), so its window restarts; the earliest next read is 2026-11-26 15:29 local. CS-1334 is blocked twice: free RAM 23.0 to 23.3 of 31.62 GB against the 24 GB gate, and U-152 (CS-1418) not landed. The queue stop file was removed at this /done; no lane runs.
+- Decisions: no ADR. Fences in the hand-off's SESSION 161 block: U-052 and U-145 not filed; staging under a leaf budget follows wave order, staged rows recorded in the batch record; filed acceptance respells a line-number citation as "path line N"; tracked text cites no unpublished SHA; a closed item's leaf section is deleted when its LEDGER record carries it; CS-1401 serves visible cards first, then hidden; D51's wording governs over spec clause 6.
+- Surprises: U-151's entry check failed (U-157 clauses 1 to 5 not met), so U-151 was filed as CS-1419 carrying U-157's clauses as 13 to 21. Free RAM stayed under the CS-1334 gate after the operator freed RAM and two orphaned browser trees were closed. No spike contradicted BOOTSTRAP.md.
+- Failed paths: a U-138 batch gate without tests/test_citation_guard_shapes.py, which let a red reach a pre-push and blocked one push; one interleave over all cards for CS-1401 (rejected for visible first, then hidden).
+- Next action: read the remote ref against this HEAD by full SHA, CI for that SHA and this ritual's timing record; then THE PLAN's wave 1 group 1 from U-138.5.
+
 ## Session 160 - archived 2026-11-25 from `WAKEUP_NOTES.md`, verbatim
 
 ## Session 160 - 2026-11-19 - THE PLAN adopted and wave 0's W0a run to completion; the session 159 push landed and CS-1404 closed
