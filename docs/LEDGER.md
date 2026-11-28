@@ -75,6 +75,15 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1413 - NOT A COMPLETION RECORD. NOTHING CLOSED. Session 164's first record: the entry reconcile, the hand-off refit, and the CS-1413, CS-1447 and CS-1366 rulings
+Verification: `CS-NEXT-SESSION.txt` read by the frozen CS-1413 checker (stanza_check.py, sidecar Scratch folder s163/cs1413, its sha256 in the 2026-11-25 CS-1413 record) and by `tools/sha_citation_gate.py`; the reports cs1413_s4.md and cs1366_read.md in the sidecar Scratch folder s164. This record closes nothing, so no test names one.
+IN FLIGHT: the session-start stanza named no branch; the kept ref whose name starts worktree-agent-adae holds no work past the CS-1414 landing, so the tree reads none in flight.
+HAND-OFF: at the session-start HEAD `CS-NEXT-SESSION.txt` was 25399 bytes and failed the checker's room check, and `tools/sha_citation_gate.py` failed on its line 270 (an agent id and an unpublished commit); refitted this session, read back at 24969 bytes, the checker 19/19 with room ok, the gate rc 0.
+INCIDENT: the CS-1413 adjudicator ran a stray `git checkout 829fe5dc --` that detached the main checkout's HEAD; it restored HEAD to main itself and read back the session-start HEAD, a clean tree and no content change.
+CLOSE RULING, CS-1413 (a distinct adjudicator): NOT CLOSED. Clauses 1-4 and 9 MET (9 under G7, per commit). Clause 5 UNMET: IN FLIGHT names no branch, and this record is the clause 5 reconcile. Clause 7 UNMET (pre-empted): no WAVE W1 END record yet. The close waits on the WAVE W1 END record plus a re-grade by a distinct adjudicator.
+GATE, CS-1447 (a distinct adjudicator): MET. The 7 reds are env-only: the system ruff 0.17.3, found first by ruff_command()'s which("ruff"), is outside pyproject's <0.16 pin; with .venv/Scripts first on PATH and CLOCKSPEED_PYTHON set, the named files pass (the counts: the kit v33 adoption commit's message). Rejected: editing the frozen tools/precommit_gate.py (no code broken); widening the ruff pin (pyproject forbids it without a re-measure). Final check: the gated whole-suite push run.
+CLOSING READ, CS-1366: NOT CLOSED; the window restarts, anchored 7 days after the workdir-race fix lands on origin/main. The deciding row is the 11-28 05:00 gated run: `tests/save/test_workdir.py::test_many_threads_copying_one_save_all_succeed`, a WorkDirError from copy_for_read's shared-destination rename running out of _replace_with_retry's roughly 0.75 s budget - a product defect, being fixed under its own new item. Rows 11-24 23:29, 23:35 and 11-25 00:02 have only transcripts, which are not logs kept at the time (the 11-14 ruling).
+
 ### 2026-11-28 - CS-1447 - CLOSED: fleet kit v33 adopted - note_pause epoch, commit message file rule, inbox forbids_reply, E: root sidecar paths, AL chart slot, identity guard trigger filter
 Verification: `ops/fleet_kit/MANIFEST.json` sha256 c096f7b0c015792cd32a9ec7acb815b84293bdeef152d0c3b0fb45304c9d5129,
 version 33, its 25 files re-hashed equal to MAIN's 2026-11-27 16:18 ORDER note section 1;
