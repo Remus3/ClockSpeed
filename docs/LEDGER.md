@@ -75,6 +75,9 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1231 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. CS-1231 gate-before-lift NOT MET at kit v33 (third miss after v20.1 and v32); stays OPEN on HOLD; BACKLOG kit-runbook trigger not fired (its second half, CS-1231 unblocks, is false) - ruled by a distinct adjudicator, s164; split of the v33 commit not required (none of its files is a gate record)
+Verification: `THIRD_PARTY.md`, the fleet-kit rows and their gate-date column, unchanged by the kit v33 adoption commit (it adds no kit file; v32 likewise added rows only for its new files); the 2026-10-23 CS-1231 DECISION RECORD below, its REMAINING clause; `BACKLOG.md`, the kit runbook row. This record closes nothing, so no test names one.
+
 ### 2026-11-28 - CS-1448 - CLOSED: copy_for_read survives a held shared destination name - renames serialized in one process, a name held past the retry budget falls back to a per-copy name
 Verification: `tests/save/test_workdir.py::test_a_destination_held_past_the_retry_budget_does_not_fail_the_copy`,
 with `test_a_copy_that_took_its_own_name_is_owned_by_discard_and_purge`,
