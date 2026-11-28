@@ -652,6 +652,10 @@ EXCLUDED: Final = "EXCLUDED"
 NOT_IN_ANNEX: Final = "NOT_IN_ANNEX"
 UNRECORDED: Final = "UNRECORDED"
 
+#: `items` is not a list of 1 to GAP_SCOPE_CAP ids; and a second gap scope on a wave.
+BAD_ITEM_COUNT: Final = "BAD_ITEM_COUNT"
+DUPLICATE_WAVE: Final = "DUPLICATE_WAVE"
+
 #: Introduces each member line inside a gap scope's single-string description.
 MEMBER_SEPARATOR: Final = " | "
 
@@ -691,17 +695,22 @@ def gap_scope_faults(
 
     Returns:
         ``(scope name, fault)`` pairs in declaration order, fault one of
-        OVER_CEILING, ANCHORED, EXCLUDED, NOT_IN_ANNEX or UNRECORDED; empty when
-        every gap scope is well formed. A scope with no ``wave`` key is not a gap
-        scope and is not graded.
+        BAD_ITEM_COUNT (``items`` empty or not a list), OVER_CEILING (above the
+        cap in force), ANCHORED, EXCLUDED, NOT_IN_ANNEX, UNRECORDED (a member with
+        no line that is exactly the form) or DUPLICATE_WAVE (the wave of an earlier
+        gap scope); empty when every gap scope is well formed. A scope with no
+        ``wave`` key is not a gap scope and is not graded.
     """
     faults: list[tuple[str, str]] = []
+    seen_waves: set[str] = set()
     for name, body in declarations.items():
         if "wave" not in body:
             continue
         wave = str(body["wave"])
         raw_items = body.get("items")
         items = [str(item) for item in raw_items] if isinstance(raw_items, list) else []
+        if not items:
+            faults.append((name, BAD_ITEM_COUNT))
         if len(items) > GAP_SCOPE_CAP:
             faults.append((name, OVER_CEILING))
         if body.get("anchor_phase"):
@@ -714,10 +723,15 @@ def gap_scope_faults(
             faults.append((name, NOT_IN_ANNEX))
         segments = str(body.get("description", "")).split(MEMBER_SEPARATOR)
         if not all(
-            any(re.match(rf"{re.escape(item)}: {_MEMBER_FORM}", segment) for segment in segments)
+            any(
+                re.fullmatch(rf"{re.escape(item)}: {_MEMBER_FORM}", segment) for segment in segments
+            )
             for item in items
         ):
             faults.append((name, UNRECORDED))
+        if wave in seen_waves:
+            faults.append((name, DUPLICATE_WAVE))
+        seen_waves.add(wave)
     return tuple(faults)
 
 
@@ -844,6 +858,75 @@ def test_a_member_line_with_zero_checks_is_unrecorded() -> None:
         clean = declarations["gap-w6"]
         clean["description"] = str(clean["description"]).replace("checks 3", f"checks {count}")
         assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (("gap-w6", UNRECORDED),)
+
+
+def test_an_items_value_that_is_not_one_to_the_cap_ids_in_a_list_is_reported() -> None:
+    """An empty list and a non-list `items` are BAD_ITEM_COUNT, not silence.
+
+    Clause 1 requires 1 to 4 ids. `all([])` is true, so an empty enumeration used
+    to satisfy the UNRECORDED arm by having nothing to record.
+    """
+    for bad in ([], "CS-9001", None, {"CS-9001": 1}):
+        declarations = _planted_gap_declarations()
+        clean = declarations["gap-w6"]
+        clean["items"] = bad
+        assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (
+            ("gap-w6", BAD_ITEM_COUNT),
+        ), f"items={bad!r}"
+
+
+def test_one_and_two_items_in_a_list_are_not_a_count_fault() -> None:
+    """CONTROL for the arm above: a valid 1-item and 2-item scope reports nothing."""
+    declarations = _planted_gap_declarations()
+    two = declarations["gap-w5"]
+    two["description"] = MEMBER_SEPARATOR.join(
+        [
+            "A planted gap scope.",
+            *(
+                f"{m}: checks 3; frozen no; display no; dependency no; adr no; shared paths 0"
+                for m in ("CS-9021", "CS-9022")
+            ),
+        ]
+    )
+    assert gap_scope_faults({"gap-w6": declarations["gap-w6"], "gap-w5": two}, _PLANTED_ANNEX) == ()
+
+
+def test_two_gap_scopes_on_one_wave_are_reported_on_the_later_one() -> None:
+    """At most one gap scope per wave: the second declaration is DUPLICATE_WAVE."""
+    declarations = _planted_gap_declarations()
+    first = declarations["gap-w6"]
+    second = dict(first)
+    assert gap_scope_faults({"gap-w6": first, "gap-w6-again": second}, _PLANTED_ANNEX) == (
+        ("gap-w6-again", NOT_IN_ANNEX),
+        ("gap-w6-again", DUPLICATE_WAVE),
+    )
+    annex = _PLANTED_ANNEX + "\n| W6 | W6-L02 | gap-w6-again |"
+    assert gap_scope_faults({"gap-w6": first, "gap-w6-again": second}, annex) == (
+        ("gap-w6-again", DUPLICATE_WAVE),
+    )
+
+
+def test_distinct_waves_are_not_a_duplicate() -> None:
+    """CONTROL for the arm above: the planted set has six waves and no duplicate."""
+    faults = gap_scope_faults(_planted_gap_declarations(), _PLANTED_ANNEX)
+    assert (DUPLICATE_WAVE not in {fault for _name, fault in faults}) is True
+
+
+def test_text_after_shared_paths_zero_on_a_member_line_is_unrecorded() -> None:
+    """The member form is anchored: the segment ends at `shared paths 0`.
+
+    The acceptance gives the line as `<id>: checks <n>; ...; shared paths 0` and
+    allows nothing after it, so trailing text (`shared paths 0 plus a caveat`,
+    `shared paths 0; frozen yes`) is not the form. A prefix match let a line carry
+    a contradiction after the five answers.
+    """
+    for tail in (" plus a caveat", "; frozen yes", "5", "."):
+        declarations = _planted_gap_declarations()
+        clean = declarations["gap-w6"]
+        clean["description"] = str(clean["description"]) + tail
+        assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (("gap-w6", UNRECORDED),), (
+            tail
+        )
 
 
 def test_a_member_line_is_found_by_its_id_as_a_whole_token_before_the_colon() -> None:
