@@ -630,12 +630,20 @@ def test_the_declared_scopes_all_validate_against_the_live_roadmap(repo_root: Pa
 # ---------------------------------------------------------------------------
 
 #: The ceiling on a gap scope's size. The cap in force is 2; it rises toward
-#: this only after an exit record shows a 2-row scope cleared in full, and that
-#: is graded by the adjudicator, not by this constant.
+#: this only after an exit record shows a 2-row scope cleared in full; the
+#: condition is graded by the adjudicator, the cap below is what is enforced.
 GAP_SCOPE_CEILING: Final = 4
+
+#: The cap in force. Raised toward the ceiling only on the condition the
+#: `test_the_cap_in_force_is_two_and_the_ceiling_is_a_separate_constant`
+#: docstring states.
+GAP_SCOPE_CAP: Final = 2
 
 #: The ceiling as ruled, written a second time so the first cannot move alone.
 _RULED_CEILING: Final = 4
+
+#: The cap in force, written a second time for the same reason.
+_RULED_CAP: Final = 2
 
 #: The five faults `gap_scope_faults` names.
 OVER_CEILING: Final = "OVER_CEILING"
@@ -650,7 +658,7 @@ MEMBER_SEPARATOR: Final = " | "
 #: What follows `<id>: ` on a member line. `checks <n>` is the clause count of
 #: the row's acceptance; the five fields after it are the eligibility answers.
 _MEMBER_FORM: Final = (
-    "checks [0-9]+; frozen no; display no; dependency no; adr no; shared paths 0(?![0-9])"
+    "checks [1-9][0-9]*; frozen no; display no; dependency no; adr no; shared paths 0(?![0-9])"
 )
 
 
@@ -694,7 +702,7 @@ def gap_scope_faults(
         wave = str(body["wave"])
         raw_items = body.get("items")
         items = [str(item) for item in raw_items] if isinstance(raw_items, list) else []
-        if len(items) > GAP_SCOPE_CEILING:
+        if len(items) > GAP_SCOPE_CAP:
             faults.append((name, OVER_CEILING))
         if body.get("anchor_phase"):
             faults.append((name, ANCHORED))
@@ -799,6 +807,43 @@ def test_a_member_line_that_denies_the_form_is_unrecorded() -> None:
     clean = declarations["gap-w6"]
     clean["description"] = str(clean["description"]).replace("frozen no", "frozen yes")
     assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (("gap-w6", UNRECORDED),)
+
+
+def test_the_cap_in_force_is_two_and_the_ceiling_is_a_separate_constant() -> None:
+    """A three-item gap scope is over the cap in force although under the ceiling.
+
+    The cap is 2 until a U-140 exit record shows a gap launched after CS-1417
+    landed whose driver run exited 0 having completed every cycle of a 2-row
+    scope with `commit.advanced` true on each row and each landing passed the
+    entry rule's grading. Only then may `GAP_SCOPE_CAP` be raised, never past
+    `GAP_SCOPE_CEILING`; the record is gitignored, so no arm can read it and the
+    adjudicator grades the condition.
+    """
+    assert GAP_SCOPE_CAP == _RULED_CAP
+    assert GAP_SCOPE_CAP <= GAP_SCOPE_CEILING
+    declarations = _planted_gap_declarations()
+    three = declarations["gap-w6"]
+    members = ["CS-9001", "CS-9002", "CS-9003"]
+    three["items"] = members
+    three["description"] = MEMBER_SEPARATOR.join(
+        [
+            "A planted gap scope.",
+            *(
+                f"{m}: checks 3; frozen no; display no; dependency no; adr no; shared paths 0"
+                for m in members
+            ),
+        ]
+    )
+    assert gap_scope_faults({"gap-w6": three}, _PLANTED_ANNEX) == (("gap-w6", OVER_CEILING),)
+
+
+def test_a_member_line_with_zero_checks_is_unrecorded() -> None:
+    """A row whose acceptance has no clause is not checkable: `checks 0`, `checks 05` fail."""
+    for count in ("0", "05"):
+        declarations = _planted_gap_declarations()
+        clean = declarations["gap-w6"]
+        clean["description"] = str(clean["description"]).replace("checks 3", f"checks {count}")
+        assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (("gap-w6", UNRECORDED),)
 
 
 def test_a_member_line_is_found_by_its_id_as_a_whole_token_before_the_colon() -> None:
