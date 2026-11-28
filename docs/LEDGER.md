@@ -75,6 +75,36 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1448 - CLOSED: copy_for_read survives a held shared destination name - renames serialized in one process, a name held past the retry budget falls back to a per-copy name
+Verification: `tests/save/test_workdir.py::test_a_destination_held_past_the_retry_budget_does_not_fail_the_copy`,
+with `test_a_copy_that_took_its_own_name_is_owned_by_discard_and_purge`,
+`test_renames_into_the_work_directory_never_overlap_in_one_process` and
+`test_a_work_directory_created_by_a_concurrent_copy_is_not_an_error` in the same file, each red before the fix;
+`clockspeed/save/workdir.py` (`_replace_with_retry`, `_make_dir`, `_PUBLISH_LOCK`). The file run through the suite
+gate after the landing: every test passed.
+SCOPE. The product defect the session 164 CS-1366 closing read named: every copy of one save renamed onto one shared
+name, `<stem>.copy.sav`, through `_replace_with_retry`, whose fixed budget (5 attempts, about 0.75 s of backoff) a
+Windows hold on that name could outlast, so `copy_for_read` raised WorkDirError for a caller that had done nothing
+wrong (the 2026-11-28 05:00 gated run, `tests/save/test_workdir.py::test_many_threads_copying_one_save_all_succeed`).
+It did not reproduce live in 8 to 32 thread stress runs, so the site is proved by the deterministic seam tests above.
+`_make_dir` also accepts a directory a racing copy created first.
+CLAIM, as the adversary required (verdict SURVIVES WITH FIXES, the fixes to wording): the change removes in-process
+contention on the shared `<stem>.copy.sav` name (renames serialized under `_PUBLISH_LOCK`) and bounds the remaining
+cliff: a destination held past the retry budget falls back to a per-copy `<stem>.<token>.copy.sav`; both names carry
+COPY_SUFFIX, so `discard_copy` and `purge_work_dir` own either.
+RESIDUAL: the per-copy fallback name keeps the same 5-try budget, which only an outside process (a scanner or a reader
+holding that one name) can exhaust; then `copy_for_read` still raises WorkDirError. The sibling fixed-budget retry
+sites are filed in `BACKLOG.md`, to re-check if ever multi-threaded.
+PIN REPAIR: the fix moved the line that the pinned line-number pointer into `clockspeed/save/workdir.py` in
+`docs/item_notes/phase4-followups-850.md` froze, reddening
+`tests/test_docs_citations.py::test_every_live_pin_anchors_a_line_that_is_still_there`; the leaf took the symbol
+form `clockspeed/save/workdir.py::_save_files` (the function whose `_listing_problem` call the pointer named when
+written), its pin left `tests/test_citation_tables.py`, and FORGIVEN_LINE_POINTER_CEILING fell by one.
+Item id: CS-1448, the next free id after CS-1447 across `ROADMAP.md`, `BACKLOG.md`, `docs/GATED.md`, this file and
+`CS-NEXT-SESSION.txt`; filed and closed in session 164, so it holds no ROADMAP line. The CS-1366 7-day window is
+anchored at the push to origin/main that carries this fix (`docs/item_notes/phase7.md`, its CS-1366 section). Not
+pushed.
+
 ### 2026-11-28 - CS-1415 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. CS-1415-FILL: CS-1151's fill row moves to W73-G2-S1, and a clause 7 amendment pins CS-807.1 and CS-852.1 by a closed list
 Verification: `docs/item_notes/wave-plan.md` (the CS-1151 row now at W73-G2-S1 with chain cell `H011 20/20`, the
 H011 pos of every writer between its old and new place re-counted down one, nothing else changed) and

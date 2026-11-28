@@ -1142,7 +1142,6 @@ UNVERIFIED_LINE_POINTERS: Final[Mapping[tuple[str, str, int], str]] = {
     ("docs/LEDGER.md", "tools/edit_lint_check.py", 82): "c52969cc5a4b",
     ("docs/LEDGER.md", "tools/edit_lint_check.py", 113): "a7515962ef0b",
     ("docs/item_notes/phase4-followups-850.md", "clockspeed/data/locate.py", 39): "0d5e3276442e",
-    ("docs/item_notes/phase4-followups-850.md", "clockspeed/save/workdir.py", 688): "e2d30d6ce513",
     (
         "docs/item_notes/phase4-followups-850.md",
         "tests/save/test_value_anchoring.py",
@@ -1481,7 +1480,15 @@ UNVERIFIED_LINE_POINTERS: Final[Mapping[tuple[str, str, int], str]] = {
 #: moved from an unexamined pin to an adjudicated MOVED with a live target - the
 #: CS-910 case, budget-neutral. No digest was re-cut: a pin already shown to follow
 #: the rot is not re-armed to follow it again.
-FORGIVEN_LINE_POINTER_CEILING: Final = 73
+#:
+#: LOWERED TO 72 BY THE CS-1448 PIN REPAIR, FOR A SYMBOL FORM. CS-1448 grew the
+#: rename path in `clockspeed/save/workdir.py`, and the one pinned site there drifted:
+#: its frozen line, a docstring line of `_save_files`, now sits further down. When the
+#: phase-4 followups leaf cited it, the line was the `_listing_problem` call that hands
+#: the caught OSError to a helper inside `_save_files`, so the leaf took the symbol form
+#: `clockspeed/save/workdir.py::_save_files` outright and the forgiveness leaves the
+#: books, the CS-454.1 route. No digest was re-cut.
+FORGIVEN_LINE_POINTER_CEILING: Final = 72
 
 
 #: R2's live membership, DISCLOSED. Every entry is a citation at a path this

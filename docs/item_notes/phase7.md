@@ -907,6 +907,7 @@ failure with no fix: `tests/save/test_workdir.py::test_many_threads_copying_one_
 from the shared-destination rename running out of its retry budget), a product defect fixed under its own new item.
 Earliest next closing read: 7 days after that fix lands on origin/main, provided every later exit-nonzero row cites
 failing ids from a log kept at the time.
+ANCHOR: that fix is CS-1448 (`docs/LEDGER.md`); the 7 days run from the push to origin/main that carries it.
 
 ## CS-1409
 
