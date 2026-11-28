@@ -75,6 +75,126 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1418 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. U-152: one batched operator ask in the hand-off, A2 in its asking form, and the mapping published for the wave annex
+Verification: `CS-NEXT-SESSION.txt` (the block led by ONE BATCHED, the last lines of THE SINGLE NEXT ACTION step 1,
+after READS (d), and the OPERATOR block's OWED NOW line), this record; `tests/test_done_ritual_arms.py`,
+`tests/test_dated_headings.py` and `tests/test_ledger_entry_shape.py` (clause 10). This record closes nothing, so no
+test names one. CS-1418 is LANDED NOT CLOSED: its close is the merger's close step, after a distinct adjudicator grades
+clauses 1 to 10 at the commit carrying this record.
+SCOPE. U-152, applied by the session 164 /done after U-151.2 and U-157 in that order (the CS-1419 records below), the
+byte ceiling measured after each: 24491, 24678, 24915 bytes, under 25000. The block and the pointer were written by the
+/done's one sub-agent, the sole writer of the hand-off (FLEET item 5).
+CLAUSES 1 AND 3, the asking form: the 2026-11-19 CS-913 PREP RECORD (CS-913.1) reads back in this file (the pin file
+path, its masked content form and the corpus-distinction comparison built and graded synthetically), so A2 is the one
+line "A2 one progressed non-dev save into corpus: CS-913; else BLOCKED." and nothing else in the block differs from
+clause 1. The block measures 449 bytes with its three-space indent and final newline; the two-part ask it replaced
+(READS (d)'s, from its words ONE BATCHED to its end) measured 203 bytes collapsed, so the block adds 246, inside D109's
+250; on the file, with the OPERATOR line's new wording, U-152 added 237 bytes.
+With whitespace collapsed the phrase ONE BATCHED OPERATOR ASK appears once.
+CLAUSE 2: A1 is D84, OV is D110 directly after A1, A2 is D41, A3 is D85, A5 is D50; the label A4 is not used.
+CLAUSE 4: the OPERATOR block reads "OWED NOW: the batched ask (NEXT ACTION 1): A1, OV, A2, A3, A5." and keeps
+the CS-1207 sentence word for word; `grep -c "optional Node ADR" CS-NEXT-SESSION.txt` prints 0.
+CLAUSES 5 TO 7: inside the block `grep -ci "confirm\|reply\|type "` prints 0; the CS-1334 item keeps "Never shrink the
+Sandbox or the gate" and the MemoryInMB 20480 figure; the block names none of the excluded lines; `grep -ci "EULA"`
+and `grep -c "waits on the operator"` each print 0 over the hand-off.
+CLAUSE 8, THE PLAN: present on the operator's Desktop and read read-only, its sha256 equal to the hand-off's pin; Part
+1 holds one operator-ask section, "The single operator ask", whose D110 row carries the required wording.
+CLAUSE 9, MAPPING published for the wave annex (U-138 writes it; this unit does not): A1 frees CS-1334 and CS-1349's
+walk clause; OV frees the overlay spike's shown-window readings (U-010) and gate OV; A2 frees CS-913 and, through
+it, CS-600's close; A3 frees CS-1362 (CS-G11); A5 frees the bearing clause of the siting card (CS-1243).
+CLAUSE 10: the size and the guards are the gates of the CS-1419 U-151.2 record below, run on this commit's tree; the
+U-151 clause 9 id diff, re-run by its distinct reader on the final text, is quoted there.
+
+### 2026-11-28 - CS-1419 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. U-157 (clauses 13 to 21): the three Dependabot states read back, dependabot.yml decided NOT ADDED, and the identity-guard required check as found after G3-FIX
+Verification: `BACKLOG.md` (the session 128 residual bullet's "decided NOT ADDED" sentence), `CS-NEXT-SESSION.txt`
+(READS (d)'s open-alert count read), this record; `tests/test_ledger_entry_shape.py`, `tests/test_dated_headings.py`
+and `tests/test_docs_citations.py` (clause 21). This record closes nothing, so no test names one.
+READ BACK 2026-11-28 16:40 local, count and status only, through `gh api` on the repository's own settings:
+vulnerability-alerts status 204; automated-security-fixes enabled false, paused false; open Dependabot alerts 0.
+THE THREE STATES, each read back on that date: (a) vulnerability alerts ON; (b) automated security fixes found
+"enabled false, paused false" and LEFT AS FOUND, because MAIN ORDER 2026-11-16-1947 G5 orders the found state left and
+quoted; (c) version updates: no `dependabot.yml` (`git ls-files .github/dependabot.yml` prints nothing).
+STATE (c): its reason, each version bump would be process work with no product block (D83, the Settled product before
+process); its owner, `BACKLOG.md`, the session 128 residual line on MAIN's 2026-10-05 supply-chain ORDER; its
+reverser, that line's own TRIGGER. This discharges the "revisit after kit v32" deferral of the 2026-11-16 20:37 ANSWER.
+G3, CLAUSE 17, AS FOUND: the clause was written when the `fleet-identity-guard` required status check was UNAPPLIED by
+adjudication (branch protection without required status checks, admin enforcement on, MAIN's note forbidding a touch
+of admin enforcement) and MAIN had been asked twice (the 2026-11-17 05:02 and 07:04 ANSWERs), never to be asked again.
+The tree wins (CLAUDE.md section 8): MAIN's kit v33 ORDER 2026-11-27-1618 then ordered G3-FIX item 1, applied in
+session 164 before this unit (the CS-1447 addendum): protection reads enforce_admins false and required contexts
+[fleet-identity-guard], strict false, read back on this record's date. This unit changed no protection setting; step e
+(the next push accepted, the guard green on its head) is owed to the next batched ANSWER.
+CLAUSE 18, FLEET item 17 ("Dependabot alerts and security updates stay on") against found state (b): NOT decided
+locally and NOT sent as a question; D83 rules it kit text, not an open local or MAIN question, and the found state was
+quoted to MAIN in the 07:04 ANSWER as G5 ordered. No remote setting was changed; this unit edits nothing under
+`ops/fleet_kit/` and nothing in the FLEET-COMMON block of `CLAUDE.md`.
+CLAUSES 19 AND 20: no outbound note authored and nothing added to the owed ANSWER by this unit; no
+.github/dependabot.yml, no workflow file changed. CLAUSE 13's standing negative (the phrase that blurs the three
+states) prints 0 in docs/LEDGER.md, BACKLOG.md and the hand-off. CLAUSE 16: the hand-off text added is the Parts text
+exactly, 180 bytes (187 with its space and rewrap, at most 200). CLAUSE 21: the gates of the record below.
+
+### 2026-11-28 - CS-1419 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. U-151.2: the hand-off rewrite by the session 164 /done, its id diff, and that ritual's steps 0 to 6
+Verification: `CS-NEXT-SESSION.txt` (SESSION: 165), this record; `tests/test_done_ritual_arms.py`,
+`tests/test_dated_headings.py`, `tests/test_tier1_budget.py` and `tests/test_ledger_entry_shape.py` (clause 8). This
+record closes nothing, so no test names one. CS-1419 is LANDED NOT CLOSED: U-157's clauses landed with it (the record
+above), and its CLOSED record is the merger's close step after a distinct adjudicator grades clauses 1 to 21.
+WORKSHEET at the /done's starting HEAD (the hand-off as the CS-1417 landing left it, 24479 bytes; the worksheet and the
+before list are in the sidecar Scratch folder s164/done): 1 UNMET (R1 and the KIT line named v32 and CS-1403 against
+the MANIFEST's version 33) and now MET, both naming v33 and CS-1447, the tree's adoption record (the tree wins over the
+clause's CS-1403; the v31 grep 0); 2 UNMET (NEW IDS named CS-1441, the allocator reads CS-1448) and now MET; 3 MET,
+with the 2026-11-27-1618 ORDER and the 2026-11-27-2239 FIX added; 4 UNMET (the 2026-11-27 23:00 ANSWER, in the
+outbound delivery record with no outbox copy, was missing from SENT) and now MET; 5 MET on the CS-1231 half, which now
+reads NOT MET at v20.1, at v32 and at v33 and waits on a kit newer than v33 (collapsed "newer than v31" 0 and "UNREAD
+at v31" 0); the two WAITING ON entries the clause adds are superseded by the tree and left out: G3 was applied by
+G3-FIX item 1, and the drive-root kit fix shipped in v33; the CS-815 item and the HOLD list are unchanged; 6 MET
+(CS-1361 and CS-1390 rode the 2026-11-28 15:55 ANSWER; no v31 push-result phrase); the OWED line carries G3-FIX item 1
+step e; 7 MET (the board grep 0, the drive-root grep 0, the C13 line names the sidecar folder); 8 MET on this commit's
+tree (GATES below); 10 MET (`git ls-files docs/handoff-archive` prints nothing; no S0 RULING 3; no block relocated;
+lines tightened in place under D80: the header, NAMES, NEXT ACTION 1 to 7, PLAN STATE, the SESSIONS block, OPEN ITEMS
+1, 3 and 11, RESIDUALS, TIMING, the SESSION 159, 161, 163 and 164 decision lines, BRIEF RULES' read-first line and THE
+CHANNEL; the 156 D2, 156 D7, 157 D2 and 157 D7 lines are unchanged, gist and Rev kept); 11 MET since session 162
+(`grep -c CS-1403 WAKEUP_NOTES.md` prints 1); 12 MET: after the last order the starting hand-off lists, the inbox holds
+only the 2026-11-27-2239 FIX (answered 2026-11-27 23:00; THE ORDERS and SENT lines changed for it) and the
+2026-11-27-1618 ORDER (kit v33, answered 2026-11-28 04:47 and 15:55).
+CLAUSE 9, THE ID DIFF, run by a distinct reader that did not write the rewrite (a read-only verifier agent; its
+report iddiff_report.txt in the sidecar Scratch folder s164/done), quoted: "Distinct CS- tokens: BEFORE has 98 and
+AFTER has 102." "Dropped (in BEFORE, not in AFTER): none". "Added (in AFTER, not in
+BEFORE): CS-1204, CS-1243.4, CS-1448, CS-936.1". "VERDICT: CONFIRMED (no IDs dropped)".
+BYTES: 24491 after U-151.2 (its 24500 target), 24678 after U-157, 24915 after U-152; under 25000. WAVE STATE stanza
+re-derived from the tree: LANDED NOT CLOSED gains CS-1418 and keeps CS-1419; IN FLIGHT none (`git branch --list`
+prints four item-named branches, cs1384-table-route, cs1397-on-1374, cs807-attribute-half and lane0-cs1361, each a kept
+ref of an earlier session, none in flight); the pinned stanza checker (sidecar Scratch s163/cs1413) prints checks
+19/19 ok. THE LANES block is byte-unchanged from the CS-1417 landing.
+THE RITUAL'S STEPS 0 TO 6: start 2026-11-28 16:32:23 local. Step 0: the CS-700 window CLOSED (two SHAs on the parents
+line; HEAD's own diff lists no historical citation file); `git status` clean; this session's two outbox notes (04:47
+and 15:55) are in the delivery record; the 2026-11-27 23:00 ANSWER is in the delivery record with no outbox copy; the
+outbound cap log has no 04:47 row. Closed this session: CS-1447, CS-1448, CS-1415, CS-1417; tier 2. Step 1, from the
+repo root on the .venv interpreter: `python -m mypy` exit 1, 2 errors in 1 file, both in arms CS-1417 added to
+tests/ops/test_lane_scope.py, fixed by two annotations in their own commit (subject "test(CS-1417): annotate two
+planted arms so the bare mypy gate passes"), then exit 0, no issues in 492 source files; `python -m ruff check .`
+exit 0; `python -m ruff format --check .` exit 0, 475 files already formatted; `python -m pytest tests/save tests/ops
+tests/test_fleet_kit.py tests/test_exception_rendering.py tests/test_citation_tables.py -q -n 4` exit 0, 3046 passed,
+1 skipped (the skip reason is not printed under -q); after the fix, tests/ops/test_lane_scope.py and
+tests/test_mypy_gate.py exit 0, 105 passed, 4 skipped. No whole suite in step 1: the one gated whole suite is this
+ritual's push. Step 4: the session 161 wake-up entry relocated verbatim to docs/history_notes.md in its own commit,
+the session 164 entry added. Step 6: the board is opted out (FLEET 18); four session worktrees removed with `git
+worktree remove`, two by ancestry and two whose every commit's patch-id is on main, branches kept; `fleet_done.py
+reap --apply` then printed "reap applied: 0 removed, 1 kept, 0 listed" (lane-0 kept). The stuck python of 2026-11-24
+read GONE (no python process started that day). Progress scripts in the shared scratchpad take unique, task-named
+names: a generic prog.py clobbered two progress files in session 164.
+GATES on this commit's tree (step 5 and clauses 8, 10 and 21 here, CS-1418 clause 10), from the repo root on the .venv
+interpreter, no whole suite: tools/drift_guard.py exit 0, 11 guards, 11 PASS, VERDICT CLEAN; tools/doc_budget.py exit
+0, VERDICT PASS, 43 measured, 0 over budget; tools/sha_citation_gate.py exit 0, PASS; tools/memory_sync.py exit 0 (the
+held frontmatter residual, 156 D8, reported; no memory leaf changed); pytest over tests/test_done_ritual_arms.py,
+tests/test_dated_headings.py, tests/test_tier1_budget.py, tests/test_ledger_entry_shape.py,
+tests/test_docs_citations.py, tests/test_citation_tables.py, tests/data/test_item_notes_index.py,
+tests/test_doc_budget.py, tests/test_doc_sweep.py, tests/test_citation_guard_shapes.py and
+tests/test_sha_citation_gate.py with -q -n 4, exit 0, 1352 passed; `fleet_done.py archive --auto` printed "archive
+skipped" (24915 B under its threshold); the board render exit 0, a no-op (opted out). Greps on the hand-off: the v31,
+stale-id, board, drive-root, "optional Node ADR", "waits on the operator", EULA and headroom counts each 0; collapsed,
+"newer than v31" 0, "UNREAD at v31" 0, "at v32" 1, ONE BATCHED OPERATOR ASK 1; Dependabot 1. The push of this batch
+is the ritual's one gated whole suite; its result is not recorded here (done.md step 8).
+
 ### 2026-11-28 - CS-1417 - CLOSED: the lane between sessions - gap scopes graded against the wave annex under a cap of 2, OPERATIONS 10.8's launch, entry and fast-forward rule, and THE LANES block PLANNED with no figure
 Verification: `tests/ops/test_lane_scope.py` (`gap_scope_faults`, `GAP_SCOPE_CAP`, `GAP_SCOPE_CEILING`;
 `test_control_a_gap_scope_fault_of_each_class_is_reported`,

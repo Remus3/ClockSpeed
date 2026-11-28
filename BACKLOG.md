@@ -429,7 +429,9 @@ Ideas only, from an untracked external survey; nothing lifted. The product direc
   no CI requirements file, no `codeql.yml`, no fuzzing ruled-out record, `SECURITY.md` without
   the advisories-page link, and no Scorecard before/after ever run (token permissions already
   met) - held here by `CLAUDE.md` section 7 "Product before process", which no MAIN note
-  reverses - TRIGGER: one of them blocks a product item or turns a suite red, or the
+  reverses - `dependabot.yml` was decided NOT ADDED (the Dependabot decision record in
+  `docs/LEDGER.md`): alerts stay on and each session's first act counts them; reversed by this
+  line's TRIGGER. - TRIGGER: one of them blocks a product item or turns a suite red, or the
   operator's own words.
 
 ## Session 129 residuals - filed 2026-10-08 under product before process
