@@ -1,6 +1,6 @@
 CLOCKSPEED - NEXT SESSION CONTINUATION PROMPT
 Written by the session 163 /done, 2026-11-25 (CS-1410, CS-1261 closed; the merger track halted at CS-1415); session
-164 updated items 2 and 5 and KIT v33. Every item not acted on is carried, verbatim or tighter (full wording: THE 162
+164 updated items 2, 3 and 5 and KIT v33. Every item not acted on is carried, verbatim or tighter (full wording: THE 162
 BASE, then THE 161 BASE). The operator starts with "continue".
 
 SESSION: 164
@@ -33,7 +33,7 @@ WAVE STATE - a hint; ROADMAP.md, docs/LEDGER.md and git by content win; record a
 WAVE: W1
 PHASE: entry
 LANDED NOT CLOSED: CS-1409, CS-1411, CS-1412, CS-1413, CS-1414, CS-1419, CS-454
-IN FLIGHT: CS-1415 on its kept builder branch, nothing committed
+IN FLIGHT: none
 PUSH: pending
 LANE: none
 NEXT WAVE: W2
@@ -55,9 +55,9 @@ NEXT WAVE: W2
    /done), for CS-1334; optional: an operator Node ADR unblocks CS-1362 (CS-G11).
 2. CS-1413: S4 ran in session 164; the close ruled NOT CLOSED (clauses 5 and 7 UNMET; its LEDGER record). It waits
    on the WAVE W1 END record plus a re-grade by a distinct adjudicator.
-3. THE TRACK (S163-R7, verbatim):
-- U-144 CS-1415 IN FLIGHT (s163 G7 STOP; ruling S163-R7): clause 7 fails on the filed annex - fill rows W10-G3-S2 CS-1151, W50-G3-S2 CS-807.1, W62-G3-S2 CS-852.1 precede ready, file-disjoint product rows; nothing written. FIRST track act of session 164: a read-only planner drafts a re-placement of those three fill rows only (no product row moves, P4F-7), a distinct adjudicator rules it, the filing writer lands it in docs/item_notes/wave-plan.md as its own commit (H011/H031 chain pos re-counted), then CS-1415 resumes at its Parts step 3 under G1-G15 plus R7's two CHECK corrections (filing-group rows excluded; an unresolved dependency key is unmet). No clean slot: that adjudicator rules a clause 7 amendment instead.
-- U-147 CS-1417 WAITS for CS-1415 to land (THE PLAN line 4091, serial track); then U-151.2 (CS-1419 part 2) with U-157, and U-152 (CS-1418), inside a /done, then CS-1366's read; U-046's landing into CS-1427 follows the overflow at the wave 1 landing (THE PLAN line 4387).
+3. THE TRACK (S163-R7; session 164 closed CS-1415):
+- U-144 CS-1415 CLOSED in session 164 (its LEDGER record, which carries the G8 sentence OWED to the next OPERATIONS 10.8 writer, CS-1417).
+- U-147 CS-1417 NEXT, unblocked by CS-1415's close (THE PLAN line 4091, serial track); then U-151.2 (CS-1419 part 2) with U-157, and U-152 (CS-1418), inside a /done, then CS-1366's read; U-046's landing into CS-1427 follows the overflow at the wave 1 landing (THE PLAN line 4387).
    OWED at the W1 end ("WAVE W1 END", G6): CS-1411 clauses 7 (value) and 10; CS-1414 clauses 6, 7's census run and
    8. TRIM OWED: the /done applying U-151.2 trims to its 24500 target on D80's route (U-157 200 and U-152 250 follow).
    Builders: none owed (CS-454.2 is CS-454's next part); B stays 2; U-046's read-only research agent may run any

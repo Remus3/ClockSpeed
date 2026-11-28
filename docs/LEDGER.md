@@ -75,6 +75,129 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1415 - CLOSED: the wave annex carries a `track` column - the open save-reader and echo-guard follow-ups ordered by ordinal, each row routed product, lane or fill, with no reserved slot
+Verification: `docs/item_notes/wave-plan.md` (the `track` column after `chain` in the header, the separator and every
+row, and the last bullet of its Pointers block, which names this record as the owner of the cell grammar and the route
+rule once the item is closed); `tests/data/test_item_notes_index.py`, `tests/test_doc_budget.py` and
+`tools/drift_guard.py` (clause 10). The CHECK is untracked by design (clause 10): annex_check.py track, with
+track_check.py, in the sidecar Scratch folder s164/cs1415; its green run is green2.log there, rc 0, verdict PASS. No
+new test: a docs unit whose clause 10 forbids a tracked CHECK.
+SCOPE. Plan key U-144, wave W0b merger track, annex row W0b-M13; class process, lane flag false (serial merger track,
+main checkout, a shared annex file); depends on CS-1412 and CS-1414, both landed. One part:
+`docs/item_notes/wave-plan.md` only, its own commit on main under the subject "docs(CS-1415): add the SR track column
+to the wave annex" - resolve it with `git log main --fixed-strings --grep` on that subject. It resumed at its Parts
+step 3 in session 164 under the gap rulings G1-G15 (adj-gaps.txt, sidecar Scratch folder s163/cs1415), ruling
+S163-R7's two CHECK corrections and the CS-1415-FILL amendment. RED FIRST at the base: c1 `SR rows 0`, c2
+`open members with an untagged row 30`, verdict FAIL clauses 1, 2, 3, 4, 5, 8 (red_base.log). This close is a separate
+merger commit writing docs/LEDGER.md, ROADMAP.md, docs/item_notes/phase7.md and CS-NEXT-SESSION.txt.
+THE TRACK RULES, CARRIED HERE because deleting the leaf section removes their only tracked holder, and the annex's
+Pointers bullet routes a reader to this record once closed. Verbatim from the acceptance, planning snapshots left out
+(ANNEX = `docs/item_notes/wave-plan.md`):
+TERMS: "LIST = CS-425, CS-460, CS-464, CS-467, CS-468, CS-470, CS-472, CS-474, CS-477, CS-479, CS-499, CS-501,
+CS-610, CS-803, CS-805, CS-807, CS-849, CS-852, CS-853, CS-855, CS-857, CS-858, CS-859, CS-860, CS-965, CS-988,
+CS-1074, CS-1075, CS-1077, CS-1092, CS-1094, CS-1135, CS-1137, CS-1141, CS-1142, CS-1149, CS-1150, CS-1151, CS-1241
+(39 ids). CLOSING = CS-489, CS-492, CS-701, CS-842, CS-938, CS-941 (no-dimension rows the D87 sweep is expected to
+close). An id is OPEN when `grep -c -E "^<id> - " ROADMAP.md` prints 1 at this unit's base. An id is HELD-OPEN when
+it is OPEN and in LIST or CLOSING and no row of the wave table carries it (a relocation whose condition was not yet
+read back true: the plan gave it no row)."
+GRAMMAR (clause 1): "The wave table has a column headed exactly `track`, after `chain`. A cell is `-` or
+`SR <nn> <route>`: nn is a two-digit ordinal from 01, route is one of `product`, `lane`, `fill`."
+MEMBERSHIP (clauses 2 and 3): "Membership: a slice row is tagged if and only if its item id is OPEN and is in LIST, or
+is in CLOSING and the sweep left it open (D92: the no-dimension rows form one track)." ... "a HELD-OPEN id is
+reported, is exempt from tagging and does not fail the check." ... "Negative: a row with no ROADMAP line has no annex
+row at all." ... "The eight no-dimension rows the plan holds (CS-815, CS-1194, CS-1202, CS-1205, CS-1206, CS-1207,
+CS-1208, CS-1215; each has a ROADMAP line at HEAD) keep their standing routing (D92), are not build rows of the wave
+table and are never tagged."
+ORDER (clause 4): "Order: the ordinal is the row's rank in the wave table's (wave, group, slice) order among tagged
+rows; a row placed in the lane gap after wave n ranks after every group of wave n and before wave n+1" ... "That order
+honours every dependency in the filed records: no tagged row sits in an earlier (wave, group) than, or the same one
+as, a row it depends on. Fixed constraints (D127, D77): every OPEN row of CS-853, CS-855, CS-857 and CS-858 comes
+after the last row of CS-860; CS-803, if OPEN, comes after the last row of CS-807 and after CS-808; CS-858 after
+CS-857."
+ROUTE RULE (clause 5): "Route, one per row, first match wins: `lane` when the row's filed lane flag is true; `product`
+when the row's class is product, or a product row outside the track depends on its item (at the snapshot only CS-1150,
+which CS-828 depends on); `fill` otherwise."
+HUB CHAINS (clause 6): "Hub chains: the track owns no hub file. Every tagged row whose write-list cell names
+`clockspeed/save/objects.py` or `tests/save/test_properties.py` carries that file's `H` entry in its `chain` cell (the
+chain column item), and each of the two chains is one sequence across the track and the reliability rows with one
+writer per (wave, group)."
+NO RESERVED SLOT (clause 7): "No reserved slot and no displaced product slice (D92, D127; negative): for every `fill`
+row at (wave w, group g) no product row placed later is both READY-AT (w, g) and file-disjoint from the other rows of
+that group. READY-AT is read from cells only: (a) every row its leaf's depends-on field names is placed in an earlier
+(wave, group); (b) its Milestone cell is `-` or equals the Milestone cell of a product row placed at or before wave w;
+(c) its `Entry conditions` cell is `-`. A product row that passes (a) and (b) and fails only (c) is not counted as
+displaced;" ... "D87 closure-check rows are exempt." ... "No row, cell or heading of ANNEX reserves a slot for the
+track".
+LANE ORDER, PUBLISHED (clause 8): "The lane-scope ordering item orders scopes from this column: lane-eligible product
+rows first, class 2 process rows after them (D92 amendment 2), and inside the process rows `SR ... lane` rows in
+ordinal order ahead of other rows (criterion 4)."
+A STRUCK ROW (clause 9): "A row a later ruling relocates leaves the track: the doc-sync writer deletes its annex row
+and does not renumber the other ordinals. In the same commit it re-counts pos and len of every `H` chain the struck
+row stood in, so each chain stays 1 to len with no gap; hub keys are never renumbered, and a hub left with fewer than
+4 writers keeps its key and row." ... "The size of the track is the count of tagged rows and is written nowhere in
+prose" ... "After a strike CHECK accepts ordinals that are strictly increasing with gaps."
+AS THE RULINGS READ THEM (each an amendment recorded here; no clause body was edited). G2: the lane flag is read from
+the tracked CS-1406 Class record, its D92 BOOLEANS block in docs/history_notes.md, a leaf `Lane flag:` field winning
+where present; depends-on is read from a leaf `Depends on:` field where present, else from the pinned plan data
+plan-units.json `deps`, admitted only when its sha256 equals the value in the U-158 COPY RECORD in this file, plan
+keys mapped to CS ids through this file's key map; it amends the Terms phrase "reading only tracked files" for the
+dependency input of clauses 4, 5 (product leg) and 7(a) only. Rejected: plan-units.json for the lane flag too (a
+tracked source exists); the Lane scope cell (false for CS-464); tracked-only with a missing field read as no
+dependency (it manufactures clause 7 faults from missing data); a re-file of Depends-on into the old leaves (it widens
+the unit past clause 8). G3: the D87 closure-check row (Class cell naming two classes and Item cell naming two or more
+ids; W0-G1-S2 only) is not a row of any id for clauses 2 and 3 and is never tagged; K is the observed count. G4:
+"still exits 0" (Parts step 4 and clause 9) reads as NO NEW CHAIN FAULT - the CS-1412 chain check run paired on base
+and candidate prints identical fault lines. G7: READY-AT (a) reads dependencies per G2. G13: clause 5's product leg
+reads "a wave-table row with Class `product`"; CS-600 has no annex row, so CS-610 and CS-988 (blocks_product true in
+the Class record) route `fill`, and when CS-600 gains a row those routes are re-read (a route fault then). R7 (i):
+filing-group product rows are excluded from clause 7's product set. R7 (ii): a dependency key that resolves to no
+annex row is unmet unless its item is CLOSED or landed. CS-1415-FILL: the 2026-11-28 CS-1415 DECISION RECORD below -
+CS-1151's fill row moved to W73-G2-S1, and the closed list of two pinned fill rows, CS-807.1 at W50-G3-S2 and CS-852.1
+at W62-G3-S2, with its fail-closed lapse.
+CHECK, green2.log (sidecar Scratch folder s164/cs1415): c1 SR rows 48, items 30, ordinals 01..48 contiguous; c2 tagged
+outside the sets 0, open members with an untagged row 0, held-open members without a row 9; c3 open no-dimension rows
+without a track 0, standing-routing ids tagged 0; c4 dependency inversions 0, echo-family rows ahead of CS-860 0,
+unresolved plan keys 0; c5 route faults 0 (rows lane 24, product 5, fill 19; items lane 20, product 2, fill 8); c6 SR
+hub rows without a chain entry 0 (H011 20 writers, 6 tagged; H022 12 writers, 6 tagged; 12 tagged hub rows of 10
+items); c7 fill rows displacing a ready product row 0, fill rows pinned 2 (CS-807.1 displacing 20 product rows,
+CS-852.1 displacing 2), product rows held only by an entry condition 27, reserved-slot phrases 0; c8 the diff names
+only the annex, `config/lane_scopes.json` not in it; c9 count-in-prose lines 0; c10 the annex 100665 of 131072 bytes,
+tracked annex_check files 0. The chain check paired on base and candidate: rc 1 both, "FAIL open clauses 3, 5, 6;
+unexpected 3" both, only the c10 byte line differing. The builder's doc test run: 1479 passed; drift_guard VERDICT
+CLEAN; doc_budget VERDICT PASS; sha_citation_gate PASS.
+SNAPSHOT AGAINST OBSERVED (G12: re-counted, never forced): slice rows 56 and 48; items 34 and 30; K 3 and 9; tagged
+rows in lane gaps 12 and 8; objects.py writers 27 (7 tagged) and H011 20 (6); test_properties.py writers 18 (6 tagged)
+and H022 12 (6); tagged hub rows 12 of 11 items and 12 of 10.
+HELD-OPEN, K 9 (each reported, exempt from tagging, not a fault): CS-470 and CS-479, plan-cut with no move owner (this
+file, the 24 ids still holding ROADMAP lines); CS-805, an ANOMALY - a ROADMAP line, plan state BACKLOG, Class record
+BUILD-MAIN class 3, not in the 24-id list; CS-853, CS-857 and CS-858, RELOCATE-PENDING under D77 (the Class record in
+docs/history_notes.md); CS-489, CS-492 and CS-938, kept open by the wave 0 close-check sweep with no build row (this
+file). Routed to the filing owner CS-1409, not this item: CS-489, CS-492, CS-938 and CS-805 hold ROADMAP lines with no
+build row.
+RESIDUAL, owed by whoever next re-runs the CHECK: its dep_unmet function excuses a dependency whose item is "not OPEN"
+in ROADMAP.md, where R7 (ii) excuses only an item CLOSED or landed, so an id that left ROADMAP.md for another reason
+would be excused wrongly. It affects 0 of 551 rows today; the fix is owed before that re-run is graded.
+OWED, G8 (not a clause; it does not block this close): the next writer of docs/OPERATIONS.md section 10.8 (CS-1417's
+row owes OPERATIONS hub text) lands this sentence, from the spec's Publishes, verbatim:
+"A track row takes a slot by its route in the wave annex: product with the chain it serves, lane in a lane scope, fill
+only where no ready, file-disjoint product slice can take the slot. The track has no reserved slot."
+RULING (a distinct adjudicator): CLOSE CS-1415. Clauses 1-10 MET under G2, G3, G4 and G7, R7 (i) and (ii), and
+the CS-1415-FILL amendment. Alternatives rejected: NOT CLOSED until dep_unmet is fixed - it affects 0 of 551
+rows; NOT CLOSED for K 9 against 3 and N 48 against 56 - G12 says re-count, never force. Why: the adjudicator
+re-checked clauses 1, 5, 7, 8, 9 and 10 with its own commands on the frozen tree; an adversary independently
+matched c1, c2, c4, c7 and c8 (verdict SURVIVES), and the teeth fail where they should.
+CLOSED IN THIS COMMIT: the item's ROADMAP.md line and its whole section in docs/item_notes/phase7.md (the acceptance
+and the filing note) are deleted, not moved (161 D5), because this record carries what the section said
+(`docs/item_notes.md`). The annex row W0b-M13 stays: a plan table, not state (the CS-1401 and CS-1410 precedent).
+CS-1417, which waited on this landing on the serial track, is unblocked; the hand-off's IN FLIGHT and track lines are
+updated to match.
+GATES on this commit's tree, from the repo root on the .venv interpreter, no whole suite: tools/drift_guard.py exit 0,
+11 guards, 11 PASS, 0 WARN, 0 FAIL, VERDICT CLEAN; tools/doc_budget.py exit 0, VERDICT PASS, 43 measured, 0 over
+budget; tools/sha_citation_gate.py exit 0, PASS; pytest over the eight targeted doc test files (docs citations,
+citation tables, item_notes index, doc budget, ledger entry shape, doc sweep, citation guard shapes, SHA citation
+gate) through the suite gate with -q -n 4, exit 0, 1037 passed; the CS-1413 stanza checker on CS-NEXT-SESSION.txt
+19/19 at 24365 bytes. Not pushed.
+
 ### 2026-11-28 - CS-1231 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. CS-1231 gate-before-lift NOT MET at kit v33 (third miss after v20.1 and v32); stays OPEN on HOLD; BACKLOG kit-runbook trigger not fired (its second half, CS-1231 unblocks, is false) - ruled by a distinct adjudicator, s164; split of the v33 commit not required (none of its files is a gate record)
 Verification: `THIRD_PARTY.md`, the fleet-kit rows and their gate-date column, unchanged by the kit v33 adoption commit (it adds no kit file; v32 likewise added rows only for its new files); the 2026-10-23 CS-1231 DECISION RECORD below, its REMAINING clause; `BACKLOG.md`, the kit runbook row. This record closes nothing, so no test names one.
 
