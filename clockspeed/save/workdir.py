@@ -79,6 +79,7 @@ what the bytes mean is the next module's problem.
 from __future__ import annotations
 
 import os
+import threading
 import time
 from collections.abc import Sized
 from dataclasses import dataclass
@@ -128,6 +129,12 @@ _COPY_BLOCK_BYTES = 1 << 20
 # retry is short, bounded and specific to that error class.
 _RENAME_ATTEMPTS = 5
 _RENAME_BACKOFF_SECONDS = 0.05
+
+# One rename at a time per process (CS-1448). Overlapping renames onto one name
+# are what Windows refuses the loser of; the lock removes that contention
+# rather than retrying through it. It is held for the one rename call only,
+# never across a backoff sleep.
+_PUBLISH_LOCK: Final = threading.Lock()
 
 
 # --- errors -----------------------------------------------------------------
@@ -580,6 +587,12 @@ def _make_dir(path: Path) -> None:
     try:
         path.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
+        # A copy racing this one made it first. ``exist_ok`` forgives only
+        # FileExistsError, and Windows can answer a concurrent creator with
+        # PermissionError instead; a directory that is there is the outcome
+        # asked for (CS-1448).
+        if path.is_dir():
+            return
         raise WorkDirError(
             f"cannot create the work directory {locate.redact(path)}: errno {exc.errno}"
         ) from _pathless_cause(exc)
@@ -624,29 +637,80 @@ def _stream_copy(source: Path, destination: Path) -> int:
     return copied
 
 
-def _replace_with_retry(partial: Path, destination: Path) -> None:
+def _name_can_be_replaced(destination: Path) -> bool:
+    """Return whether a refusal to rename onto ``destination`` can be a HOLD.
+
+    Read-only: ONE ``lstat``. A name that is absent, or a plain file with no
+    reparse point, is refused only because something holds it open - a reader,
+    a scanner, another copy's rename - and that ends. Anything else (a
+    directory, a link, an entry whose attributes cannot be read) is refused for
+    as long as it is there, and no wait or second name hides that.
+
+    Args:
+        destination: The shared name the rename was refused onto.
+
+    Returns:
+        True when the refusal is of a kind that falling back is the answer to.
+    """
+    try:
+        info = os.lstat(destination)
+    except (FileNotFoundError, NotADirectoryError):
+        return True
+    except (OSError, ValueError):
+        return False
+    reparse = getattr(info, "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT
+    return S_ISREG(info.st_mode) and not reparse
+
+
+def _replace_with_retry(partial: Path, destination: Path) -> Path:
     """Rename the finished copy into place. THE ONLY rename in this module.
 
-    Only PermissionError is retried, and only briefly. On Windows a scanner or
-    an indexer can still hold a handle on a file closed moments ago; every other
-    OSError is a real failure and propagates immediately.
+    THE SHARED NAME IS PREFERRED, NEVER REQUIRED (CS-1448). Every copy of one
+    save renames onto ``<stem>.copy.sav``, and on Windows that name is refused
+    for as long as anything holds it: another thread's rename, a scanner, or a
+    reader of the last copy. A count of retries cannot bound a hold that
+    depends on load, so the count was a cliff - eight dashboard request
+    threads under a busy machine outlasted it and a caller that had done
+    nothing wrong got a WorkDirError. Now the copy tries the shared name,
+    briefly, and when it is still held it publishes under the name its partial
+    already had, less the partial suffix: ``<stem>.<token>.copy.sav``, a name
+    no other copy shares, so nothing can hold it. The stable name stays the
+    answer whenever it can be had, which is what stops a repeated load from
+    leaving one full-size file per call.
+
+    The rename itself runs under one process-wide lock, so two threads never
+    rename onto one name at once - overlapping renames are what made the loser
+    fail at all. A hold from outside the process (a scanner, a reader) is what
+    the retry and the fallback answer.
+
+    Only PermissionError is retried or answered with a name of its own, and a
+    refusal is answered that way only when the shared name is absent or a
+    plain file (:func:`_name_can_be_replaced`): a directory there never
+    frees up. Every other OSError is a real failure and propagates at once.
 
     Args:
         partial: The fully written temporary file.
-        destination: Its final name.
+        destination: The shared final name, ``<stem>.copy.sav``.
+
+    Returns:
+        The name the copy now has: ``destination``, or the copy's own name.
 
     Raises:
-        OSError: The rename did not succeed within the retry budget.
+        OSError: The rename did not succeed, under either name.
     """
     last: OSError | None = None
-    for attempt in range(_RENAME_ATTEMPTS):
-        try:
-            partial.replace(destination)
-        except PermissionError as exc:
-            last = exc
-            time.sleep(_RENAME_BACKOFF_SECONDS * (attempt + 1))
-        else:
-            return
+    for index, target in enumerate((destination, partial.with_suffix(""))):
+        if index and not _name_can_be_replaced(destination):
+            break
+        for attempt in range(_RENAME_ATTEMPTS):
+            try:
+                with _PUBLISH_LOCK:
+                    partial.replace(target)
+            except PermissionError as exc:
+                last = exc
+                time.sleep(_RENAME_BACKOFF_SECONDS * (attempt + 1))
+            else:
+                return target
     if last is None:
         last = OSError("the copy could not be renamed into place")
     raise last
@@ -862,7 +926,12 @@ def copy_for_read(source: Path, *, work_root: Path | None = None) -> Path:
         work_root: Where to put the copy. Defaults to :func:`work_root`.
 
     Returns:
-        The path of the copy. Byte-identical to the source.
+        The path of the copy. Byte-identical to the source. It is
+        ``<stem>.copy.sav`` in the copies directory, or - only when that shared
+        name stayed held past the retry budget (CS-1448) -
+        ``<stem>.<token>.copy.sav`` beside it. Callers use the returned path and
+        never rebuild the name; both carry :data:`COPY_SUFFIX`, so
+        :func:`discard_copy` and :func:`purge_work_dir` own either.
 
     Raises:
         SourceUnreadableError: The source is absent, is not a file, or could
@@ -935,7 +1004,7 @@ def copy_for_read(source: Path, *, work_root: Path | None = None) -> Path:
         ) from _pathless_cause(exc)
 
     try:
-        _replace_with_retry(partial, destination)
+        destination = _replace_with_retry(partial, destination)
     except OSError as exc:
         _remove_quietly(partial)
         raise WorkDirError(

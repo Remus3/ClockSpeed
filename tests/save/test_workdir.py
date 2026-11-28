@@ -48,7 +48,7 @@ import sys
 import threading
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
 from typing import Any, Final
 
 import pytest
@@ -2747,12 +2747,234 @@ def test_many_threads_copying_one_save_all_succeed(
         thread.join(timeout=120)
 
     assert len(results) == threads * rounds, "a worker did not finish"
-    failures = sorted({type(r).__name__ for r in results if not isinstance(r, Path)})
-    assert failures == [], f"concurrent copies failed with {failures}"
+    failed = [r for r in results if isinstance(r, Exception)]
+    failures = sorted({type(r).__name__ for r in failed})
+    # NAME THE RAISING SITE (CS-1448): a bare class name said only that a
+    # WorkDirError escaped. The message and the chained cause say which of the
+    # three raise sites it was - the rename, the open, or the mkdir.
+    sites = sorted({f"{r} <- {type(r.__cause__).__name__}" for r in failed})
+    assert failures == [], f"concurrent copies failed with {failures}: {sites}"
     wrong_count = sum(1 for r in results if isinstance(r, Path) and r.read_bytes() != whole)
     assert wrong_count == 0, "a concurrent copy handed back something else than the save"
     leftovers = sorted(p.name for p in (work / workdir.COPIES_DIR_NAME).glob("*.partial"))
     assert leftovers == [], "a partial was left behind"
+
+
+#: Refusals that fit inside the retry budget, so the shared name is still reached.
+REFUSALS_WITHIN_BUDGET: Final = 2
+
+
+class HeldDestination:
+    """Make a rename onto the SHARED destination name fail, as a held handle does.
+
+    Windows refuses ``os.replace`` onto a name another thread, a scanner or a
+    reader holds open, and the refusal lasts as long as the hold. The hold is
+    modelled here, without a clock: every rename onto ``<stem>.copy.sav`` raises
+    PermissionError while refusals remain (always, when ``refusals`` is None),
+    and every other rename is the real one. ``sleeps`` records the backoff the
+    retry asked for and takes none of it.
+    """
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, stem: str, *, refusals: int | None) -> None:
+        """Arm the refusals on ``<stem>.copy.sav``: ``refusals`` of them, or None for every one."""
+        self.shared_name = stem + workdir.COPY_SUFFIX
+        self.refusals_left = refusals
+        self.onto_shared = 0
+        self.onto_other: list[Path] = []
+        self.sleeps: list[float] = []
+        real_replace = Path.replace
+
+        def replace(source: Path, target: Any) -> Any:
+            target = Path(target)
+            if target.name == self.shared_name:
+                self.onto_shared += 1
+                if self.refusals_left is None or self.refusals_left > 0:
+                    if self.refusals_left is not None:
+                        self.refusals_left -= 1
+                    raise PermissionError(errno.EACCES, "held by another handle")
+            else:
+                self.onto_other.append(target)
+            return real_replace(source, target)
+
+        monkeypatch.setattr(Path, "replace", replace)
+        monkeypatch.setattr(workdir, "time", SimpleNamespace(sleep=self.sleeps.append))
+
+
+def test_a_destination_held_past_the_retry_budget_does_not_fail_the_copy(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """CS-1448: a copy's success does not depend on how long the shared name stays held.
+
+    The rename onto ``<stem>.copy.sav`` used to give up after a fixed budget of
+    PermissionErrors and raise WorkDirError, so under load - eight request
+    threads renaming onto one name, or a reader holding the last copy open -
+    the contention outlasted the budget and a caller that had done nothing
+    wrong got an error. The held name here refuses on every attempt, far past
+    the budget; the copy must still come back whole, under a name of its own.
+    """
+    held = HeldDestination(monkeypatch, pretend_source.stem, refusals=None)
+    whole = pretend_source.read_bytes()
+
+    copy = workdir.copy_for_read(pretend_source, work_root=work)
+
+    budget = workdir._RENAME_ATTEMPTS  # noqa: SLF001 - the bound under test
+    assert held.onto_shared >= budget, "the shared name was never contended"
+    assert copy.read_bytes() == whole, "the copy is not the whole save"
+    assert copy.parent == (work / workdir.COPIES_DIR_NAME).resolve()
+    assert copy.name.endswith(workdir.COPY_SUFFIX), "the copy would not be found by purge"
+    assert held.shared_name != copy.name, "the copy took the name that was held"
+    leftovers = sorted(p.name for p in copy.parent.glob("*.partial"))
+    assert leftovers == [], "a partial was left behind"
+
+
+def test_a_copy_that_took_its_own_name_is_owned_by_discard_and_purge(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A copy published under a name of its own is this module's, and goes the same ways.
+
+    The fallback name carries the same suffix and sits in the same directory,
+    so :func:`workdir.discard_copy` removes it and :func:`workdir.purge_work_dir`
+    counts it - a held name must not leave a file nothing can clean up.
+    """
+    HeldDestination(monkeypatch, pretend_source.stem, refusals=None)
+    first = workdir.copy_for_read(pretend_source, work_root=work)
+    second = workdir.copy_for_read(pretend_source, work_root=work)
+    assert first != second, "two held copies shared one name"
+
+    assert workdir.discard_copy(first, work_root=work) is True
+    assert not first.exists()
+    assert workdir.purge_work_dir(work_root=work) == 1
+    assert not second.exists()
+
+
+def test_a_destination_held_briefly_still_lands_on_the_shared_name(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Contention inside the budget is waited out, and the stable name is kept.
+
+    The stable name is what keeps a repeated load from piling up one full-size
+    file per call, so it is the answer whenever it can be had.
+    """
+    held = HeldDestination(monkeypatch, pretend_source.stem, refusals=REFUSALS_WITHIN_BUDGET)
+
+    copy = workdir.copy_for_read(pretend_source, work_root=work)
+
+    assert copy.name == held.shared_name
+    assert held.onto_shared == REFUSALS_WITHIN_BUDGET + 1, "the refusals, then the landing"
+    assert held.onto_other == [], "a name of its own was taken though the shared name freed up"
+    assert len(held.sleeps) == REFUSALS_WITHIN_BUDGET
+
+
+def test_a_directory_at_the_shared_name_is_still_a_failure_not_a_fallback(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Only a name that is HELD falls back; a name that can never be replaced still raises.
+
+    A directory at the destination refuses the rename for ever, and writing a
+    second copy beside it would hide that the work directory is broken.
+    """
+    held = HeldDestination(monkeypatch, pretend_source.stem, refusals=None)
+    copies = work / workdir.COPIES_DIR_NAME
+    copies.mkdir(parents=True)
+    (copies / held.shared_name).mkdir()
+
+    with pytest.raises(workdir.WorkDirError, match="renamed into place"):
+        workdir.copy_for_read(pretend_source, work_root=work)
+
+    assert held.onto_other == [], "a fallback copy was written beside a directory"
+    leftovers = sorted(p.name for p in copies.glob("*.partial"))
+    assert leftovers == [], "a partial was left behind"
+
+
+def test_a_rename_error_that_is_not_a_hold_propagates_at_once(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Only PermissionError is retried or answered with a name of its own."""
+    sleeps: list[float] = []
+    monkeypatch.setattr(workdir, "time", SimpleNamespace(sleep=sleeps.append))
+    calls: list[Path] = []
+
+    def replace(_source: Path, target: Any) -> Any:
+        calls.append(Path(target))
+        raise OSError(errno.EIO, "disk error")
+
+    monkeypatch.setattr(Path, "replace", replace)
+
+    with pytest.raises(workdir.WorkDirError, match="renamed into place"):
+        workdir.copy_for_read(pretend_source, work_root=work)
+
+    assert len(calls) == 1
+    assert sleeps == []
+
+
+def test_renames_into_the_work_directory_never_overlap_in_one_process(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two threads' renames onto one name are taken one at a time.
+
+    Overlapping MoveFileEx calls onto one target are what made Windows refuse
+    the loser in the first place, so the contention is removed rather than
+    retried: the rename itself runs under one lock. The spy holds each rename
+    open for a moment and records how many were inside at once.
+    """
+    inside = {"now": 0, "most": 0}
+    guard = threading.Lock()
+    real_replace = Path.replace
+
+    def replace(source: Path, target: Any) -> Any:
+        with guard:
+            inside["now"] += 1
+            inside["most"] = max(inside["most"], inside["now"])
+        threading.Event().wait(0.02)
+        try:
+            return real_replace(source, target)
+        finally:
+            with guard:
+                inside["now"] -= 1
+
+    monkeypatch.setattr(Path, "replace", replace)
+    threads = 6
+    barrier = threading.Barrier(threads)
+    errors: list[BaseException] = []
+
+    def worker() -> None:
+        barrier.wait(timeout=60)
+        try:
+            workdir.copy_for_read(pretend_source, work_root=work)
+        except BaseException as exc:
+            errors.append(exc)
+
+    pool = [threading.Thread(target=worker) for _ in range(threads)]
+    for thread in pool:
+        thread.start()
+    for thread in pool:
+        thread.join(timeout=120)
+
+    assert errors == []
+    assert inside["most"] == 1, f"{inside['most']} renames ran at once"
+
+
+def test_a_work_directory_created_by_a_concurrent_copy_is_not_an_error(
+    pretend_source: Path, work: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two copies racing to create the directory: the loser finds it made, and goes on.
+
+    ``Path.mkdir(exist_ok=True)`` forgives only FileExistsError. A concurrent
+    creator can make Windows answer PermissionError for the same directory, and
+    a directory that now exists is the outcome the caller asked for.
+    """
+    real_mkdir = Path.mkdir
+
+    def racing_mkdir(self: Path, *args: Any, **kwargs: Any) -> None:
+        real_mkdir(self, *args, **kwargs)
+        if self.name == workdir.COPIES_DIR_NAME:
+            raise PermissionError(errno.EACCES, "lost the race to create it")
+
+    monkeypatch.setattr(Path, "mkdir", racing_mkdir)
+
+    copy = workdir.copy_for_read(pretend_source, work_root=work)
+
+    assert copy.read_bytes() == pretend_source.read_bytes()
 
 
 #: The copies the test below makes, and so the write-intent opens it expects.
@@ -3436,6 +3658,18 @@ _EXEMPT_LIBRARY_REACH: Final[Mapping[str, str]] = MappingProxyType(
         "test_many_threads_copying_one_save_all_succeed": (
             "copies a synthetic save this test wrote under tmp_path from several "
             "threads into a work root under tmp_path, and reads the copies back "
+        ),
+        "test_a_destination_held_past_the_retry_budget_does_not_fail_the_copy": (
+            "copies a synthetic save this test wrote under tmp_path into a work root "
+            "under tmp_path, and reads the copy and its directory back "
+        ),
+        "test_a_directory_at_the_shared_name_is_still_a_failure_not_a_fallback": (
+            "lists the copies directory of a work root under tmp_path for a leftover "
+            "partial, after a copy of a synthetic save this test wrote there "
+        ),
+        "test_a_work_directory_created_by_a_concurrent_copy_is_not_an_error": (
+            "copies a synthetic save this test wrote under tmp_path into a work root "
+            "under tmp_path, and reads the copy back "
         ),
         "test_two_copies_of_one_save_open_two_different_partials": (
             "records the write-intent opens of two copies of a synthetic save this test "
