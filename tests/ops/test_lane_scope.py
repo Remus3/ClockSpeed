@@ -804,7 +804,7 @@ def test_control_a_gap_scope_fault_of_each_class_is_reported() -> None:
 
 def test_a_scope_with_no_wave_key_is_not_a_gap_scope() -> None:
     """A subject scope is not graded as a gap scope, whatever its size or shape."""
-    declarations = {
+    declarations: dict[str, dict[str, object]] = {
         "subject": {
             "description": "A subject scope.",
             "anchor_phase": "Phase 6",
@@ -866,7 +866,8 @@ def test_an_items_value_that_is_not_one_to_the_cap_ids_in_a_list_is_reported() -
     Clause 1 requires 1 to 4 ids. `all([])` is true, so an empty enumeration used
     to satisfy the UNRECORDED arm by having nothing to record.
     """
-    for bad in ([], "CS-9001", None, {"CS-9001": 1}):
+    bad_values: tuple[object, ...] = ([], "CS-9001", None, {"CS-9001": 1})
+    for bad in bad_values:
         declarations = _planted_gap_declarations()
         clean = declarations["gap-w6"]
         clean["items"] = bad
