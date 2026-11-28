@@ -622,6 +622,208 @@ def test_the_declared_scopes_all_validate_against_the_live_roadmap(repo_root: Pa
         assert scope.validate_scope(name, repo_root) == ()
 
 
+# ---------------------------------------------------------------------------
+# Gap scopes (CS-1417). A GAP SCOPE is a scope that carries a `wave` key: the
+# short enumeration the lane works between two sessions. `ops/loop/scope.py`
+# reads only `items`, `anchor_phase` and `excluded`, so the extra key is inert
+# to the lane and is graded here and nowhere else.
+# ---------------------------------------------------------------------------
+
+#: The ceiling on a gap scope's size. The cap in force is 2; it rises toward
+#: this only after an exit record shows a 2-row scope cleared in full, and that
+#: is graded by the adjudicator, not by this constant.
+GAP_SCOPE_CEILING: Final = 4
+
+#: The ceiling as ruled, written a second time so the first cannot move alone.
+_RULED_CEILING: Final = 4
+
+#: The five faults `gap_scope_faults` names.
+OVER_CEILING: Final = "OVER_CEILING"
+ANCHORED: Final = "ANCHORED"
+EXCLUDED: Final = "EXCLUDED"
+NOT_IN_ANNEX: Final = "NOT_IN_ANNEX"
+UNRECORDED: Final = "UNRECORDED"
+
+#: Introduces each member line inside a gap scope's single-string description.
+MEMBER_SEPARATOR: Final = " | "
+
+#: What follows `<id>: ` on a member line. `checks <n>` is the clause count of
+#: the row's acceptance; the five fields after it are the eligibility answers.
+_MEMBER_FORM: Final = (
+    "checks [0-9]+; frozen no; display no; dependency no; adr no; shared paths 0(?![0-9])"
+)
+
+
+def _whole_token(token: str, text: str) -> bool:
+    """Whether ``token`` stands in ``text`` with no name character either side.
+
+    A name character is a letter, a digit, a hyphen or an underscore, so wave id
+    ``W1`` does not match inside ``W10`` and a scope name does not match inside a
+    longer scope name.
+
+    Args:
+        token: The id or name to find.
+        text: One line of text.
+
+    Returns:
+        True when at least one occurrence is a whole token.
+    """
+    return re.search(rf"(?<![A-Za-z0-9_-]){re.escape(token)}(?![A-Za-z0-9_-])", text) is not None
+
+
+def gap_scope_faults(
+    declarations: dict[str, dict[str, object]], annex_text: str
+) -> tuple[tuple[str, str], ...]:
+    """Grade every gap scope of a declaration set against the wave annex.
+
+    Args:
+        declarations: Scope name -> declaration body, as `config/lane_scopes.json`
+            holds them under ``scopes``.
+        annex_text: The text of `docs/item_notes/wave-plan.md`.
+
+    Returns:
+        ``(scope name, fault)`` pairs in declaration order, fault one of
+        OVER_CEILING, ANCHORED, EXCLUDED, NOT_IN_ANNEX or UNRECORDED; empty when
+        every gap scope is well formed. A scope with no ``wave`` key is not a gap
+        scope and is not graded.
+    """
+    faults: list[tuple[str, str]] = []
+    for name, body in declarations.items():
+        if "wave" not in body:
+            continue
+        wave = str(body["wave"])
+        raw_items = body.get("items")
+        items = [str(item) for item in raw_items] if isinstance(raw_items, list) else []
+        if len(items) > GAP_SCOPE_CEILING:
+            faults.append((name, OVER_CEILING))
+        if body.get("anchor_phase"):
+            faults.append((name, ANCHORED))
+        if body.get("excluded"):
+            faults.append((name, EXCLUDED))
+        if not any(
+            _whole_token(name, row) and _whole_token(wave, row) for row in annex_text.splitlines()
+        ):
+            faults.append((name, NOT_IN_ANNEX))
+        segments = str(body.get("description", "")).split(MEMBER_SEPARATOR)
+        if not all(
+            any(re.match(rf"{re.escape(item)}: {_MEMBER_FORM}", segment) for segment in segments)
+            for item in items
+        ):
+            faults.append((name, UNRECORDED))
+    return tuple(faults)
+
+
+def _planted_gap_declarations() -> dict[str, dict[str, object]]:
+    """Six gap scopes, five each carrying one fault of its own and one clean.
+
+    Returns:
+        The planted declarations.
+    """
+
+    def line(member: str) -> str:
+        return f"{member}: checks 3; frozen no; display no; dependency no; adr no; shared paths 0"
+
+    def body(wave: str, members: list[str], **extra: object) -> dict[str, object]:
+        description = MEMBER_SEPARATOR.join(["A planted gap scope.", *map(line, members)])
+        return {
+            "description": description,
+            "wave": wave,
+            "items": members,
+            "excluded": {},
+            **extra,
+        }
+
+    plain = ["CS-9001"]
+    declarations = {
+        "gap-w2": body("W2", [f"CS-90{n}" for n in range(11, 16)]),
+        "gap-w3": body("W3", plain, anchor_phase="Phase 6"),
+        "gap-w4": body("W4", plain, excluded={"CS-9099": "a reason"}),
+        "gap-w1": body("W1", plain),
+        "gap-w5": body("W5", ["CS-9021", "CS-9022"]),
+        "gap-w6": body("W6", plain),
+    }
+    declarations["gap-w5"]["description"] = (
+        "A planted gap scope." + MEMBER_SEPARATOR + line("CS-9021")
+    )
+    return declarations
+
+
+_PLANTED_ANNEX: Final = "\n".join(
+    [
+        "| Wave | Slice | Lane scope |",
+        "| W2 | W2-L01 | gap-w2 |",
+        "| W3 | W3-L01 | gap-w3 |",
+        "| W4 | W4-L01 | gap-w4 |",
+        "| W5 | W5-L01 | gap-w5 |",
+        "| W6 | W6-L01 | gap-w6 |",
+        "| W10 | W10-L01 | gap-w1 |",
+        "| W1 | W1-L01 | gap-w10 |",
+    ]
+)
+
+
+def test_control_a_gap_scope_fault_of_each_class_is_reported() -> None:
+    """THE CONTROL ARM, AND THE LIVE ARM'S PROOF OF NON-VACUITY.
+
+    A declaration set of six scopes, five each planted with one fault and one
+    well formed, is graded and must report exactly the five faults. The longer id
+    W10 and the longer name gap-w10 stand on the lines that would satisfy a
+    substring match for W1 and gap-w1, so a substring reading fails here.
+    """
+    assert GAP_SCOPE_CEILING == _RULED_CEILING
+    assert gap_scope_faults(_planted_gap_declarations(), _PLANTED_ANNEX) == (
+        ("gap-w2", OVER_CEILING),
+        ("gap-w3", ANCHORED),
+        ("gap-w4", EXCLUDED),
+        ("gap-w1", NOT_IN_ANNEX),
+        ("gap-w5", UNRECORDED),
+    )
+
+
+def test_a_scope_with_no_wave_key_is_not_a_gap_scope() -> None:
+    """A subject scope is not graded as a gap scope, whatever its size or shape."""
+    declarations = {
+        "subject": {
+            "description": "A subject scope.",
+            "anchor_phase": "Phase 6",
+            "items": [f"CS-{n}" for n in range(9)],
+            "excluded": {"CS-1": "a reason"},
+        }
+    }
+    assert gap_scope_faults(declarations, _PLANTED_ANNEX) == ()
+
+
+def test_a_member_line_that_denies_the_form_is_unrecorded() -> None:
+    """A member whose line answers an eligibility field `yes` is not a member."""
+    declarations = _planted_gap_declarations()
+    clean = declarations["gap-w6"]
+    clean["description"] = str(clean["description"]).replace("frozen no", "frozen yes")
+    assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (("gap-w6", UNRECORDED),)
+
+
+def test_a_member_line_is_found_by_its_id_as_a_whole_token_before_the_colon() -> None:
+    """CS-9001's line does not record CS-90, and CS-90 does not record CS-9001."""
+    declarations = _planted_gap_declarations()
+    clean = declarations["gap-w6"]
+    clean["items"] = ["CS-90"]
+    assert gap_scope_faults({"gap-w6": clean}, _PLANTED_ANNEX) == (("gap-w6", UNRECORDED),)
+
+
+def test_every_gap_scope_is_a_short_enumeration_the_wave_annex_names(repo_root: Path) -> None:
+    """Every gap scope of the tracked config is well formed against the tracked annex.
+
+    With no gap scope declared this arm compares nothing; the control arm,
+    `test_control_a_gap_scope_fault_of_each_class_is_reported`, is the proof that
+    the helper reports a fault when one exists.
+
+    Args:
+        repo_root: Repository root.
+    """
+    config = json.loads((repo_root / scope.SCOPES_FILE).read_text(encoding="utf-8"))
+    annex = (repo_root / "docs" / "item_notes" / "wave-plan.md").read_text(encoding="utf-8")
+    assert gap_scope_faults(config["scopes"], annex) == ()
+
+
 def test_the_dashboard_scope_partitions_its_anchor_phase(repo_root: Path) -> None:
     """REQUIRED ARM, REPLACING A FLOOR. The members are an EQUALITY, not a subset.
 
