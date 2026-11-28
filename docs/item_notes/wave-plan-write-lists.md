@@ -117,7 +117,6 @@ row order; every other column stays in the wave table.
 | W10-G2-S1 | `tests/surface/` `test-panel_repaint`, `tests/surface/test_panel_solve.py`, `clockspeed/surface/web/app.js` |
 | W10-G2-S2 | `tests/surface/test_world_provider_memo.py`, `clockspeed/surface/providers.py`, `clockspeed/surface/api/health.py`, `clockspeed/surface/api/routes.py`, `clockspeed/surface/__main__.py`, `tests/surface/test_health.py` |
 | W10-G3-S1 | `.github/workflows/tier2.yml`, `tests/shell/test_shell_assets.py` |
-| W10-G3-S2 | `clockspeed/save/objects.py`, `tests/save/test_reference_resolution.py` |
 | W11-G1-S1 | `shell/main.js`, `tests/shell/test_shell_assets.py` |
 | W11-G1-S2 | `tests/save/test_newest_world.py`, `tests/surface/test_world_provider_fallback.py`, `tests/surface/test_world_provider_memo.py`, `clockspeed/surface/providers.py`, `clockspeed/save/world.py`, `tests/ops/test_lane_scope.py` |
 | W11-G2-S1 | `tests/audit/test_package_exports.py`, `tests/surface/test_advice_act.py`, `tests/surface/test_advice_golden.py`, `tests/surface/golden/advice_no_target.json`, `tests/surface/test_advice_source.py`, `tests/surface/test_registry_state_served.py`, `tests/surface/test_web_assets.py`, `tests/surface/panel_harness.py`, `tests/surface/audit_harness.py` |
@@ -564,4 +563,5 @@ row order; every other column stays in the wave table.
 | W72-G3-S2 | `tests/shell/test_shell_assets.py`, `.github/workflows/tier2.yml` |
 | W73-G1-S1 | `clockspeed/surface/__main__.py` |
 | W73-G1-S2 | `tests/test_exception_rendering.py` |
+| W73-G2-S1 | `clockspeed/save/objects.py`, `tests/save/test_reference_resolution.py` |
 | W73-L01 | `tests/data/test_phase2_gate.py` |

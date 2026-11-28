@@ -75,6 +75,63 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1415 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. CS-1415-FILL: CS-1151's fill row moves to W73-G2-S1, and a clause 7 amendment pins CS-807.1 and CS-852.1 by a closed list
+Verification: `docs/item_notes/wave-plan.md` (the CS-1151 row now at W73-G2-S1 with chain cell `H011 20/20`, the
+H011 pos of every writer between its old and new place re-counted down one, nothing else changed) and
+`docs/item_notes/wave-plan-write-lists.md` (its sibling row renamed to W73-G2-S1 and moved to the same relative order,
+the Write-list cell byte-equal), this record. Checks run after the write: `tools/drift_guard.py`, the wave-plan and
+item_notes targeted tests and the CS-1415 CHECK, as the commit body records. This record closes nothing, so no test
+names one. CS-1415 STAYS OPEN and resumes at its Parts step 3.
+SCOPE. The re-placement of CS-1415's three clause 7 fill rows ruled by S163-R7 Q1: a planner drafted it (the plan
+cs1415fill_plan.md, sidecar Scratch folder s164), a distinct adjudicator ruled it, and the session 164 filing writer
+applied it. One row moves: CS-1151 from W10-G3-S2 to W73-G2-S1, inserted after W73-G1-S2 and before the W73 lane row.
+No product row and no other fill row moves; no Milestone, Entry, Class, Landing, New files or Hub-text cell changes;
+the Hub files table is unchanged (H011 writers 20, H031 writers 9). TWO FILES IN ONE COMMIT under the F4 AMENDMENT
+precedent of the 2026-11-25 CS-1412 hub-chain record: an annex row is its line in the wave table and its line, by
+Slice cell, in the sibling write-lists annex, and the writer edits both in one commit.
+READ-BACK. Both base files read byte-equal to the plan's base before the edit (wave-plan.md sha256
+261ac240995ad952d9a4b406c942790a1374705a0df1507b4f9f138281987603, wave-plan-write-lists.md sha256
+6d433d81325c36d935c5df03ae75e87f4fc22cd6d39b5f1c3da9cac9bb7a2811). After the edit both equal the plan's after values:
+wave-plan.md 97815 bytes, sha256 c005eef165929e5bc66a964961e101a469f5ba6e1724edb13b74c82290e72980;
+wave-plan-write-lists.md 60322 bytes, sha256 526f6c970894cf01a04df693c45cd97ca307a2f485178650fd2e0fa54b6dbbe6. Change
+(a) below rewrites only the amendment text, which lands in this file, so neither annex value moves.
+H011 RE-COUNT (clause 9 shape: pos 1..20, no gap, key and length unchanged). CS-1151 goes from pos 2 to pos 20; the
+18 writers between move down one (CS-457 at W19-G3-S2 from 3 to 2 through CS-472.1 at W71-G3-S1 from 20 to 19), and
+among them CS-852.1 goes from 16 to 15; pos 1 is unchanged. H031 is unchanged (CS-852.1 stays 8/9).
+RULING (a distinct adjudicator; ACCEPT WITH CHANGES). Decision: move CS-1151 from W10-G3-S2 to W73-G2-S1 with the
+H011 pos re-counted, length 20 kept; CS-807.1 and CS-852.1 stay in place, exempt from CS-1415 clause 7 as a closed
+list of two rows whose dependents fix them in place. Alternatives: also move CS-807.2 and CS-852.2 (needs a W74, a
+re-pack barred by ruling P4F-7); a partial move of CS-807.1 to W49-G3-S2 (still fails clause 7); exempt all three
+and move nothing (gives up a clean move); move a product row, or grow B or G (barred by P4F-7 and S163-R7). Why: the
+U-144 Parts and S163-R7 put re-placement first and allow an amendment only when no clean slot exists. A recount shows
+every free builder slot before each dependent displaces ready product rows, and the only zero-displacement slot (W73)
+would put each row after its own dependent, a clause 4 fault. Changes the ruling made to the planner's draft: (a) the
+planner's PINNED definition, a rule any later row could meet, is replaced by the CLOSED LIST below; (b) the lapse is
+fail closed and the dependency source is named; (c) the CS-828 soft-order cost is stated here.
+AMENDMENT (CS-1415 clause 7; recorded here, no clause body is edited): a CLOSED LIST of two `fill` rows is PINNED and
+is not counted in `fill rows displacing a ready product row`: CS-807.1 at W50-G3-S2 (its dependent CS-807.2 at
+W70-G1-S2) and CS-852.1 at W62-G3-S2 (its dependent CS-852.2 at W66-G2-S2). No other row is pinned and no rule admits
+one: any other fill row that displaces a ready, file-disjoint product row still fails clause 7. CHECK prints
+`fill rows pinned K` and, for each pinned row, the product rows it displaces. LAPSE, fail closed: the exemption
+lapses for both rows at the first re-pack after ruling P4F-7 is lifted, and for a row at once when that row or its
+dependent is moved or struck; a lapsed row is graded as any other fill row. The dependency that pins each row is read
+from the pinned plan data, plan-units.json at its sha256 in the U-158 COPY RECORD in this file (the `deps` field of
+the dependents CS-807.2 and CS-852.2).
+SOFT-ORDER COST, ruling change (c). CS-828 (W61-G3-S1, product) soft-depends on CS-1151 in the same pinned plan
+data, and CS-1151 now lands after it. Clause 4 grades hard dependencies only, so no clause fails; the cost is that
+the CS-828 build runs before CS-1151 corrects the sentence in CS-828's note about the (14,60) pair, so its builder
+reads that sentence uncorrected. CS-1151's fence (do not widen CS-828's scope) is unchanged. Accepted over the
+alternatives above, each of which moves a barred row or fails a clause.
+CHECKS. The CS-1415 CHECK (track_check.py through annex_check.py track, sidecar Scratch folder s163/cs1415/s1,
+untracked, written before the R7 corrections), run on a copy of the base files and on the edit: rc 1 both, the track
+column not yet filed (Parts step 3); clause 7 `fill rows displacing a ready product row` 114 before, 36 after. The
+same clause re-derived with the two R7 corrections and this closed list (a scratch read-back importing the CHECK
+modules read-only): before, fill rows displacing 1 (W10-G3-S2, 26 product rows), fill rows pinned 2; after, fill rows
+displacing 0, fill rows pinned 2, CS-807.1 displacing 20 product rows and CS-852.1 displacing 2. The U-141 chain
+check, paired on the same two inputs: rc 1 both with an identical fault set; the only differing line is the c3 group
+count, 265 before and 266 after (the new W73 group 2 block); slices joined 552 of 552, orphans 0, chains out of order
+0. Not pushed.
+
 ### 2026-11-28 - CS-1413 - NOT A COMPLETION RECORD. NOTHING CLOSED. Session 164's first record: the entry reconcile, the hand-off refit, and the CS-1413, CS-1447 and CS-1366 rulings
 Verification: `CS-NEXT-SESSION.txt` read by the frozen CS-1413 checker (stanza_check.py, sidecar Scratch folder s163/cs1413, its sha256 in the 2026-11-25 CS-1413 record) and by `tools/sha_citation_gate.py`; the reports cs1413_s4.md and cs1366_read.md in the sidecar Scratch folder s164. This record closes nothing, so no test names one.
 IN FLIGHT: the session-start stanza named no branch; the kept ref whose name starts worktree-agent-adae holds no work past the CS-1414 landing, so the tree reads none in flight.
