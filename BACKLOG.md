@@ -1469,3 +1469,7 @@ one DECISION RECORD in `docs/LEDGER.md`, and the trigger on each line is the rul
 ## Session 163 residuals - filed 2026-11-25 under product before process
 
 - CS-1441 - CITATION.cff line 36 names only the studio, not the publisher, unlike README.md since CS-1410 - TRIGGER: the next edit to CITATION.cff, or a README-adjacent row that touches the disclaimer wording (an adversary note on the CS-1410 close, outside its acceptance and write list) - Rev: the trigger firing, or an adjudicator
+
+## Session 164 residuals - filed 2026-11-28 under product before process
+
+- ruff_command() in tools/precommit_gate.py should prefer the pinned venv ruff over the first ruff on PATH (a system ruff outside the pin turned the precommit-gate tests red with no code broken, the CS-1447 gate ruling) - TRIGGER: a frozen-file grant for tools/precommit_gate.py, or a second env-only red from the same cause - Rev: the trigger firing, or an adjudicator

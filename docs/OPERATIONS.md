@@ -119,6 +119,11 @@ restate a version or a build string in prose - read it from the pin, and let
 `tools/drift_guard.py` catch drift. (Relocated on 2026-10-19 from `CLAUDE.md` section 2
 under CS-1330, for its size budget.)
 
+**Gates and suites run with `.venv/Scripts` first on PATH and `CLOCKSPEED_PYTHON` set to the
+venv's `python.exe`**, because the gate takes the first `ruff` on PATH and a system ruff
+outside the `pyproject.toml` pin (0.17.3, measured in session 164) reddens the precommit-gate
+tests with no code broken.
+
 #### Install and run
 
 Run every command below from the root of the clone, in the order given.
