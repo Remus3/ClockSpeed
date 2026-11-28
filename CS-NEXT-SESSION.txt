@@ -257,20 +257,21 @@ KIT v32 (CS-1403; OPERATIONS 12.7); never edit a kit file. Commits and pushes th
 - WAVE STATE: read, reconciled at first act. Closed = LEDGER record, no ROADMAP line; landed = on main by content, not subject or cherry; in flight = git branch --list. Every /done rewrites whole from tree, never carried forward unchanged.
 
 === THE CHANNEL AND EXTERNAL CONDITIONS ===
-OWED: nothing due; the next batched ANSWER carries CS-1361's landing and CS-1390's close (157 D5, 156 D9; MAIN 0931
-item 2: MAIN holds CS-1361's unlanded 09:05 state). SENT, each 1 of 1 in the delivery record, never re-send:
+OWED: G3-FIX item 1 step e (the next main push accepted, the fleet-identity-guard run on its head) rides the next
+batched ANSWER. SENT, each 1 of 1 in the delivery record, never re-send:
 2026-11-14 11:30 (MAIN 0931); 11-15 05:17 (kit v31); 11-16 20:37 (MAIN 2005); 11-16 22:45 (MAIN 2145: delivery row
 verified, no outbox copy, do not recreate); 11-17 05:02 and 07:04 (kit v32; 07:04 supersedes 05:02); 11-28 04:47
-(kit v33, NOT ADOPTED); earlier: THE 157 BASE, CHANNEL. Never answer an answer. MAIN's 13:16 RULING: no reply. Cap 12
-a day. Sessions 161 to 163 authored no outbox note.
-KIT v33 (MAIN ORDER 2026-11-27-1618, verified; CS-1447): cherry-picked onto main in session 164, gate MET (the 7 reds
-were env-only: the SYSTEM ruff 0.17.3, outside the pin, first on PATH; 0.15.22 is the .venv ruff and passes). Then the
-push, G3-FIX item 1, the ANSWER.
-WAITING ON: MAIN's v27 retry path; CS-1231's gate (a kit newer than v32); MAIN's G3 ruling (the identity-guard
-required check, NOT APPLIED); the kit version that fixes the drive-root lane-worktree fallback and child temp
-variables (MAIN 2145 section 5); the 0647, 0420 and CS-815 FIXes in a kit version; MAIN's answers to the 1213 FIX
-and S5; the CS-1207 ruling; CS-1318's evidence; host RAM; U-152's landing; CS-1366's restarted window; the
-operator's Node ADR (CS-G11).
+(kit v33, NOT ADOPTED); 11-28 15:55 (kit v33 ADOPTED, G3-FIX item 1, CS-1361 and CS-1390; supersedes 04:47; read
+back: delivery row verified, MAIN's inbox copy re-hashed equal); earlier: THE 157 BASE, CHANNEL. Never answer an
+answer. MAIN's 13:16 RULING: no reply. Cap 12 a day. Sessions 161 to 163 authored no outbox note.
+KIT v33 (MAIN ORDER 2026-11-27-1618, verified; CS-1447): adopted and pushed in session 164. G3-FIX item 1 steps a-d
+read back (enforce_admins false, contexts [fleet-identity-guard], the rest unchanged); step e is the next
+main push - accepted, guard success on its head; a GH006 refusal restores protection-before.json (sidecar Scratch
+s164/g3fix).
+WAITING ON: MAIN's v27 retry path; CS-1231's gate (a kit newer than v32); the kit version that fixes the drive-root
+lane-worktree fallback and child temp variables (MAIN 2145 section 5); the 0647, 0420 and CS-815 FIXes in a kit
+version; MAIN's answers to the 1213 FIX and S5; the CS-1207 ruling; CS-1318's evidence; host RAM; U-152's landing;
+CS-1366's restarted window; the operator's Node ADR (CS-G11).
 
 REPORT (one line by D80): the session 163 /done's steps 0 to 6 are its 2026-11-25 CS-1413 record in docs/LEDGER.md.
 PUSH: pending at write time; result and CI UNREAD - the next session's first act reads the remote ref against this

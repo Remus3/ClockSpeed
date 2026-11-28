@@ -75,6 +75,29 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-28 - CS-1447 - ADDENDUM. NOT A COMPLETION RECORD. CS-1447 STAYS CLOSED. G3-FIX item 1 applied, steps a to d read back, step e waits on the next push; the ONE ANSWER to MAIN's kit v33 ORDER delivered 1 of 1
+Verification: the delivery record `tools/outbound_send.py` writes (gitignored), its entry for the note
+`2026-11-28-1555-from-CS-ANSWER-to-MAIN-FLEET-KIT-v33-ADOPTED-G3-FIX-applied-supersedes-0447-ONE-ANSWER-TERMINAL.md`
+(destination Main, sha256 deaa39eae8eca652c1ce307ae965373055958294d8bfc42960a007d2c3f54dee, gate verdict CLEAN,
+verified); `gh api repos/{owner}/{repo}/branches/main/protection` for the protection read-back.
+G3-FIX ITEM 1 (MAIN ORDER 2026-11-27-1618, its G3-FIX section, ruling option A), session 164, after the v33 push:
+(a) protection-before.json saved to the sidecar Scratch folder s164/g3fix, never committed: enforce_admins true, no
+required_status_checks, no reviews, no restrictions. (b) DELETE enforce_admins: 204, read back false. (c) PATCH
+required_status_checks: 404 "Required status checks not enabled", so the whole protection was PUT, rebuilt from
+protection-before.json with enforce_admins false plus strict false and contexts [fleet-identity-guard]: 200.
+(d) READ BACK: enforce_admins false; contexts [fleet-identity-guard], strict false; allow_force_pushes false,
+allow_deletions false; every other field equal to protection-before.json. (e) NOT YET: no push of main since the
+change. The next direct push through fleet_gitlock is the test - accepted, and `gh run list -w fleet-identity-guard
+-b main -L 1` reading success on its head; a GH006 refusal restores protection-before.json. Its result is owed in the
+next batched ANSWER.
+ANSWER: the 2026-11-28 04:47 v33 NOT-ADOPTED answer was sent (its delivery record entry verified, sha256
+5306e3c6ba30f6c2644fbe077781723423eb2b74bf4088a2a2f3138133d1afe8, re-hashed equal in MAIN's inbox); the adoption
+answer was not. Sent now by `tools/outbound_send.py --send`, outbound gate CLEAN: reached 1/1, the copy in MAIN's
+inbox re-hashed from its own disk equal to the outbox copy (the sha256 above); the ORDER's MAIN provenance re-verified
+(sha256 be4c7cd97c49162bccf8d158f17828339141d7199241fe34ef41175e24fb1056); recorded in the outbound cap ledger. It
+supersedes the 04:47 answer and carries the adoption read-backs, the env-only reading of the 7 reds, CS-1231 NOT MET
+at v33 on HOLD, and the two items the hand-off owed MAIN: CS-1361 landed and closed, CS-1390 closed.
+
 ### 2026-11-28 - CS-1415 - CLOSED: the wave annex carries a `track` column - the open save-reader and echo-guard follow-ups ordered by ordinal, each row routed product, lane or fill, with no reserved slot
 Verification: `docs/item_notes/wave-plan.md` (the `track` column after `chain` in the header, the separator and every
 row, and the last bullet of its Pointers block, which names this record as the owner of the cell grammar and the route
