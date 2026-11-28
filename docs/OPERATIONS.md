@@ -1121,6 +1121,45 @@ The wave-end ledger record carries two lines directly below its EXIT RECORD bloc
 outside it, so the block's key list is unchanged: `pushes blocked by the provenance census: <n>`
 (target 0) and `briefs carrying the standing lines unchanged: B of B` (both counting briefs).
 
+**The lane between sessions.** One lane, `queue`, runs between sessions only, as this
+tree's lane policy under MAIN's order; nothing is asked of the operator, and no gap length
+is asked of them. It starts only after the ritual push has read back with the remote ref
+equal to HEAD by full SHA, and NO lane is launched in a gap that follows an unpushed wave
+(the four stops of the one push above). Then `ops/loop/control/lanes/QUEUE_STOP` is
+removed and READ ABSENT, and `ops/loop/control/lanes/QUEUE_DRAINED` too when present, the
+delete method said before either is removed. Three reads come first: the run count in the
+budget file (named without its figure); free RAM, by the probe spelled under "B and G move
+only on an exit record" above, pointed at and not repeated (the gate's status command
+prints the queue, not RAM); and the suite gate queue, by that status command. The scope
+pointer `CLOCKSPEED_LANE_SCOPE_QUEUE` is set to the gap's scope for that process only, in
+the launching shell, never blank and never at user or machine scope; `-Cycles` equals the
+number of items in the scope, never the launcher default; the launch line is the one in
+10.4. The act belongs to the ritual's own sub-agent, after done.md's step 8 read-back and
+before its step 10 mark. Nothing is committed after the push, so no tracked file records
+the launch: its record is the driver's own cycle log (the first row after the push) and
+the lane lock, both gitignored and named here in words, and the next session's first act
+reads them, with the driver process, to tell whether a lane started. The entry rule:
+session start places QUEUE_STOP and does not wait for the driver; every finished landing is
+graded (one adversary frozen at the landed SHA and one distinct adjudicator each) before
+any new build; an in-flight cycle ends on its own, its claimed row stays out of the wave,
+and only the pushes are serialised. The lane pushes from its own worktree, so local main
+falls behind, and the one route back is a fast-forward: after `git fetch origin main`,
+local main is fast-forwarded only when ALL hold: `git merge-base --is-ancestor HEAD
+origin/main` exits 0; `git status --porcelain` is empty; every commit of `git log
+--format=%H HEAD..origin/main` lies inside the `commit.pre` to `commit.post` range of a
+cycle row of the cycle log with `commit.advanced` true; and every one has the operator
+identity as author and committer. A commit the responder made is unattributed, because its
+status record names no commit, and so is any commit whose `commit.pre` or `commit.post`
+cannot be read; either takes the STOP below until a filed unit makes that record name its
+commits. Then `ops/fleet_kit/fleet_gitlock.py run --owner <id> -- git merge --ff-only
+origin/main`, a re-read, and the grading of the entry rule above. Any other shape
+(divergence, an unattributed or non-operator commit, a remote ref outside the set the
+first-act read (a) of `CS-NEXT-SESSION.txt` names) is that file's existing STOP plus a
+distinct adjudicator. Never a merge commit, never a force push. A track row takes a slot by
+its route in the wave annex: product with the chain it serves, lane in a lane scope, fill
+only where no ready, file-disjoint product slice can take the slot. The track has no
+reserved slot.
+
 ### 10.9 Shared documents: ADR numbers, the doctrine and the specification
 
 Three kinds of text are written by more than one slice and so have one route each. This
