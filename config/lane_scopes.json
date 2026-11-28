@@ -30,7 +30,11 @@
     "excluded to quiet a red without saying why - the reason field is the whole point.",
     "",
     "Do not add a phase gate row and do not add a docs/GATED.md id; both are refused",
-    "anyway - tools/headless-queue.md section 5 FENCE 1 and FENCE 2."
+    "anyway - tools/headless-queue.md section 5 FENCE 1 and FENCE 2.",
+    "GAP SCOPES: a scope with a wave key (the annex wave id of the lane row holding its members) is graded by",
+    "tests/ops/test_lane_scope.py: 2 items at most until an exit record raises the cap, no anchor_phase, excluded {}.",
+    "Delete a closed id from EVERY scope that names it, and delete a gap scope whose last member closed, so no scope",
+    "is left empty. The launch rule: docs/OPERATIONS.md section 10.8, the lane between sessions."
   ],
   "scopes": {
     "save-reader": {

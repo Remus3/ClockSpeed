@@ -185,10 +185,10 @@ budget file first). The RAM, PRODUCT BEFORE PROCESS, STOP (QUEUE_STOP, CS-1342) 
 BASE, lines 132-134.
 
 === THE LANES ===
-NONE LIVE; no lane relaunch. Scopes: advisor-ranking holds CS-1398; dashboard excludes CS-1434 to CS-1440;
-product-slices went with the CS-1360 close. By THE PLAN a lane runs only between sessions, on one named scope (its Part
-0 step 6). Full wording: THE 159 BASE, lines 136-147. Never touch a live lane or its files; keep any item main builds
-out of every lane scope while main builds it.
+NONE LIVE; PLANNED only: a lane starts after a wave's landing push reads back (OPERATIONS 10.8, the lane
+between sessions). No gap scope is declared: gap-w1 (CS-887, 1 cycle) shares surface/server.py with W1's slices.
+advisor-ranking holds CS-1398; dashboard excludes CS-1434 to CS-1440. Never touch a live lane or its files; keep
+any item main builds out of every lane scope.
 
 === OPERATOR (FLEET 1 - never ask; record if volunteered; physical acts batched) ===
 OWED NOW: the RAM ask and the optional Node ADR (NEXT ACTION 1). STILL OWED: CS-1207 - HALTED by a safety
