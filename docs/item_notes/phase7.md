@@ -900,6 +900,14 @@ six of them inside the window, and no log of failing ids kept at the time exists
 of the last one's hold. Earliest next closing read: on or after 2026-11-26 15:29 local, provided no later
 exit-nonzero row lacks failing ids from a log kept at the time.
 
+### Recorded 2026-11-28 by the session 164 closing read
+
+VERDICT: NOT CLOSED, and the window restarts. The deciding row, the 2026-11-28 05:00 local gated run, is a timing
+failure with no fix: `tests/save/test_workdir.py::test_many_threads_copying_one_save_all_succeed` (a WorkDirError
+from the shared-destination rename running out of its retry budget), a product defect fixed under its own new item.
+Earliest next closing read: 7 days after that fix lands on origin/main, provided every later exit-nonzero row cites
+failing ids from a log kept at the time.
+
 ## CS-1409
 
 ### Acceptance
