@@ -75,6 +75,14 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1450 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. MAIN ORDER 1512 (done.md items, ATTENDED-ONLY) recorded taken-for-attended; no headless work run started
+Verification: `CS-NEXT-SESSION.txt` (the lines naming CS-1450 to CS-1452 as interactive-only), `ROADMAP.md` rows CS-1450,
+CS-1451 and CS-1452, this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+SCOPE. The MAIN ORDER note of 2026-11-29 15:12 (provenance verified by tools/main_provenance.py) routes CS-1450, the
+done.md half of CS-1451, and CS-1452 to the next interactive session under MAIN's ruling headless-done-md. The headless
+inbox responder recorded it here as ordered and started no work run; the three rows stay OPEN and the ONE ANSWER is owed
+by that interactive session. The 14:15 W48 ORDER was already worked by MAIN's drive and answered at 14:30.
+
 ### 2026-11-28 - CS-1418 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. U-152: one batched operator ask in the hand-off, A2 in its asking form, and the mapping published for the wave annex
 Verification: `CS-NEXT-SESSION.txt` (the block led by ONE BATCHED, the last lines of THE SINGLE NEXT ACTION step 1,
 after READS (d), and the OPERATOR block's OWED NOW line), this record; `tests/test_done_ritual_arms.py`,
