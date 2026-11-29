@@ -1121,6 +1121,17 @@ The wave-end ledger record carries two lines directly below its EXIT RECORD bloc
 outside it, so the block's key list is unchanged: `pushes blocked by the provenance census: <n>`
 (target 0) and `briefs carrying the standing lines unchanged: B of B` (both counting briefs).
 
+**Filing records: the check runs before the first commit (CS-1451, MAIN W48 ORDER
+2026-11-29).** A filing batch's record - its `docs/LEDGER.md` batch record, the rows it
+adds to `ROADMAP.md` and the leaf sections it writes - is graded by its adversary or
+verdict pass on the UNCOMMITTED working-tree diff, frozen by `tools/freeze_witness.py`
+over those paths, BEFORE it is committed. The pass's fixes are applied, the witness is
+re-taken, and the record and its fixes land as ONE commit. A correction commit to a
+filing record on the day it was filed is the measured failure: the target is at most one
+per week that files plan rows, read from `git log` by subject. A pass that cannot run
+before the commit (a classifier stop, a usage limit) is recorded as such in the batch
+record, and its later correction is not counted against the target.
+
 **The lane between sessions.** One lane, `queue`, runs between sessions only, as this
 tree's lane policy under MAIN's order; nothing is asked of the operator, and no gap length
 is asked of them. It starts only after the ritual push has read back with the remote ref
