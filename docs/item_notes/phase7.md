@@ -1124,3 +1124,50 @@ Write-list:
 - clauses 13 to 21 (plan key U-157): `docs/LEDGER.md`, `BACKLOG.md`; the hand-off text is returned to the /done
 Clauses 13 to 21 are U-157's clauses 1 to 9, renumbered on from 13 as the plan directs (D83); a cross-reference inside them keeps U-157's own numbering, so its clause N is clause N + 12 here.
 
+
+## CS-1449
+
+### Acceptance
+
+1. Each unmerged local branch whose `git cherry main <branch>` prints no `+` line, and which no worktree has checked out and no hand-off KEPT REFS line names, gets `git update-ref refs/archive/<date>/<name> <sha>`; `git rev-parse refs/archive/<date>/<name>` reads back that SHA before the branch is retired. The `refs/archive/s152/` ref is the pattern.
+2. `git branch --no-merged main` then lists 50 or fewer branches, and every archived SHA resolves.
+3. The hand-off's NEVER `git branch -D` fence is ruled first by a distinct adjudicator for an archived, read-back branch (MAIN's ORDER allows -D only after the read-back proves the SHA is kept); the ruling goes in this item's `docs/LEDGER.md` record.
+
+### Filed 2026-11-29 by the MAIN W48 ORDER drive
+
+Source: MAIN ORDER 2026-11-29 14:15, item CS-1. Class: process. Not started: the classifying script was denied in the headless drive.
+
+## CS-1450
+
+### Acceptance
+
+1. `.claude/commands/done.md` gains one rule: a ritual starting under 12 hours after the last pushed ritual's end, on the same local date, is HELD - steps 0 to 7 and 10 run, step 8 does not, the hand-off records the push as held and the next session does not push first; the first ritual 12 hours or more later, or on a later local date, pushes every held commit in its one push.
+2. A held ritual merges a held flag and zero gated whole suites under its session key in this ritual's timing record.
+3. Check: that timing record shows at most one gated whole suite per local day over two weeks (the rule landing is the item; the two weeks are the check).
+
+### Filed 2026-11-29 by the MAIN W48 ORDER drive
+
+Source: MAIN ORDER 2026-11-29 14:15, item CS-2. Class: process. Not started: the write to `.claude/commands/done.md` was denied in the headless drive.
+
+## CS-1451
+
+### Acceptance
+
+1. `docs/OPERATIONS.md` section 10.8 carries the paragraph led `**Filing records: the check runs before the first commit**` (landed in the drive).
+2. `.claude/commands/done.md` steps 2 and 3 name the same rule for a record the ritual writes: its verdict pass runs on the uncommitted diff before step 7.
+3. Check: a week with plan filing has at most 1 same-day correction commit to a filing record, read from `git log` by subject.
+
+### Filed 2026-11-29 by the MAIN W48 ORDER drive
+
+Source: MAIN ORDER 2026-11-29 14:15, item CS-3. Class: process. Clause 1 landed; clause 2 waits on a permitted write to `.claude/commands/done.md`.
+
+## CS-1452
+
+### Acceptance
+
+1. `.claude/commands/done.md` step 6 gains one bullet: count the units closed in THE PLAN SCRATCH and write one hand-off line `PLAN BURN-DOWN: <done> of 501 units, <rate> per session so far, <left> sessions left at that rate`.
+2. Check: the line appears in two hand-offs in a row.
+
+### Filed 2026-11-29 by the MAIN W48 ORDER drive
+
+Source: MAIN ORDER 2026-11-29 14:15, item CS-4. Class: process. Not started: the write to `.claude/commands/done.md` was denied in the headless drive.

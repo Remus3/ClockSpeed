@@ -175,6 +175,12 @@ SESSION 159: a workflow resume after usage-limit refusals re-ran finished calls 
 - ID RACE: lanes allocate ids too (CS-1396 was renumbered after one collision): re-check before any new id; on a
   collision renumber the later filer.
 
+=== MAIN W48 ORDER (2026-11-29 14:15, ANSWERED by its headless drive; never re-answer) ===
+OPEN, ROADMAP rows and phase7 leaf sections: CS-1449 (W48 CS-1, branch archive-and-retire; the classify script was
+  denied in the drive; the NEVER -D fence needs a distinct adjudicator first), CS-1450 (W48 CS-2, held /done push),
+  CS-1451 (W48 CS-3; OPERATIONS 10.8 paragraph LANDED, done.md half owed), CS-1452 (W48 CS-4, plan burn-down line).
+  CS-1450 to CS-1452 need a write to .claude/commands/done.md, denied headless: do them in an interactive session.
+
 === MAIN ORDERS AND TIMING CARRIED ===
 R1. KIT: v33 adopted (CS-1447; v32 was CS-1403, v31 CS-1399); MAIN reads the remote. v27 step 3 NOT wired (nothing
     calls fleet_inbox.mark_seen; wiring needs a seen-ledger backfill first). MAIN byte-copied the 0026 and 0450
@@ -209,7 +215,7 @@ ROOT the E: checkout (ADR 0026), C: a junction. Land by cherry-pick, never merge
   linked worktree carries the M2 guard. Push from main only (CS-968).
 REFS: remotes exactly origin/HEAD, origin/main, tag v0.1.0; refs/preserve local (s146, s150, s150b, s150c, heads);
   refs/archive/s152 local (item 11). NEW IDS: `git grep`, `git log --all`, origin/main's ROADMAP.md first; the
-  responder and lanes allocate too (CS-1448 the highest filed; CS-1377 unallocated; CS-G11 the highest gate).
+  responder and lanes allocate too (CS-1452 the highest filed; CS-1377 unallocated; CS-G11 the highest gate).
 THE RESPONDER commits and pushes on main when live: its status file first; a refusal every tick: the proxy listener.
   Its tick may write one BUILD PIN DRIFT line here (158 D4).
 KIT v33 (CS-1447; OPERATIONS 12.7); never edit a kit file. Commits and pushes through fleet_gitlock.py (done.md steps 7

@@ -331,3 +331,7 @@ CS-1413 - a hand-off behind HEAD costs a session: open the next-action block wit
 CS-1414 - a new tracked file with no provenance row is found only by the wave's one push: name new files per slice and stamp them at each group landing - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1418 - the hand-off's operator asks sit in two blocks and state no default and no row each one frees - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1419 - the hand-off names a superseded kit, a stale highest id and no order after 2026-11-14 - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
+CS-1449 - MAIN W48 CS-1: 45 of 97 unmerged branches hold no unique patch; archive-ref each, read it back, retire the branch - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
+CS-1450 - MAIN W48 CS-2: chained sessions each run a gated whole suite; hold the push of a /done under 12 h after the last pushed one - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
+CS-1451 - MAIN W48 CS-3: a filing record's adversary pass runs after its first commit, so fixes land as same-day correction commits - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
+CS-1452 - MAIN W48 CS-4: no /done line burns the plan down; write units done of 501, units per session, sessions left - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
