@@ -43,6 +43,20 @@ kit's suite gate; the pre-push hook already does. Why: MAIN measured the /done m
 rising from 62 to 134 min while each ritual ran several gated whole suites through a
 machine with ONE suite slot.
 
+**THE 12-HOUR HELD PUSH (CS-1450, MAIN's W48 ORDER of 2026-11-29, item CS-2).** Chained sessions
+each ran a gated whole suite; one ritual per working day pushes. Step 0 decides it. A ritual whose
+start time is under 12 hours after the END of the last PUSHED ritual, on the SAME local date as
+that end, is HELD: steps 0 to 7 and 10 run, step 8 does NOT (no push, no suite, no gate figures),
+and step 9's read-back covers the hand-off only. The hand-off of a held ritual orders no push: in
+place of step 6's push wording it says "push of this commit HELD by the 12-hour rule (CS-1450);
+nothing pushed on purpose, no suite ran", and its next action reads the remote ref and CI for the
+last pushed HEAD but does NOT push first - HEAD ahead of the remote is expected. The first ritual
+12 hours or more after that end, or on a later local date, is not held and pushes EVERY held
+commit in its one push (its one gated whole suite). The CLAUDE.md section 6.1 "nothing unpushed"
+rule is narrowed for the held gap by this order, as for the flake path. A held ritual merges
+`held: true` and `gated_whole_suites: 0` under its session key in this ritual's timing record
+(step 8's MEASURE, start and end times only). The CS-700 window below outranks this rule.
+
 **THE CS-700 WINDOW - COMMIT NOTHING, RUN NO SUITE, PUSH NOTHING (CS-1323).** From the
 hand-off's CS-700 flip block step b until S12a, no commit of any kind lands on the main tree's
 `main` (session 131 Ruling Q1: a /done commit on top of the regeneration re-stales the citation
@@ -103,6 +117,12 @@ before anything else.
         UNKNOWN; output that lists `tools/sha_citation_historical.json` reads OPEN; output
         that does not list it reads CLOSED.
       OPEN or UNKNOWN changes steps 1 and 6 to 10 exactly as the window paragraph says.
+- [ ] READ THE 12-HOUR HOLD (CS-1450) and record HELD or PUSH, only when the window reads
+      CLOSED. In this ritual's timing record (named in words; step 8 names its path) take the
+      newest session key with `push_exit` 0 and no `held` flag; its `end` is the last pushed
+      ritual's end. HELD when this ritual's start (the line above) is under 12 hours after that
+      `end` AND on the same local date; otherwise PUSH. A missing, unreadable or empty record, or
+      a key with no `end`, reads PUSH - a doubt never holds a push.
 - [ ] PRE-FLIGHT: every checklist task done or carried into the hand-off.
 - [ ] State the item IDs (`CS-nnn`) this session closed. An item with no ID gets one now.
 - [ ] Classify each closed item into a tier: 0 cosmetic, 1 local logic, 2 schema / engine /
@@ -221,7 +241,8 @@ other context. WHAT GOES IN IT:
       commits - and AFTER that push, if the timing record carries `blocked_by_flake`, files
       that test as a `ROADMAP.md` or `BACKLOG.md` item. The hand-off states its own push in the step 6
       wording above - push pending at write time, push result and CI UNREAD - never
-      "pushed". When step 0 read the window OPEN or UNKNOWN, the next action orders NO push:
+      "pushed". When step 0 read HELD (CS-1450), the hand-off carries the held wording and the
+      next session does NOT push first. When step 0 read the window OPEN or UNKNOWN, the next action orders NO push:
       its first act reads the window signal again, and OPEN keeps the flip block's no-commit
       rule.
 - [ ] The open item IDs in priority order with their acceptance criteria.
@@ -312,6 +333,9 @@ or on UNKNOWN (above), this step does not run: commit nothing.
 MAIN 2026-10-12 DONE-SLOW ORDER, CS-1321: exactly ONE `git push` in the ritual that runs a
 suite - a push the suite gate or the git lock REFUSED ran none (GATE-REFUSAL PATH below). In
 the CS-700 window, or on UNKNOWN (above), this step does not run: push nothing, take no MEASURE.
+A HELD ritual (step 0, CS-1450) does not run the push or its read-back either: it leaves its
+commits local, takes only MEASURE's start and end times, and merges `held: true` and
+`gated_whole_suites: 0` into its session key there.
 
 - [ ] In Git Bash, never PowerShell (PowerShell 5.1's `2>&1` writes UTF-16 and wraps stderr
       lines): `python ops/fleet_kit/fleet_gitlock.py run --owner <session_id>.<agent_id> --
