@@ -285,13 +285,18 @@ other context. WHAT GOES IN IT:
       `PLAN BURN-DOWN: <done> of <total> units, <rate> per session so far, <left> sessions
       left at that rate`. `<total>` is read at each /done from `plan-score.json`, key
       `units_placed`, in THE PLAN SCRATCH (501 when this rule was filed, never restated as a
-      constant); `<done>` is the number of the units in `plan-units.json`, same folder, that
-      `plan-score.json` places (the scheduled units) whose item ID has a closing entry in
-      `docs/LEDGER.md`. `<rate>` is `<done>` over the sessions the plan has run - this
+      constant); `<done>` is the number of SCHEDULED units - the units in `plan-units.json`, same
+      folder, whose `key` is NOT in the `unscheduled` list of `plan-waves.json`, same folder
+      (that count must equal `<total>`, else the line reads unknown) - whose own `key`, or
+      for a dotted key the part before its first dot, is named in the heading of a
+      `docs/LEDGER.md` completion entry dated 2026-11-18 or later (the plan's first session,
+      159); a heading carrying `NOTHING CLOSED` does not count, and a unit's `host_item`
+      never counts. `<rate>` is `<done>` over the sessions the plan has run - this
       session's number minus 158, the plan's first session being 159 - to one decimal;
-      `<left>` is (`<total>` minus `<done>`) over `<rate>`, rounded up. With the scratch
-      folder or either file absent or unreadable (so `<total>` or `<done>` unreadable), or a
-      rate of 0, the line reads `PLAN BURN-DOWN: unknown (<reason>)` - never a guessed figure.
+      `<left>` is (`<total>` minus `<done>`) over `<rate>`, rounded up, and uses the
+      unrounded rate. With the scratch
+      folder or any of the three files absent or unreadable (so `<total>` or `<done>`
+      unreadable), or a rate of 0, the line reads `PLAN BURN-DOWN: unknown (<reason>)` - never a guessed figure.
 
 **HOW TO EMIT IT: A FILE, NOT A CHAT FENCE.** Operator directive, 2026-09-19. The fleet
 kit requires `<CODE>-NEXT-SESSION.txt` at the repo root in every tree (FLEET item 5). A
