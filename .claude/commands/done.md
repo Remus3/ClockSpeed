@@ -271,6 +271,14 @@ other context. WHAT GOES IN IT:
       and the CI run" (its pre-push suite is the ritual's one gated whole suite), and
       anything you could not verify - labelled unverified rather than
       rounded up to done.
+- [ ] THE PLAN BURN-DOWN LINE (CS-1452, MAIN's W48 ORDER item CS-4). Count the units closed
+      in THE PLAN SCRATCH (named in words in the hand-off's NAMES block), counted THIS run
+      from its record, never carried from the last hand-off's line, and write ONE hand-off
+      line: `PLAN BURN-DOWN: <done> of 501 units, <rate> per session so far, <left> sessions
+      left at that rate`. `<rate>` is `<done>` over the sessions the plan has run, one decimal;
+      `<left>` is (501 minus `<done>`) over `<rate>`, rounded up. With no plan scratch, no
+      count, or a rate of 0, the line reads `PLAN BURN-DOWN: unknown (<reason>)` - never a
+      guessed figure.
 
 **HOW TO EMIT IT: A FILE, NOT A CHAT FENCE.** Operator directive, 2026-09-19. The fleet
 kit requires `<CODE>-NEXT-SESSION.txt` at the repo root in every tree (FLEET item 5). A
