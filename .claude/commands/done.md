@@ -181,8 +181,10 @@ Append-only, NEWEST-FIRST, one entry per item:
       adversary pass on the UNCOMMITTED diff, frozen by `tools/freeze_witness.py` over those
       paths, BEFORE step 7. The pass's fixes are applied, the witness is re-taken, and the
       record and its fixes land as ONE commit in step 7, never as a same-day correction
-      commit. A pass that cannot run before step 7 (a classifier stop, a usage limit) is
-      recorded as such in the record itself.
+      commit. The pass is dispatched to a DISTINCT agent - an adversary or adjudicator that did
+      not write the record - so the ritual never grades its own record. A pass that cannot
+      run before step 7 (a classifier stop, a usage limit) is recorded as such in the record
+      itself.
 - [ ] NO BARE IGNORED PATH (CS-1323): never write a gitignored path - this ritual's timing
       record, anything under `ops/loop/control/` or `data/`, the local config - in backticks
       into `docs/LEDGER.md`, `WAKEUP_NOTES.md` or the hand-off. Name it in words ("this
