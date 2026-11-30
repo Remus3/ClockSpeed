@@ -75,6 +75,25 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1449 - CORRECTION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. The clause 2 baseline restated from the session 165 classification file, and the KEPT REFS line refit for clause 1
+Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clauses 1 and 2), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. Source: the session 165 distinct
+grader of CS-1449 and CS-1409, its record s165-grade-1449-1409.md in the sidecar Scratch folder.
+CLAUSE 2 BASELINE. The session 165 classification file (classify.tsv, written 21:53) lists 98 rows, and cs-1358-rebased
+(created 21:49) is one of them. The baseline is therefore those 98 rows minus cs-1358-rebased, which is 97, and 50 of
+those 97 are still unmerged (`git branch --no-merged main` lists 51 live, one of them cs-1358-rebased). This corrects the
+"created after that baseline" wording of the CS-1449 RETIREMENT EXECUTION RECORD above, which stands unedited: the branch was
+created BEFORE the classification file was written, and it is left out of the 97 by subtraction, not by date. The bound of
+50 holds on the 97.
+CLAUSE 1. The hand-off's KEPT REFS line named 7 retired refs, two of them cut to 4-character ids that match no ref, and
+still listed every branch of a worktree removed in sessions 160 to 164 as kept although 22 of them were retired this session.
+It now says every ref under refs/archive/s165/ (47) is the kept ref of its branch, and names the two branches of that class
+that still exist under refs/heads (their reflog creation falls in the session 159 to 164 window): the two
+live branches whose names start worktree-agent-a4ae and worktree-agent-a8b1 (each prefix names exactly one live branch and
+no archive ref). The hand-off ids were diffed before and after (regex CS-G?[0-9]+ and
+CS-G?[0-9]+(\.[0-9]+)?, sort -u, comm -23): none dropped, none added; 24987 bytes before, 24975 after.
+CS-1449 stays NOT CLOSED until a distinct grader re-grades clauses 1 and 2 at the next HEAD.
+
 ### 2026-11-29 - CS-1419 - CLOSED: the hand-off names the current kit, the highest id, every order and sent note, one Dependabot record and an opted-out board - all 21 clauses MET at 272ce171, clauses 1, 5, 6 and 17 by tree supersession
 Verification: `CS-NEXT-SESSION.txt` (the MAIN ORDERS line R1 and the STATE OF THE TREE kit line, THE ORDERS, the never re-send
 list, OPEN ITEMS CS-1231, the OWED sentence, READS (d)), `docs/LEDGER.md` (the CS-1419 U-151.2 and U-157 DECISION RECORDS

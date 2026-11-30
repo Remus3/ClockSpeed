@@ -26,9 +26,9 @@ THE ORDERS - moon_sync_inbox: the MAIN orders THE 159 BASE lists at lines 20-21 
   (kit v32), -2005 (README refresh), -2145 (drive-root items to the sidecar), 2026-11-27-1618 (kit v33) and the
   2026-11-27-2239 FIX, each ANSWERED (THE CHANNEL).
 THE KEPT REFS - the branches THE 159 BASE lists at lines 22-23, the a232 agent branch (CS-1358, unlanded; its name
-  starts worktree-agent-a232) and every branch of a worktree removed in sessions 160 to 164. NEVER `git branch -D`;
-  classify by content. Retired s165 (CS-1449), only at refs/archive/s165/<name>: backup-land1379-pre-rebase,
-  cs1384-table-route, cs1397-on-1374, kit-v30-adopt, review/cs1295-s151, worktree-agent-a08f, -ae3e (ids cut to 4).
+  starts worktree-agent-a232) and the live branches of a worktree removed in sessions 160 to 164
+  (worktree-agent-a4ae, -a8b1: 4-char prefixes, each one live). NEVER `git branch -D`; classify by content. Retired s165
+  (CS-1449): every ref under refs/archive/s165/ (47) is the kept ref of its branch, the 160-164 ones included.
 
 === THE SINGLE NEXT ACTION - SESSION 165, IN ORDER ===
 WAVE STATE - a hint; ROADMAP.md, docs/LEDGER.md and git by content win; record any difference.
