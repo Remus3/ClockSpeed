@@ -12,7 +12,8 @@ the main session does NOT run these steps. It dispatches the WHOLE of this comma
 every step below, with this file's text and the arguments as the prompt - to ONE
 sub-agent (the Agent tool, in the background by default), supervises it per FLEET
 item 12 - bounded slices to a deadline, never ending its turn waiting on one event -
-and relays ONLY its final line - `Done ritual complete, safe to clear`, or the
+and relays ONLY its final line (one exception: a `VERDICT PASS NEEDED` stop, CS-1451,
+step 2) - `Done ritual complete, safe to clear`, or the
 failure that stopped it - to chat. The sub-agent runs every step itself and never
 re-dispatches the whole command. The kit's PreToolUse hook
 `ops/fleet_kit/fleet_subagent_first.py` denies Bash, PowerShell, Read, Edit, Write, Grep,
@@ -182,8 +183,11 @@ Append-only, NEWEST-FIRST, one entry per item:
       adversary pass on the UNCOMMITTED diff, frozen by `tools/freeze_witness.py` over those
       paths, BEFORE step 7. The pass's fixes are applied, the witness is re-taken, and the
       record and its fixes land as ONE commit in step 7, never as a same-day correction
-      commit. The pass is dispatched to a DISTINCT agent - an adversary or adjudicator that did
-      not write the record - so the ritual never grades its own record. A pass that cannot
+      commit. The ritual sub-agent cannot dispatch, so after
+      step 6 it STOPS with the final line `VERDICT PASS NEEDED: <paths>`; the main session
+      dispatches a DISTINCT adversary or adjudicator on that uncommitted diff, then dispatches
+      the ritual again from step 7 with the verdict record's path as its argument. A ritual
+      that writes no filing record does not stop. A pass that cannot
       run before step 7 (a classifier stop, a usage limit) is recorded as such in the record
       itself.
 - [ ] NO BARE IGNORED PATH (CS-1323): never write a gitignored path - this ritual's timing
