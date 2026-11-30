@@ -593,6 +593,39 @@ Stage 0 acceptance (U-046, verbatim):
 7. Two runs of the script over the same install produce byte-identical reports; `tools/drift_guard.py` exits 0 after the doc slice.
 8. Negative: a group or entry absent from `DocsDocument.all_groups` (recognised and unknown groups together) is reported `present: no` and makes its class NO-GO; it is never guessed from another group or from a wiki.
 
+### Stage 0 - vehicle field spike (R-feat-zone-8)
+
+Filed 2026-11-29 by the session 165 U-046 landing, from the untracked report `<sidecars>/CS/Scratch/d2-vehicle-fields.md`. Names and presence only (D47, T3): no docs value, no description text, no entry count. Read through `resolve_game_dir` (clockspeed/data/locate.py), `read_docs_text` and `load_document` (clockspeed/data/docs_extract.py); presence from `DocsDocument.all_groups`; numeric means present on every entry of the set as a string the `_fraction` parser of clockspeed/data/registry.py accepts. Control (clause 2): `mSpeed` on `FGBuildableConveyorBelt` numeric, PASS. Unknown-group count: 0. Two runs of the script printed byte-identical reports.
+
+Presence (clause 1, all present: yes unless marked): train `FGBuildableRailroadStation`, `FGBuildableTrainPlatformCargo`, `FGBuildableTrainPlatformEmpty`, `Desc_Locomotive_C` and `Desc_FreightWagon_C`; truck `FGBuildableDockingStation`, `Desc_Truck_C`, `Desc_FluidTruck_C`, `Desc_Tractor_C` and `Desc_Explorer_C`; drone `FGBuildableDroneStation` and `Desc_DroneTransport_C`. Graded for no class: `Desc_CyberWagon_C` and `FGVehiclePathSegment`. Unassigned: none.
+
+Clause 3 mapping table, ruled by a distinct adjudicator from the names-only report (a cargo capacity per trip, b travel speed, c load and unload time or rate):
+
+| class | entry set | field | quantity |
+|---|---|---|---|
+| train | `Desc_FreightWagon_C` | `mInventorySize` | a |
+| truck | `Desc_Truck_C` | `mInventorySize` | a |
+| truck | `Desc_Tractor_C` | `mInventorySize` | a |
+| truck | `Desc_Explorer_C` | `mInventorySize` | a |
+| drone | `Desc_DroneTransport_C` | `mInventorySize` | a |
+| train | `FGBuildableTrainPlatformCargo` | `mTimeToCompleteLoad` | c |
+| train | `FGBuildableTrainPlatformCargo` | `mTimeToCompleteUnload` | c |
+| truck | `FGBuildableDockingStation` | `mItemTransferRate` | c |
+| truck | `FGBuildableDockingStation` | `mLoadUnloadCycleLength` | c |
+| truck | `FGBuildableDockingStation` | `mMaximumStackTransferRate` | c |
+
+Candidates ruled out, no row: `mInventorySize` on `Desc_FluidTruck_C` (it carries mIsFluidStorageInventory; what a fluid slot holds and in which unit is game-code meaning, not a docs field - uncertain, so refuted); `mInventorySize` on `Desc_CyberWagon_C` (graded for no class (clause 1)); `mTransferSpeed` on `FGBuildableDroneStation` (unclear whether it is a speed, a duration or a pacing factor of the station transfer; not flight speed - uncertain, so refuted); `mStackTransferSize` on `FGBuildableDroneStation` (the stack-unit objection is gone, but it is only part of (c), and its time partner mTransferSpeed is out).
+
+The (a) rows count slots: items per trip is `mInventorySize` times the cargo item's own `mCachedStackSize`, an item-side field (no class row) that is numeric and non-zero on every entry of every group carrying it; `mStackSize` is not numeric. No authored constant enters.
+
+VERDICT train: NO-GO - missing (b) travel speed
+VERDICT truck: NO-GO - missing (b) travel speed
+VERDICT drone: NO-GO - missing (b) travel speed and (c) load and unload time or rate
+
+Stage b may read no vehicle field: no class is GO, so the card keeps `LINE_NOT_MODELLED` for trains, trucks and drones (D46). What reopens it: the BACKLOG.md line under `## Session 159 residuals`.
+
+Adversary pass (session 165): VERDICT STANDS. A distinct adversary read the report and found no vehicle travel-speed field in any of the 114 docs groups, so the three NO-GO verdicts above hold.
+
 ## CS-1428
 
 ### Filed 2026-11-24 by the session 161 wave 0 filing

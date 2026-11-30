@@ -1482,3 +1482,7 @@ one DECISION RECORD in `docs/LEDGER.md`, and the trigger on each line is the rul
 - CS-603 and CS-613 are BUILD-MAIN rows sitting on annex lane rows (W13 and W36, Lane scope cell "lane gap"), so no gap scope may take them (the CS-1417 close residual) - TRIGGER: the W13 entry or the next re-pack, whichever comes first - Rev: the trigger firing, or an adjudicator
 - 14 annex lane rows rely on the CS-1417 clause 4 exemptions (not dispatchable yet, or an interactive group slot), so every gap declaration must re-run the clause 4 order check and read `order faults 0` before the scope lands - TRIGGER: each gap-scope declaration - Rev: the trigger firing, or an adjudicator
 - No owner is named yet for declaring a gap scope at each wave's landing (CS-1417 clause 1 says no later than that wave's landing, and names no writer) - TRIGGER: the first wave landing that holds a BUILD-LANE row passing clause 3 - Rev: the trigger firing, or an adjudicator
+
+## Session 159 residuals - filed 2026-11-29 under product before process
+
+- D2 vehicle model (train, truck and drone): a round-trip throughput for train, truck and drone, its model in `clockspeed/solve/` - TRIGGER: the shipped docs export (b) travel speed for train and truck; (b) travel speed and (c) load and unload time or rate for drone. The spike: `docs/item_notes/phase5.md`, the D2 section, stage 0.

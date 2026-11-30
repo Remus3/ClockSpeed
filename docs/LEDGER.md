@@ -75,6 +75,32 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1418 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 8 amended by a distinct adjudicator, session 165; clause 10 FAILS
+Verification: `docs/item_notes/phase7.md` (CS-1418 `### Acceptance`, clause 8), `CS-NEXT-SESSION.txt` (the plan's name,
+byte count and sha256 pin), this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+CS-1418 clause 8 AMENDED by a distinct adjudicator, session 165: the original wording FAILS (plan Part 1 line 469 uses a
+colon form); the plan is never edited and has no re-issuer, so it would never close; the operator sees the same meaning.
+Clause 10 FAILS at b11dc968: the hand-off is 25469 bytes, over 25000. NOT A COMPLETION.
+READ BACK: the plan's sha256 matched the pin in `CS-NEXT-SESSION.txt` this session, and its line 469 holds the D110 string
+byte-exact, then "about five minutes" and "borderless mode" in the same row.
+
+### 2026-11-29 - CS-1419 - CORRECTION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 9 (the ID diff): the earlier record quotes strings its cited report does not hold
+Verification: `CS-NEXT-SESSION.txt`, the sidecar Scratch files `s164/done/iddiff_report.txt` and `s165-cs1419-grade.md`,
+this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. The earlier CS-1419
+record is not edited; this later record corrects it.
+CORRECTION. The earlier CS-1419 record's CLAUSE 9 paragraph says it QUOTES the reader report `iddiff_report.txt`. That
+file holds none of the quoted strings ("Distinct CS- tokens: BEFORE has 98", "Dropped (in BEFORE, not in AFTER): none",
+"VERDICT: CONFIRMED (no IDs dropped)"); "VERDICT: CONFIRMED" appears only in the writer's draft `ledger_done.txt`. The
+report, verbatim, in full: "before=98 after=102" / "dropped: none" / "added: ['CS-1204', 'CS-1243.4', 'CS-1448',
+'CS-936.1']" / "cmds: git show 53ebcdab...:CS-NEXT-SESSION.txt; python s164-done-iddiff.py (regex
+CS-G?[0-9]+(\.[0-9]+)?)". The numbers agree with the earlier record; the quotation marks did not. Its script carries the
+writer's s164-done- prefix, so the reader's distinctness is unproven.
+INDEPENDENT DIFF, session 165 distinct adjudicator (authored, edited or specified no candidate; read-only): eb6fe3a1, the
+starting hand-off of session 164, to a4da89b7, the unit's own commit, the unit start and end and not a range: 98 ids to 102
+ids, none dropped, added CS-1204, CS-1243.4, CS-1448 and CS-936.1. The grade record is `s165-cs1419-grade.md` in the
+sidecar Scratch folder. Clause 9 SUBSTANCE holds; its record is now correct. NOT A COMPLETION: CS-1419 stays open on its
+other failing clauses, 4, 8 and 16, graded in the same file.
+
 ### 2026-11-29 - CS-1450 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. MAIN ORDER 1512 (done.md items, ATTENDED-ONLY) recorded taken-for-attended; no headless work run started
 Verification: `CS-NEXT-SESSION.txt` (the lines naming CS-1450 to CS-1452 as interactive-only), `ROADMAP.md` rows CS-1450,
 CS-1451 and CS-1452, this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.

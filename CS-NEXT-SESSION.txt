@@ -66,12 +66,12 @@ NEXT WAVE: W2
    local (or the first wave entry after), met only if every later exit-nonzero gated run kept a failing-ids log then.
 3. CS-1413: NOT CLOSED after S4 (session 164; clauses 5 and 7 UNMET; its LEDGER record); it waits on the WAVE W1
    END record plus a re-grade by a distinct adjudicator.
-4. THE TRACK (S163-R7): CS-1415 (U-144) and CS-1417 (U-147) CLOSED; this /done applied U-151.2 with U-157 (CS-1419)
-   and U-152 (CS-1418), LANDED NOT CLOSED until a distinct adjudicator grades each at this HEAD (CS-1419 clauses 1-21,
-   clause 9's id diff in its record; CS-1418 1-10). Then U-046, the D2 vehicle spike (THE PLAN lines 26181-26241; a
-   read-only research agent, scratch only), lands into CS-1427's leaf with the wave 1 landing (line 4387); then the
+4. THE TRACK: CS-1415 (U-144) and CS-1417 (U-147) CLOSED. CS-1419 (U-151.2, U-157) and CS-1418 (U-152) LANDED NOT
+   CLOSED: the s165 grade failed CS-1419 clauses 4, 8, 9 (record corrected), 16 and CS-1418 clause 10; CS-1418 clause 8
+   amended; fixed here, so a distinct adjudicator re-grades at the next HEAD. U-046 LANDED NO-GO (CS-1427 leaf stage 0;
+   BACKLOG Session 159 residuals); then the
    WAVE W1 END record (CS-1413 clause 7), OWING (G6) CS-1411 clauses 7 (value) and 10, CS-1414 clauses 6, 7's census
-   run and 8. Builders: none owed (CS-454.2 is CS-454's next part); B stays 2.
+   run and 8. Open fill rows (wave-plan.md): W10-G3-S2 CS-1151, W50-G3-S2 CS-807.1, W62-G3-S2 CS-852.1. Builders: none owed (CS-454.2 is CS-454's next part); B stays 2.
 5. NEXT PRODUCT WORK, W2 (THE WAVE PLAN): G1 CS-1439 part 3, CS-936.1; G2 CS-1204 (v0.2.0; FROZEN until a distinct
    adjudicator records its thaw on a fresh read-back, P4F-6), CS-454.2; G3 CS-909, CS-1243.4. CS-1439 parts 1 and 2
    join W2 (CS-1412).
@@ -92,7 +92,7 @@ U-142, U-140, U-143 landed NOT CLOSED; U-144, U-147 CLOSED; U-151.2, U-157, U-15
 KNOW FIRST: U-107.1 and U-107.2 are built and landed with U-107.3, never in wave 1 (P4F-1, P4F-21); whoever places
 QUEUE_STOP removes it at session end, before any lane launch and before /done; CS-909 closes in wave 2; CS-1366's read
 is the last merger-track unit.
-SCRATCH: NOBODY cleans, moves or tidies THE PLAN SCRATCH or THE PLAN TOOLS until the plan ends; FALLBACK-STOP stays
+SCRATCH: NOBODY cleans or moves THE PLAN SCRATCH or THE PLAN TOOLS until the plan ends; FALLBACK-STOP stays
 in its root unless a fallback runner is used; never run the unpatched P4 script or re-apply unit-spec corrections
 (the wave plan comes only from the pipeline CONTINUATION.md's state update 5 names).
 ASK: THE PLAN's Part 1 ask was put once by delivering the plan; the hand-off's batched block is U-152's (NEXT ACTION 1).
@@ -116,8 +116,7 @@ RESIDUALS FOR BACKLOG TRIAGE (160): Quantity accepts a subclass as the left oper
   too-large pin reason; the CS-846 ref classifier was not distinct from the cut's writer (U-052.6 caveat c); a workdir
   mid-write failure reads as a source failure (CS-1407). CS-1248 open (part 1 of 7); CS-913 GATED on CS-G06.
 SESSION 159: a workflow resume after usage-limit refusals re-ran finished calls (feedback drafted, NOT sent); THE
-  PLAN's ruling record has five in-place supersession marks (THE PLAN SCRATCH) a re-render would drop (P4F-13-type);
-  four chapter lines were corrected after the second sweep (checker and diff only).
+  PLAN's ruling record has five in-place supersession marks (THE PLAN SCRATCH) a re-render would drop (P4F-13-type).
 
 === THE UNVERIFIED (labelled, never rounded up) ===
 - CS-1361's repair: no verifier or adversary graded it (its LEDGER record). CS-1382's library re-read (CS-1388).
@@ -148,8 +147,7 @@ SESSION 159: a workflow resume after usage-limit refusals re-ran finished calls 
    "did not fail: exit 2" or a withheld exception: record it, an adjudicator; status over 255 never counts.
 10 CS-1291: R6's frozen-file grant DENIED (session 151); Rev: the operator's words or a measured pre-push-caused
    product block or red. NO GRANT, no edit.
-11 C13 REMAINDER: wording at THE 159 BASE, lines 86-90. This /done: 4 worktrees removed (ancestry or patch-id;
-   branches kept); REAP 0 removed, 1 kept (lane-0), 0 listed. CS-1402 moved cs1322-adv-tmp into the
+11 C13 REMAINDER: wording at THE 159 BASE, lines 86-90. CS-1402 moved cs1322-adv-tmp into the
    sidecar Scratch folder's e-root-2026-11-16. Retire by content.
 12 C14 RESIDUALS: nothing to do; relocated verbatim, THE S159 RELOCATION.
  HOLD: CS-815, CS-1318, CS-1304, CS-1291 (items 7 to 10).
@@ -175,11 +173,9 @@ SESSION 159: a workflow resume after usage-limit refusals re-ran finished calls 
 - ID RACE: lanes allocate ids too (CS-1396 was renumbered after one collision): re-check before any new id; on a
   collision renumber the later filer.
 
-=== MAIN W48 ORDER (2026-11-29 14:15, ANSWERED by its headless drive; never re-answer) ===
-OPEN, ROADMAP rows and phase7 leaf sections: CS-1449 (W48 CS-1, branch archive-and-retire; the classify script was
-  denied in the drive; the NEVER -D fence needs a distinct adjudicator first), CS-1450 (W48 CS-2, held /done push),
-  CS-1451 (W48 CS-3; OPERATIONS 10.8 paragraph LANDED, done.md half owed), CS-1452 (W48 CS-4, plan burn-down line).
-  CS-1450 to CS-1452 need a write to .claude/commands/done.md, denied headless: do them in an interactive session.
+=== MAIN W48 ORDER (2026-11-29 14:15, ANSWERED 14:30 by its headless drive; never re-answer) ===
+OPEN (ROADMAP.md and the phase7 leaf own them): CS-1449 (W48 CS-1), CS-1450 (CS-2), CS-1451 (CS-3),
+  CS-1452 (CS-4); CS-1450 to CS-1452 need a done.md write: interactive session.
 
 === MAIN ORDERS AND TIMING CARRIED ===
 R1. KIT: v33 adopted (CS-1447; v32 was CS-1403, v31 CS-1399); MAIN reads the remote. v27 step 3 NOT wired (nothing
@@ -275,10 +271,9 @@ KIT v33 (CS-1447; OPERATIONS 12.7); never edit a kit file. Commits and pushes th
 === THE CHANNEL AND EXTERNAL CONDITIONS ===
 OWED: G3-FIX item 1 step e (NEXT ACTION 1) rides the next batched ANSWER. SENT, each 1 of 1 in the delivery record,
 never re-send: 2026-11-14 11:30 (MAIN 0931); 11-15 05:17 (kit v31); 11-16 20:37 (MAIN 2005); 11-16 22:45
-(MAIN 2145: delivery row verified, no outbox copy, do not recreate); 11-17 05:02 and 07:04 (kit v32; 07:04 supersedes
-05:02); 11-27 23:00 (MAIN 2239 FIX: in the delivery record, no outbox copy, missing from SENT until this /done; do
-not recreate); 11-28 04:47 (kit v33 NOT ADOPTED; the outbound cap log has no 04:47 row); 11-28 15:55 (kit v33
-ADOPTED, G3-FIX item 1, CS-1361 and CS-1390; supersedes 04:47); earlier: THE 157 BASE, CHANNEL. Never answer an
+(MAIN 2145: no outbox copy, do not recreate); 11-17 05:02 and 07:04 (kit v32; 07:04 supersedes
+05:02); 11-27 23:00 (MAIN 2239 FIX: delivery record only, no outbox copy; do not recreate); 11-28 04:47 (kit v33 NOT ADOPTED; the outbound cap log has no 04:47 row); 11-28 15:55 (kit v33
+ADOPTED, G3-FIX item 1, CS-1361 and CS-1390; supersedes 04:47); 11-29 14:30 (MAIN W48 1415); earlier: THE 157 BASE, CHANNEL. Never answer an
 answer. MAIN's 13:16 RULING: no reply. Cap 12 a day.
 KIT v33 (MAIN ORDER 2026-11-27-1618, verified; CS-1447): adopted in session 164; G3-FIX item 1 steps a-d read back
 (enforce_admins false, contexts [fleet-identity-guard], the rest unchanged).
