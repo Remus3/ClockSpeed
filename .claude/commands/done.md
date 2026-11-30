@@ -275,13 +275,18 @@ other context. WHAT GOES IN IT:
       anything you could not verify - labelled unverified rather than
       rounded up to done.
 - [ ] THE PLAN BURN-DOWN LINE (CS-1452, MAIN's W48 ORDER item CS-4). Count the units closed
-      in THE PLAN SCRATCH (named in words in the hand-off's NAMES block), counted THIS run
-      from its record, never carried from the last hand-off's line, and write ONE hand-off
-      line: `PLAN BURN-DOWN: <done> of 501 units, <rate> per session so far, <left> sessions
-      left at that rate`. `<rate>` is `<done>` over the sessions the plan has run, one decimal;
-      `<left>` is (501 minus `<done>`) over `<rate>`, rounded up. With no plan scratch, no
-      count, or a rate of 0, the line reads `PLAN BURN-DOWN: unknown (<reason>)` - never a
-      guessed figure.
+      in THE PLAN SCRATCH (named in words in the hand-off's NAMES block), counted THIS run,
+      never carried from the last hand-off's line, and write ONE hand-off line:
+      `PLAN BURN-DOWN: <done> of <total> units, <rate> per session so far, <left> sessions
+      left at that rate`. `<total>` is read at each /done from `plan-score.json`, key
+      `units_placed`, in THE PLAN SCRATCH (501 when this rule was filed, never restated as a
+      constant); `<done>` is the number of the units in `plan-units.json`, same folder, that
+      `plan-score.json` places (the scheduled units) whose item ID has a closing entry in
+      `docs/LEDGER.md`. `<rate>` is `<done>` over the sessions the plan has run - this
+      session's number minus 158, the plan's first session being 159 - to one decimal;
+      `<left>` is (`<total>` minus `<done>`) over `<rate>`, rounded up. With the scratch
+      folder or either file absent or unreadable (so `<total>` or `<done>` unreadable), or a
+      rate of 0, the line reads `PLAN BURN-DOWN: unknown (<reason>)` - never a guessed figure.
 
 **HOW TO EMIT IT: A FILE, NOT A CHAT FENCE.** Operator directive, 2026-09-19. The fleet
 kit requires `<CODE>-NEXT-SESSION.txt` at the repo root in every tree (FLEET item 5). A
