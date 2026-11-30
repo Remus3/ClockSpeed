@@ -75,6 +75,177 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1419 - CLOSED: the hand-off names the current kit, the highest id, every order and sent note, one Dependabot record and an opted-out board - all 21 clauses MET at 272ce171, clauses 1, 5, 6 and 17 by tree supersession
+Verification: `CS-NEXT-SESSION.txt` (the MAIN ORDERS line R1 and the STATE OF THE TREE kit line, THE ORDERS, the never re-send
+list, OPEN ITEMS CS-1231, the OWED sentence, READS (d)), `docs/LEDGER.md` (the CS-1419 U-151.2 and U-157 DECISION RECORDS
+of 2026-11-28 and the CS-1419 records of 2026-11-29), `BACKLOG.md` (the Dependabot bullet), `WAKEUP_NOTES.md` (the session
+162 entry); `tests/test_ledger_entry_shape.py::test_no_dated_record_sits_outside_the_entries_section`,
+`tests/test_docs_citations.py::test_every_path_name_citation_in_a_guarded_doc_resolves`,
+`tests/test_dated_headings.py::test_a_provenance_date_is_fine_in_a_live_file`,
+`tests/test_tier1_budget.py::test_the_budget_guard_is_registered_and_reported`,
+`tests/test_done_ritual_arms.py::test_the_hand_off_orders_no_push_inside_the_window` and `tools/drift_guard.py`,
+`tools/doc_budget.py`, `tools/sha_citation_gate.py`. No test is named for this item alone: its acceptance grades prose in
+the hand-off by grep, and the clause 8 and 21 commands are the test targets.
+SCOPE. Plan key U-151 (parts U-151.1, U-151.2) and U-157 (clauses 13 to 21), class process, wave W0b merger track, applied by
+the session 164 /done and corrected by the session 165 commits e3326d32 and 272ce171 (resolve each with `git log main
+--fixed-strings --grep` on its subject). Its earlier states: LANDED NOT CLOSED, the session 165 grade failed clauses 4, 8, 9,
+16 (corrected in place; the 2026-11-29 CORRECTION and DECISION records above this one).
+READER. The session 165 distinct final grader, who authored, edited or specified no candidate, gave no earlier
+session 165 grade and is not the hand-off's writer. The candidate was pinned at 272ce171a93bcb717273f26563fb2c0dea3ea052
+in a scratch clone with a clean porcelain; `tools/freeze_witness.py` read the same tree hash before and after (686 tracked
+files; only bytecode moved, from the grader's own pytest run). Source: the session 165 sidecar Scratch folder,
+s165-final-grade-1418-1419.md.
+VERDICT: CLOSE, all 21 clauses MET at 272ce171. Gates, observed by the grader: `python tools/doc_budget.py` rc 0 PASS (43 measured, 0 over); `python tools/drift_guard.py` rc 0 (11 PASS, CLEAN);
+`python tools/sha_citation_gate.py` rc 0 PASS; the five doc test files `tests/test_done_ritual_arms.py`,
+`tests/test_dated_headings.py`, `tests/test_tier1_budget.py`, `tests/test_ledger_entry_shape.py` and
+`tests/test_docs_citations.py` rc 0 (814 passed); `python ops/fleet_kit/fleet_done.py archive --auto` rc 0, "archive skipped:
+hand-off 24987 B is under 27648 B"; `wc -c CS-NEXT-SESSION.txt` 24987.
+THE ID DIFF, CS-1418 clause 10 and CS-1419 clause 9, quoted WORD FOR WORD from that record (this grader's own run,
+regex CS-G?[0-9]+ and CS-G?[0-9]+(\.[0-9]+)?, sort -u, comm -23; a blank line after "dropped:" means none dropped; the
+two "dotted" lines end in one space exactly as the grader's record does):
+
+== a4da89b7 -> 272ce171: 97 old ids, 108 new ids; dropped:
+
+== eb6fe3a1 -> 272ce171: 94 old ids, 108 new ids; dropped:
+
+dotted a4da89b7 102 -> 272ce171 113 dropped: 
+dotted eb6fe3a1 98 -> 272ce171 113 dropped: 
+(A fifth line in the grader's record, "829fe5dc dropped:", is the grader's check of the s163 hand-off and is also blank.)
+THE GRADER'S RULING ON CLAUSES 1, 5, 6 AND 17 (a COMMON-MODE RISK the grader named): these four were written against plan HEAD,
+kit v32, and are met only because the tree has moved past that wording; the writer self-ruled it in the U-151.2 record, so
+the grader re-probed each fact independently and rules them PASS. Clause 1: `ops/fleet_kit/MANIFEST.json` reads version 33,
+and the MAIN ORDERS line R1 and the STATE kit line both name v33 citing CS-1447 (R1 also cites CS-1403 for v32); the STATE
+line does not cite CS-1403 because "(32 at plan HEAD)" floats the version and the citation follows the adoption record
+(CLAUDE.md section 8), so citing CS-1403 for a v33 claim would be false; "v31 adopted|KIT v31" counts 0. Clause 5: CS-1231
+reads "at v20.1, at v32 and at v33" and waits on a kit newer than v33; the two WAITING ON additions are omitted because the
+tree discharged both - `gh api` branch protection reads enforce_admins false and contexts [fleet-identity-guard] (G3
+applied), and the kit v33 diff 30157505..82b4c064 carries E-ROOT-KIT K1 (drive-root worktree refusal) and K2 (TEMP, TMP and
+FLEET_SCRATCH to the sidecar). Clause 6: CS-1361 and CS-1390 rode the 2026-11-28 15:55 ANSWER (the outbox copy was read, both
+present) and "the v31 push result" counts 0. Clause 17: the record states the as-found premise and the post-G3-FIX state, and
+the unit changed no protection. Further clause reads: clause 2 "CS-1452 the highest filed" (`git grep` and `git log --all`
+both top out at CS-1452); clause 4 six stamps under never re-send, later 11-27 23:00, 11-28 04:47, 11-28 15:55 and 11-29 14:30
+named, the outbox holding nothing newer than 11-29 14:30; clause 10 `docs/handoff-archive` untracked-empty, `archive --auto`
+prints "archive skipped"; clause 13 one Dependabot DECISION RECORD with three states, "Dependabot stays off" 0 in all three
+files; clause 18 no diff under `ops/fleet_kit`, `CLAUDE.md` or `.github` in eb6fe3a1..272ce171; clause 20 no
+dependabot.yml in the repository (the clause 20 negative holds).
+RESIDUAL (outside the graded clauses, the grader's): MAIN ORDER 2026-11-29-1512 - the CS-1450 record says its ONE ANSWER is
+owed by the interactive session, and the hand-off's OWED line names only G3-FIX step e, so the next /done adds it;
+2026-11-14 11:30 has a delivery record and no outbox copy (unverified); a4da89b7 -> 272ce171 dropped non-id text ("four
+chapter lines were corrected after the second sweep").
+THE ACCEPTANCE, CARRIED VERBATIM because deleting the leaf section removes its only tracked holder (161 D5); the filing note
+and write-list follow it:
+### Acceptance
+
+All clauses grade `CS-NEXT-SESSION.txt` at the commit that closes the row.
+1. Kit: the kit version it names equals `version` in `ops/fleet_kit/MANIFEST.json` (32 at plan HEAD) in both places (the MAIN ORDERS line R1 and the STATE OF THE TREE kit line), each citing CS-1403. `grep -c "v31 adopted\|KIT v31" CS-NEXT-SESSION.txt` prints 0.
+2. Highest id: the NEW IDS line names the highest id the allocator reads at that commit (CS-1403 at plan HEAD, higher after the wave 0 filing). `grep -c "CS-1401 the highest" CS-NEXT-SESSION.txt` prints 0.
+3. Orders: THE ORDERS names MAIN 2026-11-16-1947, -2005 and -2145, each ANSWERED with its stamp: 1947 by 2026-11-17 07:04 (which supersedes 05:02), 2005 by 2026-11-16 20:37, 2145 by 2026-11-16 22:45.
+4. Sent list: it names 2026-11-14 11:30, 2026-11-15 05:17, 2026-11-16 20:37, 2026-11-16 22:45, 2026-11-17 05:02 and 2026-11-17 07:04, plus any note sent later, under "never re-send"; the 22:45 note reads "delivery row verified, no outbox copy, do not recreate".
+5. Holds and waits: OPEN ITEMS CS-1231 reads NOT MET at v20.1 and again at v32 (one commit, no gate-only commit first), waiting on a MAIN kit newer than v32. WAITING ON gains MAIN's G3 ruling (the identity-guard required check, unapplied) and the kit version that fixes the drive-root lane-worktree fallback and child temp variables (MAIN 2145 section 5). Rewrap-proof check (a line grep misses a phrase that wraps): with every whitespace run collapsed to one space the file holds no "newer than v31" and no "UNREAD at v31" (2 and 1 at plan HEAD), and the CS-1231 item holds "at v32". The CS-815 item, the HOLD list and "the CS-815 FIX in a kit version" are unchanged unless a recorded U-155 ruling in `docs/LEDGER.md` says CS-G09 is discharged.
+6. Owed ANSWER: the next batched ANSWER carries CS-1361's landing and CS-1390's close; "the v31 push result" is gone (the 07:04 ANSWER reported the remote at the v32 head).
+7. Board and drive root: the step 0 board render is removed and one phrase says the tree is opted out of FLEET 18 (`ops/status_board.json` has no `opt_in`). `grep -c "fleet_board.py render" CS-NEXT-SESSION.txt` and `grep -c "at the E: root" CS-NEXT-SESSION.txt` each print 0; the C13 line names the moved folder as in the sidecar Scratch folder, or "moved off the drive root, location UNREAD".
+8. Size and guards: `wc -c CS-NEXT-SESSION.txt` under 25000; `python tools/doc_budget.py`, `python tools/drift_guard.py` and `python tools/sha_citation_gate.py` exit 0; `.venv/Scripts/python.exe -m pytest tests/test_done_ritual_arms.py tests/test_dated_headings.py tests/test_tier1_budget.py tests/test_ledger_entry_shape.py -q` exit 0. `grep -ci "headroom" CS-NEXT-SESSION.txt` prints 0 (no budget figure restated as a rule).
+9. Nothing dropped: every `CS-<digits>` and `CS-G<digits>` token of the hand-off this /done started from is in the new file, or is named in the record with its reason (closed this session, with its ledger record). The diff is run by a reader that did not write the rewrite, and its output is quoted in the record.
+10. Route, outcome only (not re-ruled here: D80 and the session 159 route ruling both stand, and both forbid the kit archive): `git ls-files docs/handoff-archive` prints nothing; no DECISIONS IN FORCE wording is copied into `docs/history_notes.md`; nothing is dropped (clause 9). `python ops/fleet_kit/fleet_done.py archive --auto` still runs and prints `archive skipped`. OPEN ITEMS no longer lists S0 RULING 3; the route is one DECISIONS IN FORCE line with its Rev. The record names how the byte room was made and under which ruling: each block relocated verbatim to the end of `docs/history_notes.md` (the session 159 route ruling, Route B, names four closed blocks), each line tightened in place (D80; a tightened decision line keeps the gist and Rev of 156 D2, 156 D7, 157 D2 and 157 D7), or "no block relocated, no line tightened". No order of means is mandated.
+11. Kept: the first-act reads stay step 1 of THE SINGLE NEXT ACTION; `WAKEUP_NOTES.md` names the README refresh, CS-1402 and CS-1403 inside a session entry in its own `## Session <n> - <YYYY-MM-DD> - <focus>` shape (`grep -c "CS-1403" WAKEUP_NOTES.md` at least 1).
+12. Inbox, nothing unclassed: every inbox note stamped after the last order the starting hand-off lists (2026-11-14-0936) that is not one of clause 3's three orders is classed in the worksheet as ack, information or terminal (at plan HEAD: 2026-11-16-2109 and 2026-11-17-2119). A hand-off line changes for such a note only if it is an ORDER or a FIX; a decision line it bears on (the ruff pins of 157 D3) is checked and the verdict written in the worksheet.
+13. `docs/LEDGER.md` holds ONE record under the row's id, headed DECISION RECORD. NOT A COMPLETION RECORD, that states three Dependabot states separately, each with the date it was read back: (a) vulnerability alerts ON; (b) automated security fixes found "enabled false, paused false" and LEFT AS FOUND because MAIN ORDER 2026-11-16-1947 G5 orders the found state left and quoted; (c) version updates: no `dependabot.yml`. Standing negative, not a red-first arm (it already prints 0 for each file at plan HEAD): `grep -c "Dependabot stays off" docs/LEDGER.md BACKLOG.md CS-NEXT-SESSION.txt` prints 0 for each file.
+14. State (c) carries its reason (each version bump would be process work with no product block: D83, Settled product before process), its owner (`BACKLOG.md`, the session 128 residual line on MAIN's 2026-10-05 supply-chain ORDER) and its reverser (that line's own TRIGGER). The record says this discharges the "revisit after kit v32" deferral of the 2026-11-16 20:37 ANSWER.
+15. `BACKLOG.md`: that one bullet gains exactly this sentence, placed as its own clause directly before the bullet's closing `TRIGGER:` clause so that the TRIGGER clause stays last, and nothing else in the file changes: "`dependabot.yml` was decided NOT ADDED (the Dependabot decision record in `docs/LEDGER.md`): alerts stay on and each session's first act counts them; reversed by this line's TRIGGER." `git diff --stat BACKLOG.md` shows one line changed or a rewrap of that bullet only.
+16. Hand-off: READS (d) of THE SINGLE NEXT ACTION gains the count of open Dependabot alerts and the rule "an open alert on a shipped runtime dependency (Electron, undici) is a top item that session". `grep -c "Dependabot" CS-NEXT-SESSION.txt` prints at least 1 (0 at plan HEAD). The addition is at most 200 bytes (the exact text under Parts is 180) and `wc -c CS-NEXT-SESSION.txt` stays under 25000. A read of Parts step 1 that fails (403, 404 or no network) does not block clauses 1, 4 or 5: recorded UNREAD with its HTTP status and the 07:04 ANSWER's lines quoted as the last read, it counts as met.
+17. G3: the same record states that the `fleet-identity-guard` required status check is UNAPPLIED by adjudication (branch protection exists without required status checks, admin enforcement is on, and MAIN's note forbids touching admin enforcement), that MAIN was asked twice (the 2026-11-17 05:02 and 07:04 ANSWERs), and that it is never asked again; it waits on MAIN. `gh api` shows no change to branch protection made by this unit.
+18. FLEET item 17 ("alerts and security updates stay on") against the found state (b): NOT decided locally and NOT sent as a question. D83 rules it kit text, not an open local or MAIN question; the found state was already quoted to MAIN in the 07:04 ANSWER as G5 ordered. The record states both texts and that no remote setting was changed. `git diff` shows no edit under `ops/fleet_kit/` and none to the FLEET-COMMON block of `CLAUDE.md`.
+19. Negative, channel: no outbound note is authored and no line is added to the owed ANSWER by this unit. The outbox holds no new file, and the hand-off's OWED sentence differs from U-151 clause 6 by nothing.
+20. Negative, repository: no .github/dependabot.yml exists (git ls-files .github/dependabot.yml prints nothing) and no workflow file changes.
+21. `python tools/drift_guard.py` exit 0; `.venv/Scripts/python.exe -m pytest tests/test_ledger_entry_shape.py tests/test_dated_headings.py tests/test_docs_citations.py -q` exit 0; `python tools/sha_citation_gate.py` exit 0.
+
+### Filed 2026-11-24 by the session 161 wave 0 filing
+
+Plan key: U-151. Class: process. Lane flag: false (not eligible: the hand-off is written only by a /done in the main checkout). Planned minutes: 140 (2 parts of 70).
+Depends on: none outside the row (part 2 after part 1).
+Wave: W0b, merger track, applied by a /done.
+Hub chains (order read from the plan's wave lists; U-141 fills the annex chain column): `CS-NEXT-SESSION.txt`, W0b merger-track order U-138.6, U-142, U-147, CS-1366; a /done applies U-151.2, U-157 and U-152 in that order.
+Write-list:
+- U-151.1: `WAKEUP_NOTES.md`
+- U-151.2: `CS-NEXT-SESSION.txt`, `docs/LEDGER.md`
+- clauses 13 to 21 (plan key U-157): `docs/LEDGER.md`, `BACKLOG.md`; the hand-off text is returned to the /done
+Clauses 13 to 21 are U-157's clauses 1 to 9, renumbered on from 13 as the plan directs (D83); a cross-reference inside them keeps U-157's own numbering, so its clause N is clause N + 12 here.
+
+### 2026-11-29 - CS-1418 - CLOSED: the hand-off's operator asks are one batched block - A1, OV, A2, A3, A5 in register order, each naming the row it frees, no confirmation asked and no wait - all 10 clauses MET at 272ce171
+Verification: `CS-NEXT-SESSION.txt` (the ONE BATCHED OPERATOR ASK block in step 1 of THE SINGLE NEXT ACTION after READS (d),
+449 bytes; the OPERATOR block's OWED NOW line and CS-1207 sentence; the WAITING ON line), `docs/LEDGER.md` (the CS-1418
+U-152 DECISION RECORD of 2026-11-28, the CS-913 PREP RECORD CS-913.1 of 2026-11-19, and the CS-1418 records of 2026-11-29),
+the one-time master plan (clause 8, read-only: its sha256 equal to the hand-off's pin, 4159679 bytes, 32085
+lines); `tests/test_ledger_entry_shape.py::test_no_dated_record_sits_outside_the_entries_section`,
+`tests/test_dated_headings.py::test_a_provenance_date_is_fine_in_a_live_file`,
+`tests/test_done_ritual_arms.py::test_the_hand_off_orders_no_push_inside_the_window` and `tools/drift_guard.py`,
+`tools/doc_budget.py`, `tools/sha_citation_gate.py`. No test is named for this item alone: its acceptance grades the
+hand-off's prose by grep, and the clause 10 commands are the test targets.
+SCOPE. Plan key U-152, class process, wave W0b merger track, annex row W0b-M15 (kept: a plan table, not state), applied by
+the session 164 /done and corrected by the session 165 commits e3326d32 and 272ce171 (resolve each with `git log main
+--fixed-strings --grep` on its subject). Earlier states: LANDED NOT CLOSED; the session 165 grade failed clause 10 and
+amended clause 8 (the 2026-11-29 DECISION and NOT A COMPLETION records above this one).
+READER. The session 165 distinct final grader, who authored, edited or specified no candidate, gave no earlier
+session 165 grade and is not the hand-off's writer. The candidate was pinned at 272ce171a93bcb717273f26563fb2c0dea3ea052
+in a scratch clone with a clean porcelain; `tools/freeze_witness.py` read the same tree hash before and after (686 tracked
+files; only bytecode moved, from the grader's own pytest run). Source: the session 165 sidecar Scratch folder,
+s165-final-grade-1418-1419.md.
+VERDICT: CLOSE, all 10 clauses MET at 272ce171. Gates, observed by the grader: `python tools/doc_budget.py` rc 0 PASS (43 measured, 0 over); `python tools/drift_guard.py` rc 0 (11 PASS, CLEAN);
+`python tools/sha_citation_gate.py` rc 0 PASS; the five doc test files `tests/test_done_ritual_arms.py`,
+`tests/test_dated_headings.py`, `tests/test_tier1_budget.py`, `tests/test_ledger_entry_shape.py` and
+`tests/test_docs_citations.py` rc 0 (814 passed); `python ops/fleet_kit/fleet_done.py archive --auto` rc 0, "archive skipped:
+hand-off 24987 B is under 27648 B"; `wc -c CS-NEXT-SESSION.txt` 24987.
+Per clause: 1 one phrase count, block cmp-equal to the clause text with clause 3's asking A2 line, 449 bytes; 2 register D84,
+D110 after A1, D41, D85, D50, no A4; 3 the CS-913.1 PREP record reads back, asking form; 4 OWED NOW exact and the CS-1207
+sentence byte-equal to a4da89b7, "optional Node ADR" 0; 5 confirm, reply and "type " 0 in the block, CS-1334 keeps "Never
+shrink the Sandbox or the gate" and MemoryInMB 20480; 6 the block names none of the excluded lines, EULA 0; 7 "the CS-1207
+ruling" gone from WAITING ON and "waits on the operator" 0; 8 (amended text) the plan's one operator-ask section holds the
+five ask strings in full and the D110 row byte-exact, plan not edited; 9 the mapping stands in the 2026-11-28 record; 10
+24987 bytes, gates rc 0, id diff below.
+THE ID DIFF, CS-1418 clause 10 and CS-1419 clause 9, quoted WORD FOR WORD from that record (this grader's own run,
+regex CS-G?[0-9]+ and CS-G?[0-9]+(\.[0-9]+)?, sort -u, comm -23; a blank line after "dropped:" means none dropped; the
+two "dotted" lines end in one space exactly as the grader's record does):
+
+== a4da89b7 -> 272ce171: 97 old ids, 108 new ids; dropped:
+
+== eb6fe3a1 -> 272ce171: 94 old ids, 108 new ids; dropped:
+
+dotted a4da89b7 102 -> 272ce171 113 dropped: 
+dotted eb6fe3a1 98 -> 272ce171 113 dropped: 
+CONDITION the grader set on clause 10, now met: this closing commit quotes the ID DIFF block word for word above and the
+hand-off stays under 25000 bytes (24987, 13 bytes of room).
+THE ACCEPTANCE, CARRIED VERBATIM because deleting the leaf section removes its only tracked holder (161 D5); the filing
+note and write-list follow it:
+### Acceptance
+
+All clauses grade `CS-NEXT-SESSION.txt` at the commit that closes the row.
+1. One block: the words ONE BATCHED OPERATOR ASK appear once (counted with whitespace runs collapsed to one space: the phrase wraps across two lines here and at plan HEAD, so a line grep prints 0), inside step 1 of THE SINGLE NEXT ACTION after READS (d), and the block is exactly this text, the form written at plan HEAD, where no PREP record exists (420 bytes with its three-space indent and final newline; the ask it replaces, from its words ONE BATCHED to the end of line 41, is 205 bytes measured the same way):
+   ONE BATCHED
+   OPERATOR ASK (FLEET 1; optional, nothing typed back; full text: the plan, Part 1):
+   A1 free 24 GB RAM: CS-1334, CS-1349; else both stay open.
+   OV overlay sitting (5 min, borderless, tray 'Start overlay spike'): skipped, the overlay stays unbuilt.
+   A2 pends CS-913 PREP, not yet asked.
+   A3 Node ADR words: CS-1362 (CS-G11); else no.
+   A5 save, walk 50 m north, save: siting bearing; else none.
+2. Register and order (D109): A1 is D84, OV is D110, A2 is D41, A3 is D85, A5 is D50. OV sits directly after A1 (D110). The label A4 is retired with D86 and never reused. No other ruling has a sendable ask: D2 and D35 read NONE SENT, D8 and D46 are empty.
+3. A2 is conditional (D41), two forms and never both: until `docs/LEDGER.md` holds a CS-913 PREP record (unit CS-913.1) saying the gitignored pin file and the masked-token comparison are built (no `docs/LEDGER.md` line names CS-913 with PREP at plan HEAD), the A2 line is the one in clause 1. Once that record reads back, the /done that follows replaces that one line with exactly "A2 one progressed non-dev save into corpus: CS-913; else BLOCKED." and changes nothing else in the block. That asking form is the largest: 449 bytes, 244 more than the ask replaced; the allowance is at most 250 bytes added (D109) in either form.
+4. The OPERATOR block reads "OWED NOW: the batched ask (NEXT ACTION 1): A1, OV, A3, A5." while A2 pends, and "... A1, OV, A2, A3, A5." only in the asking form of clause 3, and keeps, word for word, the CS-1207 sentence (STILL OWED, halted by a safety classifier, never re-dispatch, recorded only if volunteered). `grep -c "optional Node ADR" CS-NEXT-SESSION.txt` prints 0 (1 at plan HEAD).
+5. Negative, no confirmation: inside the block `grep -ci "confirm\|reply\|type "` prints 0. A1 opens on the session's own first-act free-memory read at 24 GB or more with no builder and no suite running; the CS-1334 open item keeps "Never shrink the Sandbox or the gate" and the MemoryInMB 20480 figure.
+6. Negative, excluded lines: the block names none of CS-1207 (D86), CS-1366 (D82, IC-CS-1366), the store or title EULA (D15: `grep -ci "EULA" CS-NEXT-SESSION.txt` prints 0, a standing negative already 0 at plan HEAD), MAIN's G3 ruling, the Oodle verdict, CS-G04, CS-1291, a next-milestone pointer (D2) or a third store (D35).
+7. Negative, no wait: no line in the hand-off makes a wave or an item wait on an answer except the rows each line names as freed; `grep -c "waits on the operator" CS-NEXT-SESSION.txt` prints 0 (a standing negative, already 0 at plan HEAD, not a red-first arm).
+8. The plan: the one-time master plan on the operator Desktop (file CLOCKSPEED-MASTER-PLAN.md, never an absolute path) holds exactly one operator-ask section, in Part 1, with the five ruled ask strings in full and the D110 row holding byte-exact "Required to build the transparent click-through overlay you asked for; skip it and the overlay stays unbuilt", then "about five minutes" and "borderless mode" in the same row (amended by adjudication, session 165; record: `docs/LEDGER.md`, CS-1418). Present: the builder checks it, read-only. Absent (it is absent when this spec is settled): the record says UNREAD, nothing is recreated, and this clause counts as MET, so the in-tree clauses 1 to 7, 9 and 10 never wait on a planner artifact.
+9. Mapping published for the wave annex (U-138 writes it; this unit does not): A1 frees CS-1334 and CS-1349's walk clause; OV frees the overlay spike's shown-window readings (U-010) and gate OV; A2 frees CS-913 and, through it, CS-600's close; A3 frees CS-1362 (CS-G11); A5 frees the bearing clause of the siting card (CS-1243). The row's ledger record carries this list.
+10. Size and guards: `wc -c CS-NEXT-SESSION.txt` under 25000; `python tools/doc_budget.py`, `python tools/drift_guard.py` and `python tools/sha_citation_gate.py` exit 0; `.venv/Scripts/python.exe -m pytest tests/test_done_ritual_arms.py tests/test_dated_headings.py tests/test_ledger_entry_shape.py -q` exit 0; U-151 clause 9 (no carried id dropped) re-run and quoted.
+
+### Filed 2026-11-24 by the session 161 wave 0 filing
+
+Plan key: U-152. Class: process. Lane flag: false (not eligible: the hand-off is written only by a /done in the main checkout). Planned minutes: 90.
+Depends on: CS-1419 part 2 (U-151.2).
+Wave: W0b, merger track.
+Hub chains (order read from the plan's wave lists; U-141 fills the annex chain column): `CS-NEXT-SESSION.txt`, W0b merger-track order U-138.6, U-142, U-147, CS-1366; a /done applies U-151.2, U-157 and U-152 in that order.
+Write-list:
+- U-152 (one part): `docs/LEDGER.md`; the hand-off text is returned to the /done
+
 ### 2026-11-29 - CS-1419 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 165 distinct grader's own id diff of the hand-off, quoted word for word for clause 9
 Verification: `docs/item_notes/phase7.md` (CS-1419 `### Acceptance`, clause 9), this record;
 `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. Source: the session 165 sidecar
