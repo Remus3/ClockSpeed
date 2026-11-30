@@ -75,6 +75,64 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-30 - CS-1450 - CLOSED: done.md holds the push of a /done that starts under 12 hours and on the same local date after the last pushed one - clauses 1 and 2 MET at the branch tip, clause 3 satisfied by its own wording
+Verification: `.claude/commands/done.md` (the paragraph led `THE 12-HOUR HELD PUSH (CS-1450`, the step 0 bullet
+`READ THE 12-HOUR HOLD (CS-1450)`, the step 6 held wording, step 8 and the closing HELD paragraph before steps 9 and 10),
+`CLAUDE.md` (section 6.1 names CS-1450), `tests/test_done_ritual_arms.py`, `tests/test_scratch_sweep.py`,
+`tests/test_doc_budget.py` (the CLAUDE.md budget arm) and `tests/test_fleet_kit.py::test_fleet_kit_conformance` (the
+FLEET-COMMON pin: the block in CLAUDE.md is byte-identical to the kit's). No test is named for this item alone: its
+acceptance grades prose in a command file by reading, and the four test files above stay green around the edit.
+SCOPE. MAIN W48 ORDER 2026-11-29 14:15 item CS-2, with MAIN ORDER 2026-11-29 15:12 (ATTENDED-ONLY). Class process. Landed on
+main by cherry-pick of the branch s165-done-rules (base 2f63e5d3, ten commits touching only `.claude/commands/done.md` and
+`CLAUDE.md`); resolve each commit with `git log main --fixed-strings --grep` on a CS-1450 subject.
+READER. The session 165 distinct final grader, who authored, specified, graded and ruled none of this work. The candidate was
+pinned at the s165-done-rules tip in a scratch clone; `tools/freeze_witness.py` read the same tree digest before and after (only bytecode
+moved, from the grader's own pytest run). Its record: `<sidecars>/CS/Scratch/s165-finalgrade-donemd.md`.
+VERDICT: CLOSE. C1 MET, C2 MET, C3 LANDED-UNOBSERVABLE. Gates the grader observed: the arms, scratch-sweep, kit and doc-budget
+test files rc 0; `python tools/doc_budget.py` rc 0 and `python tools/drift_guard.py` rc 0; `CLAUDE.md` under its 40960-byte
+budget; no non-ASCII byte and no CR in either edited file. The held rule runs steps 0 to 7 and 10 and not step 8; step 0 decides
+only when the window is CLOSED and doubt reads PUSH.
+THE ACCEPTANCE, carried verbatim from `docs/item_notes/phase7.md` before its section was deleted:
+1. `.claude/commands/done.md` gains one rule: a ritual starting under 12 hours after the last pushed ritual's end, on the same local date, is HELD - steps 0 to 7 and 10 run, step 8 does not, the hand-off records the push as held and the next session does not push first; the first ritual 12 hours or more later, or on a later local date, pushes every held commit in its one push.
+2. A held ritual merges a held flag and zero gated whole suites under its session key in this ritual's timing record.
+3. Check: that timing record shows at most one gated whole suite per local day over two weeks (the rule landing is the item; the two weeks are the check).
+CLAUSE 3. Satisfied by its own wording: "the rule landing is the item; the two weeks are the check" - the item closes on the
+landing and the two weeks stay a check the timing record carries. The grader's residual, not a failure: "under 12 h AND same
+date" lets two pushes land on one date more than 12 hours apart, and a push made outside the ritual is invisible to step 0,
+so the check can read above one gated suite per day by construction.
+Per 161 D5 and `docs/item_notes.md`: the ROADMAP line is removed and the `docs/item_notes/phase7.md` section deleted, its
+acceptance and filing notes carried here.
+
+### 2026-11-30 - CS-1451 - LANDED NOT CLOSED. NOT A COMPLETION RECORD. NOTHING CLOSED: clauses 1 and 2 MET at the branch tip, clause 3 unobservable until a week with plan filing
+Verification: `docs/OPERATIONS.md` (section 10.8, the paragraph led `Filing records: the check runs before the first commit`),
+`.claude/commands/done.md` (steps 2 and 3, the `VERDICT PASS NEEDED` stop and the WHO RUNS THIS exception),
+`tests/test_ledger_entry_shape.py`; closes nothing, so no test names one.
+SCOPE. MAIN W48 ORDER 2026-11-29 14:15 item CS-3, class process. Clause 1 landed in the MAIN drive; clause 2 landed on main
+with the cherry-pick of the branch s165-done-rules (its tip) (the same ten commits as CS-1450).
+READER. The session 165 distinct final grader; record `<sidecars>/CS/Scratch/s165-finalgrade-donemd.md`. C1 MET, C2 MET.
+UNOBSERVABLE CLAUSE AND TRIGGER. Clause 3, "a week with plan filing has at most 1 same-day correction commit to a filing
+record, read from `git log` by subject", cannot be read until a week with plan filing exists. It is read from `git log` by
+subject at the first such week; CS-1451 closes then, or reopens on a count above 1. The ROADMAP line and the leaf section stay.
+The grader's non-failure notes: (1) restart from step 7 after a verdict stop does not say how step 0's HELD or PUSH read
+and the START time reach the second dispatch; both are recoverable from the hand-off the first dispatch wrote, and one
+sentence would settle it. (2) Step 3 says rows it "adds or moves" are a filing record, while OPERATIONS 10.8 and step 2 say
+"adds"; moving closed rows out would make nearly every closing ritual stop for a verdict pass.
+
+### 2026-11-30 - CS-1452 - LANDED NOT CLOSED. NOT A COMPLETION RECORD. NOTHING CLOSED: clause 1 MET at the branch tip, clause 2 unobservable until two consecutive hand-offs carry the line
+Verification: `.claude/commands/done.md` (step 6, the bullet `THE PLAN BURN-DOWN LINE (CS-1452`), `docs/LEDGER.md` (the
+CLOSED record headings dated 2026-11-18 or later, the origin the rule counts from), `tests/test_ledger_entry_shape.py`;
+closes nothing, so no test names one.
+SCOPE. MAIN W48 ORDER 2026-11-29 14:15 item CS-4, class process. Landed on main with the cherry-pick of the branch
+s165-done-rules (its tip). The total is read per /done from the plan's placed-unit count, never restated in the command
+file; the grader recounted it read-only from THE PLAN SCRATCH and the line was well defined, with the unknown path stated.
+READER. The session 165 distinct final grader; record `<sidecars>/CS/Scratch/s165-finalgrade-donemd.md`. C1 MET.
+UNOBSERVABLE CLAUSE AND TRIGGER. Clause 2, "the line appears in two hand-offs in a row", needs two consecutive /done
+hand-offs that carry `PLAN BURN-DOWN`; the first /done after this landing is the first, the second closes the item.
+The ROADMAP line and the leaf section stay.
+The grader's non-failure note: rule (b) counts a heading "<key> LANDED" as finished, so a future "<key> LANDED NOT
+CLOSED" heading would be counted as done; none matched at grade time. Settle the rule's wording before the first /done
+that counts after this record lands.
+
 ### 2026-11-30 - CS-1409 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clauses 9 and 10 amended by a distinct adjudicator, session 165: P4F-1 serial set exempt from the same-group rule; clause 10 regex counts drive paths only
 Verification: `docs/item_notes/phase7.md` (CS-1409 `### Acceptance`, clauses 9 and 10),
 `docs/item_notes/wave-plan.md` (rows W2-G1-S1, W2-G1-S3, W2-G1-S4, Entry conditions),

@@ -1115,18 +1115,6 @@ Hub chains (order read from the plan's wave lists; U-141 fills the annex chain c
 Write-list:
 - U-143 (one part): `docs/item_notes/wave-plan.md`, `docs/OPERATIONS.md`
 
-## CS-1450
-
-### Acceptance
-
-1. `.claude/commands/done.md` gains one rule: a ritual starting under 12 hours after the last pushed ritual's end, on the same local date, is HELD - steps 0 to 7 and 10 run, step 8 does not, the hand-off records the push as held and the next session does not push first; the first ritual 12 hours or more later, or on a later local date, pushes every held commit in its one push.
-2. A held ritual merges a held flag and zero gated whole suites under its session key in this ritual's timing record.
-3. Check: that timing record shows at most one gated whole suite per local day over two weeks (the rule landing is the item; the two weeks are the check).
-
-### Filed 2026-11-29 by the MAIN W48 ORDER drive
-
-Source: MAIN ORDER 2026-11-29 14:15, item CS-2. Class: process. Not started: the write to `.claude/commands/done.md` was denied in the headless drive.
-
 ## CS-1451
 
 ### Acceptance
