@@ -75,6 +75,21 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1437 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 14 corrected in place before U-089.1 dispatches: the filed id replaces the plan placeholder, and the guard on a deleted sibling section becomes a no-hunk-outside-this-section guard
+Verification: `docs/item_notes/phase6.md` (CS-1437 `### Acceptance`, clause 14), this record,
+`tests/test_ledger_entry_shape.py`; closes nothing so no test names one.
+CLAUSE 14 AS FILED: "14. docs/item_notes/phase6.md `## CS-NEW` carries the clause above, the stated residual and the measured header values; `## CS-1261` is byte-unchanged (`git diff` shows no hunk inside :1151-1159)."
+CLAUSE 14 AS CORRECTED: "14. docs/item_notes/phase6.md `## CS-1437` carries the clause above, the stated residual and the measured header values; no commit of this item changes a line of docs/item_notes/phase6.md outside `## CS-1437`."
+RULING (a distinct adjudicator, session 165, binding). Decision: the clause 14 text above. ALTERNATIVES REJECTED:
+(a) leave it and grade the sibling half met vacuously - REJECTED: a grader must refute a clause naming a
+placeholder section and a deleted range; (b) drop the sibling half only - REJECTED: drops the purpose of the
+guard (no adjacent section edited by this item); (c) point it at the sibling LEDGER close record - REJECTED: the
+LEDGER is append-only, so that guard is vacuous. WHY: it keeps the purpose of the clause and weakens nothing (the
+new guard covers every sibling section, the old one covered one; per commit, so a grader reads each commit's
+hunks); precedent ruling G13 and 161 D3. OVERRIDE: THE PLAN is never edited; the leaf governs; the U-089.1 brief
+says so. GATES on the commit tree, no whole suite: drift_guard, doc_budget, sha_citation_gate and
+precommit_gate --staged, and the doc test files, each exit 0.
+
 ### 2026-11-29 - CS-1449 - CLOSED: 47 no-unique-patch branches archived, read back and compare-and-deleted, and 50 of the 97 baseline remain unmerged - all 3 clauses MET at b1c76ed9
 Verification: `docs/LEDGER.md` (the CS-1449 RETIREMENT EXECUTION, CORRECTION and DECISION records of 2026-11-29, the fence
 ruling among them), `CS-NEXT-SESSION.txt` (the KEPT REFS line naming refs/archive/s165/); read back by the grader at
