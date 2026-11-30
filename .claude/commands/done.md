@@ -173,6 +173,15 @@ Append-only, NEWEST-FIRST, one entry per item:
       re-pitch. Record the fence, not just the conclusion.
 - [ ] The ledger cites the item ID, the merged file and the test name, NOT a slice SHA.
       Worktree-agent commits often do not survive cherry-pick.
+- [ ] THE VERDICT BEFORE THE FIRST COMMIT (CS-1451, MAIN's W48 ORDER item CS-3;
+      `docs/OPERATIONS.md` section 10.8, "Filing records: the check runs before the first
+      commit"). A filing record this ritual writes - a batch record in this ledger, the rows
+      it adds to `ROADMAP.md`, the leaf sections it writes - is graded by its verdict or
+      adversary pass on the UNCOMMITTED diff, frozen by `tools/freeze_witness.py` over those
+      paths, BEFORE step 7. The pass's fixes are applied, the witness is re-taken, and the
+      record and its fixes land as ONE commit in step 7, never as a same-day correction
+      commit. A pass that cannot run before step 7 (a classifier stop, a usage limit) is
+      recorded as such in the record itself.
 - [ ] NO BARE IGNORED PATH (CS-1323): never write a gitignored path - this ritual's timing
       record, anything under `ops/loop/control/` or `data/`, the local config - in backticks
       into `docs/LEDGER.md`, `WAKEUP_NOTES.md` or the hand-off. Name it in words ("this
@@ -192,6 +201,9 @@ Append-only, NEWEST-FIRST, one entry per item:
       fixtures) and work the PREP half.
 - [ ] New work discovered this session gets an ID and one line, or goes to `BACKLOG.md` if
       aspirational. One line per item - no narrative.
+- [ ] The rows this step adds or moves are a filing record: step 2's VERDICT BEFORE THE
+      FIRST COMMIT rule (CS-1451) covers them - their verdict pass runs on the uncommitted
+      diff before step 7, and its fixes ride the same step 7 commit.
 
 ## 4. Refresh `WAKEUP_NOTES.md`
 
