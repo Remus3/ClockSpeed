@@ -638,6 +638,68 @@ Queued after section 1 (CS-1290) per the note's order of work. It needs a sessio
 spawn headless runs: a sub-agent slice cannot start it, so the main session or the lane
 queues it.
 
+### Known findings folded in, filed 2026-11-29 by the session 165 CS-1295 slice S1
+
+The fold of MAIN 2246 sections 2, 3, 5 and 6 as known findings (acceptance, "folding in"). The review driver copies
+this table verbatim into its findings file under a `Known findings folded in` heading and does not re-derive a row.
+Each row carries one status of the three the acceptance allows: DONE, FILED (id), NOT-APPLICABLE. Evidence is an id,
+a record heading or a path; a ledger record is cited by its dated heading, not a line number, which shifts.
+
+| Row | MAIN 2246 item | Status | Evidence |
+|---|---|---|---|
+| 2.1 | pre-push runs the whole suite on every push | FILED (CS-1291) | CS-1291 Acceptance part (1); the frozen-file grant for `.githooks/pre-push` DENIED in the `docs/LEDGER.md` CS-1291 records of 2026-10-20 and 2026-10-23; composes with DONE-SLOW (2026-10-17 record) |
+| 2.2 | cheap structural checks fail only after 7 to 21 min | FILED (CS-1291) | CS-1291 Acceptance part (2); same grant denial |
+| 2.3 | suite 3 to 4 times its baseline, `slow` unused | FILED (CS-1291) | CS-1291 Acceptance part (3) |
+| 2.4 | no suite gate in the tree | DONE (CS-1290) | `docs/LEDGER.md` 2026-10-09 CS-1290 CLOSED; `tests/test_fleet_kit.py::test_fleet_kit_conformance` |
+| 2.5 | tier1.yml shards, five copied budget steps, tier2 nightly | FILED (CS-1291) | CS-1291 Acceptance part (5); same grant denial |
+| 2.6 | inbox runs on opus/medium, 0 s Stop rows | FILED (CS-1291) | CS-1291 Acceptance part (6) |
+| 2.7 | agent worktrees and stale branches | FILED (CS-1291) | CS-1291 Acceptance part (7); partial housekeeping in the `docs/LEDGER.md` CS-1291 records of 2026-10-17 |
+| 2.8 | verifiers re-run the whole suite | FILED (CS-1291) | CS-1291 Acceptance part (8) |
+| 2.9 | stale progress files | FILED (CS-1291) | CS-1291 Acceptance part (9); the s151 finding F029 counts KNOWN under it |
+| 2.10 | subagent_first mode `log` | DONE (CS-1284) | `docs/LEDGER.md` 2026-10-10 CS-1284 CLOSED, mode switched from log to deny |
+| 3.1 | private vulnerability reporting and social preview flags | DONE (CS-700) | `docs/LEDGER.md` 2026-10-20 CS-700 S12a record (private vulnerability reporting enabled and read back by its own GET; social preview a byte match with `docs/assets/social-preview.png`); 2026-10-21 CS-700 CLOSED |
+| 3.2 | README install detail moved, 10-line Quickstart | DONE (CS-1292) | `docs/LEDGER.md` 2026-10-11 CS-1292 CLOSED; `tests/test_readme_audit.py::test_quickstart_is_short_and_links_the_install_doc` |
+| 3.3 | banner and one dashboard screenshot | DONE (CS-1292) | same record; `tests/test_readme_audit.py::test_readme_shows_a_banner_and_a_dashboard_screenshot` |
+| 3.4 | "no language model" said four times | DONE (CS-1292) | same record; `tests/test_readme_audit.py::test_language_model_is_named_only_in_at_a_glance` |
+| 3.5 | Python version stated three ways | DONE (CS-1292) | same record; `tests/test_readme_audit.py::test_python_version_is_stated_once_in_requirements` |
+| 3.6 | LICENSE holder string differs | DONE (CS-1292) | same record; `tests/test_readme_audit.py::test_license_holder_matches_citation_authors` |
+| 3.7 | absolute checkout path in LEDGER and history_notes | DONE (CS-1292) | same record; `tests/test_readme_audit.py::test_no_absolute_checkout_path_in_the_audited_docs` |
+| 5.1 | `CS-NEXT-SESSION.txt` lines naming the retired sidecar folders | DONE (CS-1293) | rewritten whole by the session 134 /done (`docs/LEDGER.md` 2026-10-09 CS-1293 record); read back 2026-11-29: a C-drive rooted path counts 0 in the file |
+| 5.2 | `docs/LEDGER.md` lines naming them | NOT-APPLICABLE | the note: "ledger and history may stay as history"; the ledger is append-only |
+| 5.3 | the worktree-classification note in the gitignored docs scratch folder, lines 7 and 23-29 | DONE (CS-1295 slice S2) | the note's header line 3 reads AMENDED session 165; read back 2026-11-29: a C-drive rooted path counts 0; gitignored (`.gitignore`, the docs scratch entry), untracked, so no commit carries it. It corrects the CS-1293 close, which recorded the note as not found |
+| 5.4 | `docs/adr/0026-the-root-moves-to-e.md` lines 35, 56, 57 | DONE (CS-1293) | the two AMENDED 2026-10-09 notes in the ADR (the rejected-alternative bullet and move step f); `docs/LEDGER.md` 2026-10-09 CS-1293 record |
+| 5.5 | `docs/history_notes.md` lines naming them | NOT-APPLICABLE | same reason as 5.2 |
+| 6.1 | ATLAS | NOT-APPLICABLE | MAIN: CS has no atlas and needs none, no follow-up for CS |
+
+Rows are keyed by the MAIN 2246 section and item number; section 5 has one row per file group the note names.
+
+Status map for carrying the s151 findings (the dated pair under `docs/_archive/` is HISTORICAL and never edited)
+into the second findings file, whose vocabulary is the three words only:
+- KNOWN (carried by an item) becomes FILED (that CS id).
+- PROPOSED and filed as a `BACKLOG.md` line becomes FILED (the finding id, `CS-1295 review F<nnn>`, the BACKLOG row id).
+- PROPOSED and reclassified agent-doable by the 2026-11-03 CS-1295 DECISION RECORD (`docs/LEDGER.md`) becomes FILED
+  (the finding id); the nine operator-gated findings of that record fall here.
+- corrected, withdrawn or never filed (F019 corrected, F028 not filed, F042 gone, per that record) becomes
+  NOT-APPLICABLE with the reason.
+- NOT-APPLICABLE stays NOT-APPLICABLE.
+- DONE stays DONE.
+
+Working spawn command, from the first run's four switches beyond the ruled command (`BACKLOG.md`, the Session 155
+residuals line "The first CS-1295 review spawn"; flags per `ops/fleet_kit/fleet_headless.py` `spawn`):
+`python ops/fleet_kit/fleet_headless.py spawn --root <repo> --code CS --note repo-review-2 --kind build --model sonnet --effort medium --prompt-file <prompt file under the sidecar scratch folder> --permission-mode bypassPermissions --floors-in-hooks --progress-task repo-review --timeout 10800`.
+`--root`, `--prompt-file`, `--permission-mode bypassPermissions` and `--floors-in-hooks` are the four switches. The
+`--timeout 10800` is this record's estimate for a full read (the kit default is 3600; the first run took 2119 s on
+a partial read) and is unverified by a run.
+
+### Residual recorded 2026-11-29: the wave-plan contradiction on the two archive files
+
+`docs/item_notes/wave-plan.md` (the W69-G2-S2 row, CS-1295.1) lists the two `-2` archive files (the plan and
+findings files under `docs/_archive/`) as New files, while `docs/item_notes/wave-plan-write-lists.md` gives the
+W69-G2-S2 row none and gives the W72-G2-S2 row (CS-1295.2) those two files. The planner's reading: the files
+belong to CS-1295.1, which creates them, so the wave-plan.md cell is right and the annex rows are wrong. This
+slice does not fix it; the correction is the wave filing merger's (one writer for the annex) and rides the CS-1295
+landing record.
+
 ## CS-1304
 
 ### Acceptance
