@@ -75,6 +75,62 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1449 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 2 replaced by a distinct adjudicator, session 165: the 6 KEPT REFS branches with no unique patch are retired under the fence and count against the cap
+Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clauses 1 and 2), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. It is NOT the retirement
+completion record: another agent is still executing the retirement, and that record is written by it.
+DECISION. Retire the 6 KEPT REFS branches that hold no unique patch - backup-land1379-pre-rebase, cs1384-table-route,
+cs1397-on-1374, kit-v30-adopt, and the two branches worktree-agent-a08f85... and worktree-agent-ae3ede... (ids cut to six characters; the hand-off KEPT REFS line spells them whole) - under the fence
+ruled in the record directly below, counting against the session 165 classification. Clause 1 gains: a KEPT REFS branch
+with no + line is archived and retired the same way, its archive ref becomes the kept ref and the hand-off names it.
+Clause 2 now reads: of the branches the session 165 classification counted as unmerged (97), `git branch --no-merged
+main` then lists 50 or fewer; a branch created after that classification is named in the record and not counted; every
+archived SHA resolves.
+ALTERNATIVES REJECTED. Amend the cap to 56 (the 6 hold no unique patch, so they leave the count without a wider cap). Retire the 6 with
+the cap unchanged (cs-1358-rebased appeared mid-session and would make the count 51, so the cap would fail on a branch
+the classification never saw; the new wording names such a branch and does not count it).
+WHY. The session 159 BASE kept those branches only for "classify by content", and the content classification reads 0
+unique patches for each; the archive ref keeps the SHA, so nothing is lost by retiring them.
+
+### 2026-11-29 - CS-1449 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. The NEVER git branch -D fence ruled by a distinct adjudicator, session 165: an archived, read-back branch is retired by compare-and-delete
+Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clause 3), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+RULING (clause 3). A branch with no unique patch is retired only after its archive ref refs/archive/s165/<b> is written
+and read back (`git rev-parse` prints the branch SHA), and then by compare-and-delete: `git update-ref -d refs/heads/<b>
+<sha>` inside fleet_gitlock, so the delete refuses if the branch moved since the read-back. Never `git branch -D` and
+never `git branch -d`; the hand-off's NEVER `git branch -D` fence stands for every other case.
+ALTERNATIVES REJECTED. `git branch -d`: it refuses a branch whose patches landed by cherry-pick, which is the case this
+item exists for (session 146). `git branch -D`: it deletes even when the branch moved after the read-back, so the
+archive no longer proves what was deleted. Not retiring at all: it goes against MAIN's ORDER.
+
+### 2026-11-29 - CS-1412 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 8 CLEAR at e3326d32; clauses 5 and 6 OPEN BY RULING with their triggers, session 165
+Verification: `docs/item_notes/phase7.md` (CS-1412 `### Acceptance`, clauses 5 and 6), `docs/item_notes/wave-plan.md`,
+this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+CLAUSE 8 CLEAR. The untracked CHECK, annex_check.py chain under the session 161 sidecars scratch folder, was re-run
+this session from a scratch clone of the tree at e3326d32 with its base at b256b606. Its c8 line, quoted:
+"c8 ok  : rows whose write-list differs from the leaf 0". A distinct adjudicator read the same line at b11dc968; the
+re-run at e3326d32 agrees. Only clause 8 is recorded clear: the same run printed c3 FAIL (the two short-name tokens
+named in the CS-1409 record below), c5 and c6 open by ruling, and c9 FAIL against that base, so CS-1412 STAYS OPEN.
+CLAUSE 5, OPEN BY RULING (a distinct adjudicator, session 165). Clause 5 is met wave by wave: each wave's filing slice
+adds that wave's DOC SLICE rows by the D1 to D3 placement rules. TRIGGER: before W1's gated suite and push (CS-887 owes
+docs/OPERATIONS.md text) and before W2 starts (CS-1243.4 owes BOOTSTRAP.md text).
+CLAUSE 6, OPEN BY RULING (a distinct adjudicator, session 165). The shell/main.js term is graded at CS-619's first wave
+entry (W3), when its entry condition is read. TRIGGER: W3 starts.
+
+### 2026-11-29 - CS-1409 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 6 amended by a distinct adjudicator, session 165: a staged row placed in no wave is carried in the ledger
+Verification: `docs/item_notes/phase7.md` (CS-1409 `### Acceptance`, clause 6), `docs/item_notes/wave-plan.md`, this
+record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+CLAUSE 6 AMENDED. The deviation recorded in the 2026-11-25 wave-table record becomes the rule: a staged row that a
+re-pack places in no wave has no annex row. It is carried by its plan key with the word unfiled in this item's batch
+record in this file, and gains its annex row when a re-pack places it, filed by the wave before that one. U-071 and
+U-045 are carried there unfiled. Clause 6 is MET. STILL OWED: the CS-1439 move and the re-grade of all 17 clauses;
+CS-1409 STAYS OPEN.
+ALTERNATIVES REJECTED. Filing ROADMAP rows for the staged rows: it jumps 58 staged rows from earlier waves, against wave
+order and ruling 161 D2, and it is process work with no product item blocked. Annex rows: a row placed in no wave has
+no wave id to give them.
+RESIDUAL for the re-grade: the CS-1412 check 3 flags the short-name tokens clockspeed/solve/quantity and
+tests/solve/test_quantity, each a file that exists at base; the re-grade reads them.
+
 ### 2026-11-29 - CS-1418 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 8 amended by a distinct adjudicator, session 165; clause 10 FAILS
 Verification: `docs/item_notes/phase7.md` (CS-1418 `### Acceptance`, clause 8), `CS-NEXT-SESSION.txt` (the plan's name,
 byte count and sha256 pin), this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
