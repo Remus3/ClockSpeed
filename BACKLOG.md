@@ -864,7 +864,12 @@ Commit B's lines (A-S12a ITEM 2 step 17, A-432 step 15; the CS-700 record in `do
   old-history linked worktrees one at a time, each classified by content and bundled before its
   removal, its M2 push guard taken off only as it retires and never pushed from; then prune the
   pre-rewrite local refs in one update-ref --stdin transaction after a fresh bundle, never
-  tagged; never a bulk prune, never a live agent's tree; trigger: the lanes need the worktree
+  tagged; never a bulk prune, never a live agent's tree (session 165 read, after CS-1449 retired
+  the no-unique-patch class: every remaining unmerged branch holds a unique patch by git cherry
+  and none reverse-applies whole on main; the branches whose every unique commit has a subject
+  twin on main need an adjudicator superseded-by-content ruling before any retire, under the
+  CS-1449 compare-and-delete fence; the session 152 sweep archive and its ref stay while CS-1295
+  reads them); trigger: the lanes need the worktree
   slots or the disk, or C13 is worked.
 - Outbound send bypass (session 150): on 2026-10-19 a sub-agent delivered an outbound note to
   MAIN by writing the destination copy directly instead of through `tools/outbound_send.py`; it
@@ -1478,7 +1483,7 @@ one DECISION RECORD in `docs/LEDGER.md`, and the trigger on each line is the rul
 - The CS-1448 sibling fixed-budget rename retries - `clockspeed/advisor/ledger.py::_rename_with_retry`, the rename loop in `clockspeed/data/assets.py::write_index` and the deadline loop in `clockspeed/data/version.py::write_pin` - each gives up when a hold on its one fixed destination outlasts a short budget, the shape CS-1448 fixed in `clockspeed/save/workdir.py` - TRIGGER: re-check if ever multi-threaded (a second thread or request path writes the same destination), or a rename failure from one of them in a gated run - Rev: the trigger firing, or an adjudicator
 - validate_scope in ops/loop accepts an empty scope (its loop is per member, so an empty `items` returns no fault and an empty queue); only the live arm `test_the_declared_scopes_all_validate_against_the_live_roadmap` and the CS-1417 helper's BAD_ITEM_COUNT catch it (the CS-1417 close residual; clause 8 barred an ops/loop edit) - TRIGGER: the next ops/loop edit touching validate_scope, or a lane started on an empty scope - Rev: the trigger firing, or an adjudicator
 - Two gap scopes listing the same item pass the CS-1417 helper `gap_scope_faults` in `tests/ops/test_lane_scope.py` (it faults a second scope on one wave, not one item in two scopes) - TRIGGER: a gap declaration naming an item another gap scope already holds, or the next edit to that helper - Rev: the trigger firing, or an adjudicator
-- CS-887 has no gap to run in and needs rerouting: its lane row W1-L01 fails CS-1417 clause 3 (its write-list shares clockspeed/surface/server.py and tests/surface/test_server.py with W1-G2-S1 and W1-G3-S1), so no gap-w1 can hold it - TRIGGER: the WAVE W1 END record or the next re-pack, whichever comes first - Rev: the trigger firing, or an adjudicator
+- CS-887 has no gap to run in and needs rerouting: its lane row W1-L01 fails CS-1417 clause 3 (its write-list shares clockspeed/surface/server.py and tests/surface/test_server.py with W2-G1-S4 and W1-G3-S1), so no gap-w1 can hold it - TRIGGER: the WAVE W1 END record or the next re-pack, whichever comes first - Rev: the trigger firing, or an adjudicator
 - CS-603 and CS-613 are BUILD-MAIN rows sitting on annex lane rows (W13 and W36, Lane scope cell "lane gap"), so no gap scope may take them (the CS-1417 close residual) - TRIGGER: the W13 entry or the next re-pack, whichever comes first - Rev: the trigger firing, or an adjudicator
 - 14 annex lane rows rely on the CS-1417 clause 4 exemptions (not dispatchable yet, or an interactive group slot), so every gap declaration must re-run the clause 4 order check and read `order faults 0` before the scope lands - TRIGGER: each gap-scope declaration - Rev: the trigger firing, or an adjudicator
 - No owner is named yet for declaring a gap scope at each wave's landing (CS-1417 clause 1 says no later than that wave's landing, and names no writer) - TRIGGER: the first wave landing that holds a BUILD-LANE row passing clause 3 - Rev: the trigger firing, or an adjudicator
@@ -1486,3 +1491,16 @@ one DECISION RECORD in `docs/LEDGER.md`, and the trigger on each line is the rul
 ## Session 159 residuals - filed 2026-11-29 under product before process
 
 - D2 vehicle model (train, truck and drone): a round-trip throughput for train, truck and drone, its model in `clockspeed/solve/` - TRIGGER: the shipped docs export (b) travel speed for train and truck; (b) travel speed and (c) load and unload time or rate for drone. The spike: `docs/item_notes/phase5.md`, the D2 section, stage 0.
+
+## Session 160 residuals - filed 2026-11-29 under product before process
+
+- F1: Quantity.__add__ takes a subclass as left operand and copy/pickle restore skips __post_init__ (CS-1248.1 residual) - TRIGGER: next CS-1248 part editing solve/quantity.py, or a Quantity subclass or pickled Quantity reaching the solve path - Rev: trigger or adjudicator
+- F2: the dev-world pin reader in `clockspeed/save/world.py` accepts a duplicate JSON key (the last one wins), and no test covers its too-large pin reason (the CS-913.1 residuals) - TRIGGER: CS-913 leaves GATED, or the next edit to the pin reader - Rev: trigger or adjudicator
+
+## Session 162 residuals - filed 2026-11-29 under product before process
+
+- F3: ids the session 159 plan cut from the build set still carry ROADMAP.md lines (CS-401, CS-447 and others; the session 162 /done record in `docs/LEDGER.md`), and no relocation batch owns their move - TRIGGER: the next ROADMAP.md re-pack or relocation batch, or a lane scope that takes one - Rev: trigger or adjudicator
+
+## Session 165 residuals - filed 2026-11-30 under product before process
+
+- Suite launchers that omit .venv/Scripts on PATH and CLOCKSPEED_PYTHON pick up system ruff 0.17.3 (outside the pin) and fail 7 tests; tests/conftest.py could default both for the session - TRIGGER: a red suite traced to launch env - Rev: trigger or adjudicator
