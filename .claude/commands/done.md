@@ -46,9 +46,10 @@ machine with ONE suite slot.
 **THE 12-HOUR HELD PUSH (CS-1450, MAIN's W48 ORDER of 2026-11-29, item CS-2).** Chained sessions
 each ran a gated whole suite; one ritual per working day pushes. Step 0 decides it. A ritual whose
 start time is under 12 hours after the END of the last PUSHED ritual, on the SAME local date as
-that end, is HELD: steps 0 to 7 and 10 run, step 8 does NOT (no push, no suite, no gate figures),
-and on HELD, steps 9 and 10 read back the hand-off only, step 7's push-pending bullet reads the
-held wording, and step 10 marks `--status done`. The hand-off of a held ritual orders no push: in
+that end, is HELD: steps 0 to 7 and 10 run and step 8 does NOT (no push, no suite, no gate figures);
+step 9 runs only its hand-off read-back and its scratch sweep, gated on the hand-off
+read-back alone, and step 10 reads back the hand-off only; step 7's push-pending bullet reads
+the held wording, and step 10 marks `--status done`. The hand-off of a held ritual orders no push: in
 place of step 6's push wording it says "push of this commit HELD by the 12-hour rule (CS-1450);
 nothing pushed on purpose, no suite ran", and its next action reads the remote ref and CI for the
 last pushed HEAD but does NOT push first - HEAD ahead of the remote is expected. The first ritual
