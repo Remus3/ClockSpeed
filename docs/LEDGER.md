@@ -75,6 +75,50 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1412 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 3 amended by a distinct adjudicator, session 165: a dir-stem token of a slice part closed before the annex was filed is exempt
+Verification: `docs/item_notes/phase7.md` (CS-1412 `### Acceptance`, clause 3, its new Exempt sentence), this
+record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+DECISION: clause 3 gains "Exempt: a dir-stem token of a slice part closed before the annex was filed (CS-1248.1,
+closed 2026-11-19), whose spelling CS-1414 clause 1 (d51d4092) fixed." The two short-name tokens the CHECK's c3 line
+reports (the clockspeed/solve and tests/solve stems of CS-1248.1) are therefore not a clause 3 fault.
+ALTERNATIVES REJECTED: respell the two tokens back to .py paths - rejected because d51d4092 deliberately set the
+dir-stem form for a file a row will create, and the two files already exist at the CHECK's base; widen the exemption to any token that names a tracked file - rejected as unbounded, it would
+hide a real shared path in a future row; leave clause 3 unamended and carry c3 FAIL - rejected, it would keep a
+graded clause red on a spelling the ruling that set it never meant to fault.
+CLAUSE 3 STAYS OPEN: a CHECK re-run on the tree after the CS-1409 record below prints c3 shared paths 2 (see that
+record); the exemption does not touch it.
+
+### 2026-11-29 - CS-1409 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clauses 7 and 11 and the W1 placement of CS-1439 parts 1 and 2 ruled by a distinct adjudicator, session 165
+Verification: `docs/item_notes/phase7.md` (CS-1409 `### Acceptance`, clauses 7 and 11),
+`docs/item_notes/wave-plan.md` (rows W2-G1-S3 and W2-G1-S4, the chain cells of W1-G3-S1 and W1-L01),
+`docs/item_notes/wave-plan-write-lists.md` (the two re-keyed rows), this record; `tests/test_ledger_entry_shape.py`.
+This record closes nothing, so no test names one.
+R1, CLAUSE 7: its first sentence now names the wave-plan.md contents as the header, the pointer lines, the wave
+table (columns `Wave | Group | Slice | Item | Class | New files | Landing files | Hub text owed | Lane scope |
+Milestone | Entry conditions | chain | track`) and the `### Hub files` key table, and says each row's Write-list
+cell sits, keyed by its Slice cell, in `docs/item_notes/wave-plan-write-lists.md`. WHY: the Write-list column moved
+out at b256b606 under an adjudicated size ruling (149740 bytes against 131072), and chain and track are required by
+CS-1412 clause 1 and CS-1415. ALTERNATIVES REJECTED: leave clause 7 as filed - it then names a column the table no
+longer has; drop chain and track from the list - CS-1412 clause 1 and CS-1415 require them.
+R2, CS-1439 PARTS 1 AND 2 MOVE FROM W1 TO W2. Part 1 is now W2-G1-S3 and part 2 W2-G1-S4, placed after W2-G1-S2;
+the write-list rows are re-keyed the same way. The existing S1 and S2 numbers are kept. Three chain cells were
+hand-edited, because gen_chain.py asserts not has_chain: W1-G3-S1 H007 3/25 to 2/25 and H012 2/19 to 1/19;
+W1-L01 H007 4/25 to 3/25 and H012 3/19 to 2/19; W2-G1-S4 H007 2/25 to 4/25 and H012 1/19 to 3/19. H001, H003 and
+H016 do not move. WHY: plan ruling P4F-1 held both parts out of wave 1 and the WAVE W1 END record returned them to
+W2. READ BACK, the untracked annex_check.py chain (session 164 sidecars scratch folder) with its base at b256b606:
+"c1 ok  : hub files 122, keyed 122, unkeyed 0, stray keys 0"; "c2 ok  : chains out of order 0"; "c8 ok  : rows whose
+write-list differs from the leaf 0". ALTERNATIVES REJECTED: keep both parts in W1 - they were never dispatched
+there; renumber S1 and S2 - churn in every citation of those keys; regenerate with gen_chain.py - it cannot, it
+asserts not has_chain. CONSEQUENCE, RESIDUAL: the same run prints "c3 FAIL: groups 266, shared paths 2" - parts 1
+and 2 both name clockspeed/surface/web/app.js and the test-panel_diagnostics stem and now share W2 group 1 (shared
+paths were 0 before the move). Clause 3 stays open; a re-pack that splits the two parts across groups clears it.
+BACKLOG.md names W1-G2-S1 in the CS-887 reroute line; that line is the wave filing slice's to amend.
+R3, CLAUSE 11: "Graded at its landing commit; met at 1478abf8. A later /done may carry the line tighter (FLEET item
+5) if it keeps the annex path." appended. CLAUSE 11 MET at 1478abf8 (session 162 /done record). Its later merge into
+the NAMES line keeps the pointer under FLEET item 5. Not restored: 24987 + 79 exceeds 25000. ALTERNATIVES REJECTED:
+restore the 79-byte line as its own line - it exceeds the 25000 cap; call the clause unmet because the line is now
+merged - the pointer survives and FLEET item 5 allows a tighter carry.
+
 ### 2026-11-29 - WAVE W1 END - NOT A COMPLETION RECORD. NOTHING CLOSED BY THIS RECORD.
 Verification: `docs/OPERATIONS.md` section 10.8 (the exit record and Landing stamps paragraphs),
 `docs/item_notes/wave-plan.md` (the W1 rows of the wave table), this record's EXIT RECORD block; a scratch
