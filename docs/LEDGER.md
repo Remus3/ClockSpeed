@@ -75,6 +75,24 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-30 - CS-1409 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clauses 9 and 10 amended by a distinct adjudicator, session 165: P4F-1 serial set exempt from the same-group rule; clause 10 regex counts drive paths only
+Verification: `docs/item_notes/phase7.md` (CS-1409 `### Acceptance`, clauses 9 and 10),
+`docs/item_notes/wave-plan.md` (rows W2-G1-S1, W2-G1-S3, W2-G1-S4, Entry conditions),
+`tests/test_ledger_entry_shape.py`; closes nothing so no test names one.
+RULING (a distinct adjudicator, session 165, binding). Clause 9 gains the exception that rows whose Entry
+conditions cell opens "serial set" form one set built by one builder in the named order and landed together, under
+a recorded leaf ruling; the script counts each set as one slice, and a path shared outside the set still counts.
+The three rows W2-G1-S3, W2-G1-S4 and W2-G1-S1 (P4F-1) open their Entry conditions cell with the set. Clause 10's
+check command becomes `git diff <base> HEAD | grep -c -E '^\+(.*[^A-Za-z])?[A-Za-z]:[\\/]'`; nothing else in it moves.
+- clause 9 alternatives rejected: moving S4 to G2 fails, because W2-G2-S1 (CS-1204) also writes app.js, and it
+  splits P4F-1's land-together landing; moving S4 to G2 and S1 to G3 overloads G3 at B 2 and splits the landing;
+- clause 10 alternatives rejected: ruling the URL hits out of scope leaves a regex that fails on any URL; the
+  `(^|[^A-Za-z])` form never matches at line start after `^\+.*`;
+- the probe output over the 22 CS-1409 commits from 30157505 to 2a76674c: `cdbb45c0 old 2 new 0` /
+  `old total 2 new total 0`;
+- the residual: annex_check c3 still prints shared paths 2 until the script reads serial sets (CS-1412 c3 residual);
+- the grader record `<sidecars>/CS/Scratch/s165-regrade-1409.md`.
+
 ### 2026-11-30 - WAVE W1 END CORRECTION - NOT A COMPLETION RECORD. NOTHING CLOSED BY THIS RECORD.
 Verification: the WAVE W1 END record of 2026-11-29 in this file (its U value and its CS-1439 line),
 `docs/item_notes/wave-plan.md` (rows W2-G1-S3 and W2-G1-S4); `tests/test_ledger_entry_shape.py`. This record

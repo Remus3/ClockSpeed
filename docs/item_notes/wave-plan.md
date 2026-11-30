@@ -65,10 +65,10 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W1 | 3 | W1-G3-S1 | CS-1261 | product | `docs/adr/` `0027-cs-1261-local-api-hardening` | none | none | - | - | - | H007 2/25; H012 1/19; H032 1/9; H050 1/8; H119 1/4 | - |
 | W1 | 3 | W1-G3-S2 | CS-1410 | process | none | none | none | - | - | - | H043 1/8 | - |
 | W1 | lane | W1-L01 | CS-887 | product | `tests/surface/` `test-exit_codes` | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md`, `tools/provenance.tsv` | `docs/OPERATIONS.md` | gap-w1 | - | - | H007 3/25; H012 2/19; H020 2/13; H021 1/12 | - |
-| W2 | 1 | W2-G1-S1 | CS-1439 part 3 | process | none | none | none | - | - | - | H088 1/5; H089 1/5 | - |
+| W2 | 1 | W2-G1-S1 | CS-1439 part 3 | process | none | none | none | - | - | serial set W2-G1-S3, W2-G1-S4, W2-G1-S1 (P4F-1) | H088 1/5; H089 1/5 | - |
 | W2 | 1 | W2-G1-S2 | CS-936.1 | process | `tests/` `test-scrub_era_refs`; `tools/` `scrub_era_refs` | none | none | - | - | - | - | - |
-| W2 | 1 | W2-G1-S3 | CS-1439 part 1 | process | `clockspeed/surface/web/` `panel_diagnostics`; `tests/surface/` `test-panel_diagnostics` | none | none | - | - | wave per its leaf | H003 1/31 | - |
-| W2 | 1 | W2-G1-S4 | CS-1439 part 2 | process | none | none | none | - | - | wave per its leaf | H001 2/45; H003 2/31; H007 4/25; H012 3/19; H016 1/15 | - |
+| W2 | 1 | W2-G1-S3 | CS-1439 part 1 | process | `clockspeed/surface/web/` `panel_diagnostics`; `tests/surface/` `test-panel_diagnostics` | none | none | - | - | serial set W2-G1-S3, W2-G1-S4, W2-G1-S1 (P4F-1); wave per its leaf | H003 1/31 | - |
+| W2 | 1 | W2-G1-S4 | CS-1439 part 2 | process | none | none | none | - | - | serial set W2-G1-S3, W2-G1-S4, W2-G1-S1 (P4F-1); wave per its leaf | H001 2/45; H003 2/31; H007 4/25; H012 3/19; H016 1/15 | - |
 | W2 | 2 | W2-G2-S1 | CS-1204 | product | none | none | none | - | v0.2.0 | - | H003 3/31; H009 1/21; H032 2/9; H033 1/9; H045 1/8; H062 1/7 | - |
 | W2 | 2 | W2-G2-S2 | CS-454.2 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | - | - | - | H049 1/8 | - |
 | W2 | 3 | W2-G3-S1 | CS-909 | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md` | none | - | - | - | H020 3/13 | - |
