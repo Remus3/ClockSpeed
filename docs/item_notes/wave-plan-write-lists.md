@@ -41,15 +41,15 @@ row order; every other column stays in the wave table.
 | W0-G1-S2 | `tests/test_pretooluse_gate.py`, `tests/save/test_synthetic.py`, `tests/save/test_phase4_gate.py`, `tests/surface/test_server.py`, `tests/test_hook_interpreter_ladder.py`, `tests/surface/test_map.py`, `tests/test_fleet_kit.py`, `tests/ops/test_suite_ration.py`, `ops/loop/queue_loop.py`, `clockspeed/save/objects.py`, `tests/save/test_zero_remainder.py`, `tests/surface/test_panel_solve.py`, `tests/surface/test_panel_power.py`, `tests/surface/test_panel_optimize.py`, `tests/surface/test_solve.py`, `tests/surface/panel_harness.py`, `tests/surface/test_web_assets.py`, `tests/test_claude_hook.py` |
 | W0-G2-S1 | `clockspeed/save/workdir.py`, `clockspeed/data/version.py`, `tests/save/test_workdir.py`, `tests/data/test_version.py` |
 | W0-G2-S2 | `clockspeed/solve/exact.py`, `tests/solve/test_exact.py` |
-| W1-G1-S1 | `clockspeed/surface/web/app.js` |
 | W1-G1-S2 | `clockspeed/advisor/advise.py`, `clockspeed/advisor/ranking.py`, `tests/advisor/test_interleave.py`, `tests/advisor/test_advise.py`, `tests/test_citation_tables.py`, `tests/test_pointer_claims.py`, `tests/advisor/test_ranking.py` |
-| W1-G2-S1 | `clockspeed/surface/web/index.html`, `clockspeed/surface/server.py`, `tests/surface/test_server.py`, `clockspeed/surface/web/app.js`, `tests/surface/test_web_assets.py`, `tests/surface/` `test-panel_diagnostics` |
 | W1-G2-S2 | `clockspeed/data/locate.py`, `tests/data/test_locate.py`, `tests/save/test_workdir.py` |
 | W1-G3-S1 | `scripts/make_cert.py`, `tests/test_make_cert.py`, `clockspeed/surface/server.py`, `clockspeed/surface/api/contract.py`, `tests/surface/test_server.py`, `tests/surface/test_contract.py` |
 | W1-G3-S2 | `README.md` |
 | W1-L01 | `clockspeed/surface/__main__.py`, `clockspeed/surface/server.py`, `tests/surface/test_server.py`, `tests/ops/test_lane_scope.py` |
 | W2-G1-S1 | `tools/dashboard_probe.py`, `tests/test_dashboard_probe.py` |
 | W2-G1-S2 | none |
+| W2-G1-S3 | `clockspeed/surface/web/app.js` |
+| W2-G1-S4 | `clockspeed/surface/web/index.html`, `clockspeed/surface/server.py`, `tests/surface/test_server.py`, `clockspeed/surface/web/app.js`, `tests/surface/test_web_assets.py`, `tests/surface/` `test-panel_diagnostics` |
 | W2-G2-S1 | `clockspeed/surface/api/health.py`, `clockspeed/surface/providers.py`, `clockspeed/surface/api/contract.py`, `tests/surface/test_health.py`, `clockspeed/surface/web/app.js`, `clockspeed/surface/api/routes.py` |
 | W2-G2-S2 | `tests/test_redaction_scope.py`, `tests/save/reach_guard.py` |
 | W2-G3-S1 | `tests/ops/test_lane_scope.py` |
