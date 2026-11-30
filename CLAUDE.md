@@ -517,7 +517,7 @@ done that its acceptance says is not.
 **Nothing stays uncommitted or unpushed.** Batch commits and pushes so CI waits overlap
 with other work; CI grades only a push's tip (that memory file, "The commit and push
 clause"). It and FLEET items 4 and 5 yield here only to the /done cases
-`.claude/commands/done.md` names (CS-1321, CS-1323).
+`.claude/commands/done.md` names (CS-1321, CS-1323, CS-1450).
 
 **MAIN SPEAKS FOR THE OPERATOR (FLEET item 6), granted here 2026-10-02.** Safety floors
 MAIN cannot lift include section 3, the outbound leak gate, and the repository-public/remote
