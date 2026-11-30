@@ -75,6 +75,44 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1419 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 165 distinct grader's own id diff of the hand-off, quoted word for word for clause 9
+Verification: `docs/item_notes/phase7.md` (CS-1419 `### Acceptance`, clause 9), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. Source: the session 165 sidecar
+Scratch folder, s165-cs1419-regrade.md, its clause 9 paragraph.
+READER. The session 165 distinct grader of CS-1419, who is not the hand-off's writer, ran this id diff on the hand-off
+itself. Quoted word for word (the grader's two source lines joined; the regex is printed as the grader wrote it):
+"Substance holds (own diff, regex CS-G?[0-9]+(.[0-9]+)?): eb6fe3a1 98 -> a4da89b7 102 dropped none; eb6fe3a1 98 -> e3326d32 113 dropped none; b11dc968 110 -> e3326d32 113 dropped none (CS-1151, CS-807.1, CS-852.1 restored)."
+CS-1419 stays LANDED NOT CLOSED until a distinct adjudicator re-grades it at the next HEAD.
+
+### 2026-11-29 - CS-1449 - RETIREMENT EXECUTION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. 47 no-unique-patch branches archived, read back and compare-and-deleted, session 165; the closing grade is still owed
+Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clauses 1 to 3), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one; a distinct grader still owes the
+closing grade. Source: the retirement run's own record in the session 165 sidecar Scratch folder (s165/cs1449,
+retire-record.txt, its addendum totals).
+EXECUTED. 47 branches with no unique patch were each written to refs/archive/s165/<name>, read back (`git rev-parse`
+printed the branch SHA) and then deleted by compare-and-delete (`git update-ref -d refs/heads/<name> <sha>`) under the
+kit git_lock; the lock read free after. All 47 archive refs resolve to a commit (`git for-each-ref refs/archive/s165`
+lists 47; `cat-file --batch-check` reads each as a commit). Zero skipped, zero stops. 22 of the 47 were 160-164
+worktree branches, now archived. main was pinned at e3326d32 for the run.
+COUNT. `git branch --no-merged main`: unmerged 97 to 50 on the session 165 classification baseline of 97 (98 to 51
+live). cs-1358-rebased was created after that baseline and is not counted; no other branch was created during the run.
+Clause 2 as replaced holds at 50, within its bound of 50.
+
+### 2026-11-29 - CS-1449 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. review/cs1295-s151 retired under the fence by a distinct adjudicator, session 165, and clause 2 is met unamended
+Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clauses 1 and 2), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+CS-1449 decision (s165, distinct adjudicator): review/cs1295-s151 retired under the fence - archive ref refs/archive/s165/review/cs1295-s151, read back, compare-and-delete. Why: git cherry main shows both commits patch-equivalent on main (-); its only content, the two docs/_archive/2026-10-24-cs1295 files, is on main; CS-1295's open work does not use the branch. The two archived mentions cite which branch a past run used and never read the ref, so the KEEP rule's tracked-file clause does not apply. The archive ref keeps the SHA. Rejected: amend clause 2 to 51; a KEEP exemption; repointing the archived files. The count reaches 50, so clause 2 is met unamended.
+
+### 2026-11-29 - CS-1418 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 165 distinct grader's re-run of the hand-off id diff, quoted verbatim for clause 10, and clause 7's WAITING ON fix
+Verification: `docs/item_notes/phase7.md` (CS-1418 `### Acceptance`, clauses 7 and 10), this record;
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. Source: the session 165 sidecar
+Scratch folder, s165-cs1418-regrade.md, its clause 10 paragraph.
+READER. The session 165 distinct grader, who authored, edited or specified no candidate and is not the hand-off's
+writer, re-ran the id diff on the hand-off. Quoted verbatim:
+"This grader's re-run (regex CS-G?[0-9]+(\.[0-9]+)?, sort -u): a4da89b7 (s165 start hand-off) 102 ids -> e3326d32 113 ids, dropped none; added CS-1, CS-1151, CS-1449, CS-1450, CS-1451, CS-1452, CS-2, CS-3, CS-4, CS-807.1, CS-852.1. b11dc968 110 -> e3326d32 113, dropped none."
+CLAUSE 7. That grader's clause 7 fix - drop "the CS-1207 ruling;" from the WAITING ON line only, the OPERATOR block's
+CS-1207 sentence staying under clause 4 - landed in this commit. CS-1418 stays LANDED NOT CLOSED until a distinct
+adjudicator re-grades it at the next HEAD.
 ### 2026-11-29 - CS-1449 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 2 replaced by a distinct adjudicator, session 165: the 6 KEPT REFS branches with no unique patch are retired under the fence and count against the cap
 Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clauses 1 and 2), this record;
 `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. It is NOT the retirement
