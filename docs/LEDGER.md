@@ -75,6 +75,44 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - CS-1449 - CLOSED: 47 no-unique-patch branches archived, read back and compare-and-deleted, and 50 of the 97 baseline remain unmerged - all 3 clauses MET at b1c76ed9
+Verification: `docs/LEDGER.md` (the CS-1449 RETIREMENT EXECUTION, CORRECTION and DECISION records of 2026-11-29, the fence
+ruling among them), `CS-NEXT-SESSION.txt` (the KEPT REFS line naming refs/archive/s165/); read back by the grader at
+b1c76ed9 from the main checkout's refs: `git for-each-ref refs/archive/s165` (47 refs), `git cherry main <ref>` per ref,
+`git branch --no-merged main`. No test is named for this item: its acceptance grades git refs, which no test reads.
+SCOPE. MAIN W48 ORDER 2026-11-29 14:15, item CS-1, class process, tier 1: 45 of 97 unmerged branches held no unique
+patch; archive-ref each, read it back, retire the branch.
+ACCEPTANCE, carried verbatim from the deleted leaf section:
+1. Each unmerged local branch whose `git cherry main <branch>` prints no `+` line, and which no worktree has checked out and no hand-off KEPT REFS line names, gets `git update-ref refs/archive/<date>/<name> <sha>`; `git rev-parse refs/archive/<date>/<name>` reads back that SHA before the branch is retired. The `refs/archive/s152/` ref is the pattern. A KEPT REFS branch with no + line is archived and retired the same way; its archive ref becomes the kept ref and the hand-off names it.
+2. Of the branches the session 165 classification counted as unmerged (97), git branch --no-merged main then lists 50 or fewer. A branch created after that classification is named in the record and not counted. Every archived SHA resolves.
+3. The hand-off's NEVER `git branch -D` fence is ruled first by a distinct adjudicator for an archived, read-back branch (MAIN's ORDER allows -D only after the read-back proves the SHA is kept); the ruling goes in this item's `docs/LEDGER.md` record.
+FILING NOTE, carried verbatim: "Filed 2026-11-29 by the MAIN W48 ORDER drive. Source: MAIN ORDER 2026-11-29 14:15, item CS-1. Class: process. Not started: the classifying script was denied in the headless drive."
+READER. The session 165 distinct closing grader, who authored, edited and specified no candidate and made none of the
+session 165 CS-1449 rulings or grades. The candidate was pinned at b1c76ed94f41abf6b1683cb89a8dee42ac0da274 in a scratch
+clone; `tools/freeze_witness.py` read the same tree hash before and after (686 tracked files, bytecode unmoved). Source:
+the session 165 sidecar Scratch folder, s165-grade-1449-close.md.
+VERDICT: CLOSE. Per-clause evidence, as the grader recorded it:
+CLAUSE 1 PASS. refs/archive/s165 holds 47 refs, all 47 of type commit; each resolves and matches the retire record
+(retire-record.txt: recorded sha == read-back sha == live archive ref sha, 0 mismatches, 0 missing); none of the 47 names
+exists under refs/heads; `git cherry main <archive ref>` prints no + line for all 47 (a full check, not a spot-check); every
+one of the 51 live unmerged branches has at least one + line, so none with no unique patch was left behind. The KEPT REFS
+line names refs/archive/s165/ (47) as the kept refs, including the six retired 159 BASE branches, and names the live
+160-164 branches by unique prefix: each of the 3 hand-off prefixes matches exactly one live branch and none matches an
+archive ref.
+CLAUSE 2 PASS. `git branch --no-merged main` lists 51 live branches; less cs-1358-rebased, the only branch created on
+2026-11-29 and named in the CORRECTION record, 50 of the 97 baseline remain unmerged, which is the clause's 50 or fewer.
+Unmerged branches absent from the classification file: none; archived names absent from it: none. Every archived SHA
+resolves.
+CLAUSE 3 PASS. The fence ruling (archive, read back, compare-and-delete; never branch -D or -d) is a DECISION RECORD in
+this file, the 2026-11-29 CS-1449 DECISION record below.
+RESIDUALS, neither blocks: (a) clause 2's "created after that classification" wording does not strictly cover
+cs-1358-rebased, which was created before the 98-name classification file; the better reading is "the MAIN ORDER's 97",
+and the reflog shows the 97 equals the classification file less that one branch. (b) compare-and-delete rests on the
+retire record: deleted branches keep no reflog, so it cannot be proved independently; what was verified is the outcome,
+archive SHA equal to the pre-delete SHA and no + line.
+CLOSED. The ROADMAP.md line and the `docs/item_notes/phase7.md` CS-1449 section are removed in the same commit, per
+`docs/item_notes.md`; the hand-off's CLOSED list is the /done's to write, and CS-NEXT-SESSION.txt is untouched here.
+
 ### 2026-11-29 - CS-1412 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 3 amended by a distinct adjudicator, session 165: a dir-stem token of a slice part closed before the annex was filed is exempt
 Verification: `docs/item_notes/phase7.md` (CS-1412 `### Acceptance`, clause 3, its new Exempt sentence), this
 record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.

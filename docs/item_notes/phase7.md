@@ -1115,18 +1115,6 @@ Hub chains (order read from the plan's wave lists; U-141 fills the annex chain c
 Write-list:
 - U-143 (one part): `docs/item_notes/wave-plan.md`, `docs/OPERATIONS.md`
 
-## CS-1449
-
-### Acceptance
-
-1. Each unmerged local branch whose `git cherry main <branch>` prints no `+` line, and which no worktree has checked out and no hand-off KEPT REFS line names, gets `git update-ref refs/archive/<date>/<name> <sha>`; `git rev-parse refs/archive/<date>/<name>` reads back that SHA before the branch is retired. The `refs/archive/s152/` ref is the pattern. A KEPT REFS branch with no + line is archived and retired the same way; its archive ref becomes the kept ref and the hand-off names it.
-2. Of the branches the session 165 classification counted as unmerged (97), git branch --no-merged main then lists 50 or fewer. A branch created after that classification is named in the record and not counted. Every archived SHA resolves.
-3. The hand-off's NEVER `git branch -D` fence is ruled first by a distinct adjudicator for an archived, read-back branch (MAIN's ORDER allows -D only after the read-back proves the SHA is kept); the ruling goes in this item's `docs/LEDGER.md` record.
-
-### Filed 2026-11-29 by the MAIN W48 ORDER drive
-
-Source: MAIN ORDER 2026-11-29 14:15, item CS-1. Class: process. Not started: the classifying script was denied in the headless drive.
-
 ## CS-1450
 
 ### Acceptance
