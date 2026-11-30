@@ -75,6 +75,19 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-30 - WAVE W1 END CORRECTION - NOT A COMPLETION RECORD. NOTHING CLOSED BY THIS RECORD.
+Verification: the WAVE W1 END record of 2026-11-29 in this file (its U value and its CS-1439 line),
+`docs/item_notes/wave-plan.md` (rows W2-G1-S3 and W2-G1-S4); `tests/test_ledger_entry_shape.py`. This record
+closes nothing, so no test names one.
+WAVE W1 END CORRECTION (session 165, adversary A1, reproduce lens). NOT A COMPLETION RECORD. The record's U = 447
+reads 446: 424 slice units in W2 and later plus 19 lane_after rows after W1, plus 2 returned parts and 1 W1 lane
+row (cross-check: 457 slice units + 20 lane rows - 27 W0 - 4 W1 done = 446). 3 + ceil(446/8) = 59 stands. The
+k 1.10 re-pack's W1 lane row is CS-618, not the tracked wave table's CS-887; EXPECTED counts waves, not that row's
+id, and stands. Adversary A2 (conformance, leaks, gates) found the record conformant; its soft point: the CENSUS
+line does not state that the gate status showed no other suite during the run. The record's CS-1439 line 'annex
+move owed under the filing item' is superseded: 83ab1ae0 moved parts 1 and 2 to W2-G1-S3 and W2-G1-S4 (CS-1409
+ruling, session 165).
+
 ### 2026-11-29 - CS-1437 - DECISION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 14 corrected in place before U-089.1 dispatches: the filed id replaces the plan placeholder, and the guard on a deleted sibling section becomes a no-hunk-outside-this-section guard
 Verification: `docs/item_notes/phase6.md` (CS-1437 `### Acceptance`, clause 14), this record,
 `tests/test_ledger_entry_shape.py`; closes nothing so no test names one.
