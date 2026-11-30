@@ -75,6 +75,94 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-29 - WAVE W1 END - NOT A COMPLETION RECORD. NOTHING CLOSED BY THIS RECORD.
+Verification: `docs/OPERATIONS.md` section 10.8 (the exit record and Landing stamps paragraphs),
+`docs/item_notes/wave-plan.md` (the W1 rows of the wave table), this record's EXIT RECORD block; a scratch
+check prints `keys 18 of 18, order ok` on it; `tests/test_ledger_entry_shape.py`. This record closes nothing,
+so no test names one.
+SCOPE. Wave W1 of the session 159 plan: three groups of two build slots and one lane row. It ran beside the W0b
+merger-track overflow across sessions 161 to 165 rather than in one session, so no single session span is the
+wave wall. It ends at its last planned group (the runbook's Sizing rule); every W1 build row is landed, closed or
+returned. The W0b merger-track rows still open carry on their own records and are not W1 slices.
+CLOSED, each by its own record: the domain-interleaved served order (W1 group 1), the local API hardening
+(group 3) and the README disclaimer (group 3).
+LANDED, NOT CLOSED: the account-directory redaction item for its first part only (group 2); its second part is the
+item's next part, not a W1 row.
+RETURNED TO A LATER WAVE: CS-1439 parts 1 and 2 (groups 1 and 2) were never dispatched, held out of wave 1 by plan
+ruling P4F-1 and built with part 3 in W2: returned to W2; annex move owed under the filing item. The W1 lane row
+(CS-887, the exit-code overload, scope gap-w1) never ran: never ran; returned, placement owed (no gap scope was
+declared).
+W1 ENDS HERE, by ruling. CS-1366 is a W0b row, not a W1 slot; carries to its own read on or after 2026-12-05. This
+replaces the session 163 statement that group 1 ends with that read.
+EXIT RECORD
+wave: W1
+B: 2
+G: 3
+slices: 6/4
+slice CS-1439 part 1: planned 120, measured 0 (not run)
+slice CS-1401: planned 120, measured unread
+slice CS-1439 part 2: planned 115, measured 0 (not run)
+slice CS-454.1: planned 120, measured 132
+slice CS-1261: planned 60, measured 66
+slice CS-1410: planned 45, measured unread
+k: 1.10 (198/180, the 2 of 4 run slices with a measured span)
+steps_min: entry 2, planner 9, adversary 60, adjudication 17, landing 65
+repair_rounds: 0 (returned to a later wave: none by refutation)
+ram_gb: entry unread, lowest unread, projected headroom unread
+memory_pressure_failures: 0 recorded (failure kinds unlogged)
+stops_at_3x: 0
+wall_h: unread
+prev_push: landed
+group_push_blocks: 1
+doc_slices: 0
+r: 0/1
+next: B 2, G 3, ritual-only
+sessions_left: see SESSIONS LEFT below (D125 form, never one number)
+pushes blocked by the provenance census: 0
+briefs carrying the standing lines unchanged: 0 of 4
+HOW EACH VALUE WAS READ. slices: the six W1 build rows of the wave table planned, four run; the lane row is not a
+group slot and is outside the count. Planned minutes: the per-unit effort figures in the session 159 plan units
+file (one line per annex row; the two 120-minute rows are two slots each under the Sizing rule). Measured
+minutes: the builder progress rows that carry both a start and a last update (session 163); the group 1 builder
+row of session 161 has no start and the README builder row has its start equal to its end, so both read unread,
+never filled from a plan figure. k is taken over the measured pair only. steps_min: sums over the session 163
+progress rows with both stamps for the group 2 and 3 slots (the first act; the side plan; the mutation adversary
+on the API item; the side and close rulings; the three landings, the records commit and the README close); the
+group 1 steps of session 161 carry no start stamps and are not counted. ram_gb: no free-RAM read was taken at the
+W1 entry or with builders live, so each reads unread and the headroom test is not met. memory_pressure_failures
+and stops_at_3x: no W1 record, commit body or progress row names a MemoryError, a commit-limit error, a fork
+failure or a slice stopped at 3 times its estimate; the suite gate log records exit codes, not failure kinds.
+wall_h: unread, as SCOPE says; the session that built groups 2 and 3 spanned about 4.9 h from its first act to
+its /done, a session span and not the wave wall. prev_push: the W0 ritual push, the session 161 /done, read back
+with the remote ref equal to the pushed tip. group_push_blocks: W1 pushed more than once (the group 1 landing
+push, then each /done or first-act push); one first attempt was blocked, the session 163 push, by a genuine red
+repaired and pushed the same session. doc_slices: no doc slice row exists for W1 and no hub text was owed in W1, so it
+stays 0 (the hub-text rule is open by ruling under the filing item). r: W0 was not left local by a test; the W1 ritual push is this session /done and is
+read at the next first act as the next record prev_push. next: B stays 2 (headroom unread), G stays 3 (wall
+unread, so under 8 h is not shown), ritual-only (no wave was left local by a test).
+SESSIONS LEFT, the last key in D125 form, read from the session 159 master plan (untracked, named by no tracked
+path) and its pack at B 2: RISK BOUND, k 1: 72 waves left (W2 to the last plan wave), 95 sessions after the
+plan's 1.31 repair multiplier, r 0.33 band 82 waves and 108 sessions. EXPECTED, at the measured k 1.10:
+81 waves left (the plan pack re-run on a copy at scale 1.10 gives 83 interactive waves, less the 2 spent), 107 sessions
+after the 1.31 multiplier, with the base-rate figure 3 + ceil(U/8) = 59 beside it (U = 447 units left by the plan
+pack, unadjusted for later closures), r 0.33 band 92 waves and 121 sessions. The re-pack control, the same steps at
+scale 1.0, gave 74 interactive waves as the plan states; the plan scratch files hashed identical before and after. All at r 0 unless banded. If B never rises above
+2, multiply the waves by 1.43 (the B 2 pack is that case already packed, so the figures above are not multiplied
+again).
+CENSUS (the Landing stamps set, CS-1414 clause 7), run in the main checkout through the suite gate with the repo venv Scripts first on PATH and CLOCKSPEED_PYTHON set, 13 test files: 1402 passed, 0 failed; mypy exit 0; ruff check exit 0; ruff format --check exit 0.
+PROVENANCE PROOF (CS-1414 clause 6): UNSHOWN - no group creating a tracked file (git log with the added-file filter
+from the landing-stamps unit's landing record to this record prints nothing). The likely first trigger is W2 group 1
+(CS-936.1), where the per-group stamp proof is owed.
+BRIEFS (CS-1414 clause 8): NOT MET, 0 of 4. The four W1 builder briefs (one in session 161, three in session 163),
+read from the session transcripts, carry neither standing line of the hand-off's BRIEF RULES AND TRAPS block (the
+Briefs line and the verify-and-reset line, held by THE 159 BASE) word for word. At W2 dispatch every builder brief
+must carry both standing lines word for word.
+STATUS: the runbook item CS-1411 and the landing-stamps item CS-1414 stay LANDED, NOT CLOSED, by this record.
+OWED, NOT BY THIS RECORD: CS-1411 clause 10 key, the runbook item's close read (remote ref equal to HEAD by full SHA
+after this session's ritual push), recorded in the /done record, or the next record's prev_push naming the stop; the
+landing-stamps item's provenance proof and the brief count at a later wave; the stanza item's re-grade by a distinct
+adjudicator against this record.
+
 ### 2026-11-29 - CS-1449 - CORRECTION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. The clause 2 baseline restated from the session 165 classification file, and the KEPT REFS line refit for clause 1
 Verification: `docs/item_notes/phase7.md` (CS-1449 `### Acceptance`, clauses 1 and 2), this record;
 `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. Source: the session 165 distinct
@@ -369,7 +457,7 @@ READ BACK: the plan's sha256 matched the pin in `CS-NEXT-SESSION.txt` this sessi
 byte-exact, then "about five minutes" and "borderless mode" in the same row.
 
 ### 2026-11-29 - CS-1419 - CORRECTION RECORD. NOT A COMPLETION RECORD. NOTHING CLOSED. Clause 9 (the ID diff): the earlier record quotes strings its cited report does not hold
-Verification: `CS-NEXT-SESSION.txt`, the sidecar Scratch files `s164/done/iddiff_report.txt` and `s165-cs1419-grade.md`,
+Verification: `CS-NEXT-SESSION.txt`, the sidecar Scratch files `<sidecars>/CS/Scratch/s164/done/iddiff_report.txt` and `s165-cs1419-grade.md`,
 this record; `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one. The earlier CS-1419
 record is not edited; this later record corrects it.
 CORRECTION. The earlier CS-1419 record's CLAUSE 9 paragraph says it QUOTES the reader report `iddiff_report.txt`. That
