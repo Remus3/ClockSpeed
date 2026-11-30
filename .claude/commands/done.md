@@ -287,11 +287,14 @@ other context. WHAT GOES IN IT:
       `units_placed`, in THE PLAN SCRATCH (501 when this rule was filed, never restated as a
       constant); `<done>` is the number of SCHEDULED units - the units in `plan-units.json`, same
       folder, whose `key` is NOT in the `unscheduled` list of `plan-waves.json`, same folder
-      (that count must equal `<total>`, else the line reads unknown) - whose own `key`, or
-      for a dotted key the part before its first dot, is named in the heading of a
-      `docs/LEDGER.md` completion entry dated 2026-11-18 or later (the plan's first session,
-      159); a heading carrying `NOTHING CLOSED` does not count, and a unit's `host_item`
-      never counts. `<rate>` is `<done>` over the sessions the plan has run - this
+      (that count must equal `<total>`, else the line reads unknown) - that a
+      `docs/LEDGER.md` heading dated 2026-11-18 or later (the plan's first session, 159)
+      records as finished: (a) a heading carrying neither `NOT A COMPLETION RECORD` nor
+      `NOTHING CLOSED` whose item-ID field (between the date's ` - ` and the next ` - `) names
+      the unit's own `key`, or for a dotted key its parent, since a parent closed in full
+      finishes every part; or (b) for a dotted key only, a heading without `NOTHING CLOSED`
+      whose text after that field carries the exact key then ` CLOSED` or ` LANDED`. An ID
+      anywhere else never counts; `host_item` never counts. `<rate>` is `<done>` over the sessions the plan has run - this
       session's number minus 158, the plan's first session being 159 - to one decimal;
       `<left>` is (`<total>` minus `<done>`) over `<rate>`, rounded up, and uses the
       unrounded rate. With the scratch
