@@ -325,7 +325,7 @@ EXEMPTIONS: Final[dict[tuple[str, str, str, int], str]] = {
         " inside the lock, and a push runs this tree's pre-push whole suite for"
         " tens of minutes; a wrapper timeout would kill a healthy push mid-hook."
     ),
-    ("ops/fleet_kit/fleet_suite_gate.py", "default_runner", "subprocess.Popen", 1495): (
+    ("ops/fleet_kit/fleet_suite_gate.py", "default_runner", "subprocess.Popen", 1530): (
         "VENDORED kit v13-v30 suite gate: runs the caller's WHOLE test suite inside a"
         " machine-wide slot (v18: a Popen waited on while its commit peak is"
         " sampled); the suite's own length is the caller's to bound, and the"

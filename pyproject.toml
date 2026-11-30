@@ -1039,8 +1039,13 @@ disable_error_code = ["arg-type", "union-attr", "var-annotated"]
 #   assignment     fleet_suite_gate.py:618 `extra["need_mb"] = round(...)` in
 #                  acquire() - `extra` is inferred from its first literal, a
 #                  dict of bool, so the float write reads as a mismatch
+# MEASURED on the version 34 bytes, one more:
+#   call-arg       fleet_suite_gate.py:709 and :720 `tree_clash(d, *got, tree,
+#                  alive, started)` in acquire() - `got` is the (k, raw) pair
+#                  try_slot()/try_lane() return, inferred as an unsized tuple,
+#                  so mypy counts the star-spread as too many arguments
 module = ["ops.fleet_kit.fleet_suite_gate"]
-disable_error_code = ["arg-type", "union-attr", "var-annotated", "unreachable", "assignment"]
+disable_error_code = ["arg-type", "union-attr", "var-annotated", "unreachable", "assignment", "call-arg"]
 
 [[tool.mypy.overrides]]
 # ops/fleet_kit/fleet_test_guard.py, VENDORED BYTE-IDENTICAL from MAIN's fleet

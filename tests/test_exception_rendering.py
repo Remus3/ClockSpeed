@@ -429,7 +429,7 @@ VENDORED_RENDER_RESIDUALS = {
         "(CS-1310) and 549 -> 562 on the v19 bytes (CS-1330), whose two "
         "changed usage refusals are kit literals."
     ),
-    ("ops/fleet_kit/fleet_suite_gate.py", "str(exc)", 1557): (
+    ("ops/fleet_kit/fleet_suite_gate.py", "str(exc)", 1592): (
         "CS-1290, FLEET item 11 - the suite gate's command-line entry, main(), "
         "writes a GateRefused whole to stderr before exit 3. MEASURED on the v13 to v15 "
         "bytes: every GateRefused it raises is a kit literal, an integer (a "
