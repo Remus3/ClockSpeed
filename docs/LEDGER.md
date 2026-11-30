@@ -75,6 +75,48 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-11-30 - CS-1413 and CS-1452 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 165 /done: its steps 0 to 6, the WAVE STATE stanza re-derived to W2, the standing lines restored and the first PLAN BURN-DOWN line
+Verification: `CS-NEXT-SESSION.txt` (SESSION: 166), this record; `tests/test_done_ritual_arms.py`,
+`tests/test_ledger_entry_shape.py`, `tests/test_tier1_budget.py` and `tests/test_dated_headings.py`. This record closes
+nothing, so no test names one. The stanza item stays LANDED NOT CLOSED: its clause 6 dry resume by a distinct read-only
+agent and its re-grade open session 166. The burn-down item stays LANDED NOT CLOSED: its clause 2 needs the line in two
+hand-offs in a row, and this hand-off carries the first.
+THE RITUAL'S STEPS 0 TO 6: start 2026-11-30 01:05:08 local. Step 0: the CS-700 window CLOSED (two SHAs on the parents
+line; HEAD's own diff lists no historical citation file); the 12-hour hold reads PUSH (the newest pushed ritual key in
+this ritual's timing record, session_164, ended 2026-11-28 17:27:01, a later local date and over 12 hours); git
+status clean; 25 local commits ahead of origin/main; this session's outbox note (11-30 01:04) and the headless drive's
+(11-29 14:30) are both in the delivery record; `python tools/inbox_watch.py` reports no unread items. Closed this
+session, each by its own record: CS-1418, CS-1419, CS-1449, CS-1450; the highest tier touched is 2, every change a
+document. Step 1, from the repo root on the .venv interpreter with CLOCKSPEED_PYTHON set: `python -m mypy` exit 0, no
+issues in 492 source files; `python -m ruff check .` exit 0; `python -m ruff format --check .` exit 0, 475 files
+already formatted; pytest over 20 files (the done-ritual, scratch-sweep, citation, docs-citation, dated-heading,
+tier-1 budget, ledger shape, doc budget, doc sweep, guard shape, SHA gate, item-notes index, drift-guard data,
+disposition, scaffold, archive rot, lane scope, fleet kit, build-pin watch and provenance manifest tests) with -q -n 4
+exit 0, 1788 passed, 1 skipped (tests/test_scratch_sweep.py: Windows has a Recycle Bin). No whole suite in step 1: the
+one gated whole suite is this ritual's push. Step 2: this record; the four closes already carry their CLOSED
+records. Step 3: ROADMAP.md moves nothing (each close removed its own line) and gains no row, so this ritual writes no
+filing record and does not stop for a verdict pass (done.md step 2, the verdict-before-commit rule); BACKLOG.md gains
+two Session 165 residual lines (the git lock refuses cherry-pick; the claims and suite-gate near-deadlock). Step 4:
+the session 162 wake-up entry relocated verbatim to docs/history_notes.md in its own commit; the session 165 entry
+added. Step 6: the hand-off rewritten whole, 24967 bytes, tightened in place (session 159 D1); the WAVE STATE stanza
+re-derived to W2 from the tree (the pinned stanza checker in the sidecar Scratch folder s163/cs1413 prints checks 19/19
+ok); the two standing lines of the landing-stamps item (the verify-and-reset line and the Briefs line) restored into
+BRIEF RULES byte for byte from THE 159 BASE lines 221-222 and 225-229 (a scripted compare reads both present); the
+PLAN BURN-DOWN line reads 17 of 501 units, 2.4 per session so far, 200 sessions left at that rate (501 is the plan
+score's units_placed and equals the scheduled unit count; 17 counted this run by the step 6 heading rule, equal to the
+adjudicated count). ID DIFF of the hand-off, HEAD's against this one: 146 distinct ids before, 128 after; dropped the
+ids CS-1402, CS-1408, CS-1416, the W48 labels CS-2 and CS-3, CS-401 and CS-447 (BACKLOG F3), U-007, U-045, U-071,
+the units U-138.2, U-140 to U-144, U-146, U-147, U-151.1 and U-151.2, each closed, ruled, relocated or owned by
+BACKLOG; added CS-1295.1 and CS-1356. `fleet_done.py reap --apply` printed "reap applied: 2 removed, 1 kept, 1 listed (base main)": the
+done-rules and redsuite-diag worktrees removed (every commit on main by patch; the done-rules branch kept), lane-0
+kept, the cs-1358-rebased worktree listed (2 commits not on main by patch). `fleet_done.py archive --auto` printed
+"archive skipped" (24967 B, under its threshold); the board render exit 0, a no-op (not opted in). Free RAM 22.6 GB.
+GATES on this commit's tree (step 5), from the repo root on the .venv interpreter, no whole suite: tools/drift_guard.py
+exit 0, 11 guards, 11 PASS, VERDICT CLEAN; tools/doc_budget.py exit 0, VERDICT PASS, 43 measured, 0 over budget;
+tools/sha_citation_gate.py exit 0, PASS; tools/memory_sync.py exit 0 (the held frontmatter residual, 156 D8, reported;
+no memory leaf changed); the same 20 pytest files as step 1 with -q -n 4, exit 0, 1788 passed, 1 skipped.
+The push of this batch is the ritual's one gated whole suite; its result is not recorded here (done.md step 8).
+
 ### 2026-11-30 - CS-1450 - CLOSED: done.md holds the push of a /done that starts under 12 hours and on the same local date after the last pushed one - clauses 1 and 2 MET at the branch tip, clause 3 satisfied by its own wording
 Verification: `.claude/commands/done.md` (the paragraph led `THE 12-HOUR HELD PUSH (CS-1450`, the step 0 bullet
 `READ THE 12-HOUR HOLD (CS-1450)`, the step 6 held wording, step 8 and the closing HELD paragraph before steps 9 and 10),
