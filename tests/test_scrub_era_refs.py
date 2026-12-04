@@ -480,3 +480,29 @@ def test_the_cli_exits_two_on_a_path_that_is_not_a_repository(repo: Repo, tmp_pa
     leaked = "not-a-repo-marker-9902" in out
     assert done.returncode == REFUSED
     assert leaked is False
+
+
+@pytest.mark.parametrize(
+    "sibling",
+    [
+        "refs/heads/archive/local-history-x",
+        "refs/heads/archive/local-history/sub",
+        "refs/heads/archive/local-histor",
+        "refs/tags/archive/local-history",
+        "refs/tags/archive/local-history-x",
+    ],
+    ids=["suffix", "child", "truncated", "tag-same-name", "tag-suffix"],
+)
+def test_retention_matches_the_exact_ref_and_no_sibling(repo: Repo, sibling: str) -> None:
+    """The exemption is an exact ref-name match, never a prefix or a namespace match."""
+    planted = repo.commit(MARKER + ", tier-0 gate")
+    repo.point(sibling, planted)
+
+    result = guard.scan(repo.path)
+
+    red = result.red
+    pushable = result.pushable_hits
+    retained = result.retained_hits
+    assert red is True
+    assert pushable == 1
+    assert retained == 0
