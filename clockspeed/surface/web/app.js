@@ -531,6 +531,8 @@ function renderWorld(result) {
 
 /* The element every panel's section is appended to, and the marker each carries. */
 var PANEL_HOST = "panels";
+/* The one line the host ships, removed where the seam creates its first section. */
+var PANEL_SENTINEL = "panels-reading";
 var PANEL_STATE = "data-panel-state";
 var PANEL_MOUNTED = "mounted";
 var PANEL_FAILED = "failed";
@@ -610,6 +612,19 @@ function panelSection(id) {
   }
   var section = el("section", "panel", null);
   section.id = domId;
+  /*
+    CS-1439 - THE HOST SHIPS ONE NON-HEADING READING LINE, AND THE FIRST SECTION
+    THIS SEAM CREATES REMOVES IT. The line stands where the panels will stand
+    before the first repaint lands, so nothing above it moves when they arrive.
+    It is looked up, never assumed: a host without it (a stand-in, or a page
+    edited by hand) must still mount every panel, so an absent line is a branch
+    and not a throw. A second section finds no line to remove, which is why the
+    removal needs no flag.
+  */
+  var reading = byId(PANEL_SENTINEL);
+  if (reading && reading.parentNode) {
+    reading.parentNode.removeChild(reading);
+  }
   host.appendChild(section);
   return section;
 }
@@ -626,6 +641,52 @@ function mountPanel(entry, data) {
     section.setAttribute(PANEL_STATE, PANEL_FAILED);
     section.appendChild(el("p", "note", "panel " + entry.id + " did not render"));
   }
+}
+
+function probeRows(probes) {
+  /*
+    One fact row per ROUTES row, in ROUTES order, each holding exactly template,
+    method, http, status, pill, blocked_by, source and detail. THE SAME READING
+    renderEndpoints makes of one probe, taken once and handed to the panels as
+    data: http is the code as text, "unreachable" or "not probed"; source is
+    "probed" or "/api/health"; blocked_by is the open item a refusal names, read
+    off the wire and never typed here, or "-"; detail is the refusal's detail
+    where it is a string and null otherwise. A route never asked reads
+    "not probed" with the liveness /api/health publishes for it, so an empty
+    probe set yields a full roster and does not throw.
+  */
+  var health = bodyData(probes["/api/health"]);
+  var published = health ? health["endpoints"] : null;
+  var liveness = published && typeof published === "object" ? published : {};
+  var rows = [];
+  for (var index = 0; index < ROUTES.length; index += 1) {
+    var route = ROUTES[index];
+    var result = route.probe ? probes[route.probe] : null;
+    var word = liveness[route.template] || "unknown";
+    var code = NOT_PROBED;
+    var source = FROM_HEALTH;
+    if (result) {
+      source = FROM_PROBE;
+      code = result.reached ? String(result.http) : UNREACHABLE;
+      if (result.body && typeof result.body.status === "string") {
+        word = result.body.status;
+      } else if (!result.reached) {
+        word = UNREACHABLE;
+      }
+    }
+    rows.push({
+      template: route.template,
+      method: route.method,
+      http: code,
+      status: word,
+      pill: statusClass(word),
+      blocked_by: blockedFor(result),
+      source: source,
+      detail:
+        result && result.body && typeof result.body.detail === "string" ? result.body.detail : null
+    });
+  }
+  return rows;
 }
 
 function panelData(probes) {
@@ -650,6 +711,15 @@ function panelData(probes) {
       is loaded, and the Map panel renders that as a named refusal.
     */
     map: bodyData(probes["/api/map"]),
+    /*
+      CS-1439 - THE PROBE FACTS, WHICH ARE NOT A BODY EITHER. bodyData drops the
+      HTTP code, the status word, blocked_by and detail of every probe, so a panel
+      handed only the keys above could not show the Endpoints rows this page has
+      always shown. One row per ROUTES row, in ROUTES order, built from the probe
+      results this loop already holds: see probeRows for the shape. ALWAYS AN
+      ARRAY, so a panel iterates it without asking whether it exists.
+    */
+    probes: probeRows(probes),
     /*
       THE PANEL ROSTER, WHICH IS NOT A PAYLOAD EITHER AND IS HERE FOR AN
       ANTI-DRIFT REASON. No route serves the list of panels this page carries,
