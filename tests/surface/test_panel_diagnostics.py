@@ -34,7 +34,7 @@ from tests.surface import panel_harness
 from tests.surface.test_panel_seam import code_only, read_module
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
     from pathlib import Path
 
 #: The module under test.
@@ -42,6 +42,20 @@ MOD: Final = "panel_diagnostics.js"
 
 #: The seam script, read for the sentinel arms.
 SEAM: Final = "app.js"
+
+#: The page, read for the markup arms.
+INDEX: Final = "index.html"
+
+#: The four names the seam no longer holds: the renderers and tables that moved.
+MOVED_NAMES: Final = ("renderEndpoints", "renderWorld", "COUNT_LABELS", "WORLD_SCALARS")
+
+#: The ids the page keeps: the header, the refresh control, the badges and the host.
+KEPT_IDS: Final = ("pin", "refresh", "badge-registry", "badge-world", "panels")
+
+#: An HTML comment, a script tag, and the host's opening tag.
+_HTML_COMMENT: Final = re.compile(r"<!--[\s\S]*?-->")
+_SCRIPT_TAG: Final = re.compile(r'<script src="([^"]+)" defer></script>')
+_HOST_OPEN: Final = '<div id="panels">'
 
 #: The id the panel registers under, and so the id of its section.
 PANEL_ID: Final = "diagnostics"
@@ -112,6 +126,8 @@ function makeNode(tag) {
     hidden: false,
     childNodes: [],
     attributes: Object.create(null),
+    scrollWidth: 0,
+    clientWidth: 0,
     parentNode: null
   };
   var ownText = "";
@@ -218,6 +234,11 @@ globalThis.PROBES = request.probes;
 vm.runInThisContext(fs.readFileSync(path.join(request.web_dir, "app.js"), "utf8"), {
   filename: "app.js"
 });
+(request.scripts || []).forEach(function (name) {
+  vm.runInThisContext(fs.readFileSync(path.join(request.web_dir, name), "utf8"), {
+    filename: name
+  });
+});
 var result = vm.runInThisContext("(function () {" + request.expr + "})()");
 process.stdout.write(JSON.stringify(result === undefined ? null : result));
 """
@@ -262,6 +283,8 @@ def _seam(
     *,
     probes: Mapping[str, Any] | None = None,
     sentinel: bool = True,
+    web_dir: Path | None = None,
+    scripts: Sequence[str] = (),
 ) -> Any:
     """Run ``expr`` after loading ``app.js`` under the private stand-in.
 
@@ -270,6 +293,8 @@ def _seam(
         expr: A function body; its return value is reported as JSON.
         probes: Exposed to ``expr`` as ``PROBES``.
         sentinel: Whether the host starts with the reading line in it.
+        web_dir: The asset directory to load from; the shipped one by default.
+        scripts: Further scripts loaded after ``app.js``, in this order.
 
     Returns:
         The JSON-decoded return value.
@@ -285,7 +310,8 @@ def _seam(
     request.write_bytes(
         json.dumps(
             {
-                "web_dir": str(panel_harness.WEB_DIR),
+                "web_dir": str(web_dir or panel_harness.WEB_DIR),
+                "scripts": list(scripts),
                 "expr": expr,
                 "probes": dict(probes or {}),
                 "sentinel": sentinel,
@@ -685,6 +711,115 @@ def test_an_absent_reading_line_does_not_stop_a_mount(tmp_path: Path) -> None:
         sentinel=False,
     )
     assert seen == ["mounted", "mounted", "mounted"], seen
+
+
+# ---------------------------------------------------------------------------
+# d2. The page holds no section above the panel host
+# ---------------------------------------------------------------------------
+
+
+def _markup() -> str:
+    """``index.html`` with its comments removed, decoded strictly as ASCII."""
+    return _HTML_COMMENT.sub(" ", read_module(INDEX))
+
+
+def test_the_page_holds_no_section_between_the_header_and_the_panel_host() -> None:
+    """No ``<section``, no ``<table`` and none of the nine ids: the page is one roster."""
+    markup = _markup()
+    assert "<section" not in markup, "a section sits in the page markup"
+    assert "<table" not in markup, "a table sits in the page markup"
+    leftover = tuple(dom_id for dom_id in PANEL_IDS if f'id="{dom_id}"' in markup)
+    assert leftover == (), leftover
+    missing = tuple(dom_id for dom_id in KEPT_IDS if f'id="{dom_id}"' not in markup)
+    assert missing == (), missing
+
+    between = markup[markup.index("</header>") : markup.index(_HOST_OPEN)]
+    assert re.sub(r"\s+", "", between) == "</header><main>", between
+
+
+def test_the_host_ships_one_non_heading_reading_line() -> None:
+    """``<div id="panels">`` holds exactly the reading line and no heading."""
+    markup = _markup()
+    start = markup.index(_HOST_OPEN) + len(_HOST_OPEN)
+    inner = markup[start : markup.index("</div>", start)].strip()
+    assert inner == f'<p class="note" id="{SENTINEL_ID}">reading ...</p>', inner
+    assert re.search(r"<h[1-6]", inner) is None, inner
+
+
+def test_the_page_comment_says_the_slot_is_reserved_by_that_one_line() -> None:
+    """The host's comment no longer says it is empty at rest."""
+    raw = read_module(INDEX)
+    assert "EMPTY AT REST" not in raw, "the host comment still says the host is empty at rest"
+    comments = " ".join(" ".join(_HTML_COMMENT.findall(raw)).split()).lower()
+    assert "reserved by that one line" in comments, comments
+
+
+def test_the_seam_script_holds_no_diagnostic_renderer() -> None:
+    """Comment-stripped ``app.js`` holds none of the names that moved here."""
+    code = code_only(read_module(SEAM))
+    present = tuple(name for name in MOVED_NAMES if name in code)
+    assert present == (), present
+    panel = code_only(read_module(MOD))
+    absent = tuple(name for name in ("COUNT_LABELS", "WORLD_SCALARS") if name not in panel)
+    assert absent == (), "the tables left the seam and must live in the panel"
+
+
+def test_the_diagnostics_tag_is_first_after_the_seam() -> None:
+    """``panel_diagnostics.js`` is the first script after ``app.js`` in the page."""
+    sources = _SCRIPT_TAG.findall(_markup())
+    assert sources[:2] == [SEAM, MOD], sources[:3]
+    assert sources.count(MOD) == 1
+
+
+def _page_order(tmp_path: Path, markup: str) -> Any:
+    """Mount the page's panels in the tag order of ``markup``, in a copy of the web dir.
+
+    Args:
+        tmp_path: Scratch directory.
+        markup: The ``index.html`` text to place in the copy.
+
+    Returns:
+        The host's child ids and their ``data-panel-state`` markers, in order.
+    """
+    copy = tmp_path / f"web_{next(_RUN_COUNTER)}"
+    shutil.copytree(panel_harness.WEB_DIR, copy)
+    (copy / INDEX).write_bytes(markup.encode("ascii"))
+    scripts = _SCRIPT_TAG.findall(_HTML_COMMENT.sub(" ", markup))
+    assert scripts[0] == SEAM, scripts
+    return _seam(
+        tmp_path,
+        "mountPanels({});"
+        ' var host = document.getElementById("panels");'
+        " return { ids: host.childNodes.map(function (n) { return n.id; }),"
+        " states: host.childNodes.map(function (n) {"
+        '   return n.getAttribute("data-panel-state"); }) };',
+        web_dir=copy,
+        scripts=scripts[1:],
+    )
+
+
+def test_swapping_two_script_tags_changes_the_section_order_and_nothing_else(
+    tmp_path: Path,
+) -> None:
+    """Swap the diagnostics and advice tags: their sections swap, every other one holds."""
+    markup = read_module(INDEX)
+    first = f'<script src="{MOD}" defer></script>'
+    second = '<script src="panel_advice.js" defer></script>'
+    assert markup.count(first) == 1
+    assert markup.count(second) == 1
+    marker = "\x00swap\x00"
+    swapped = markup.replace(first, marker).replace(second, first).replace(marker, second)
+    assert swapped != markup, "the swap did not change the page, so this arm would grade nothing"
+
+    base = _page_order(tmp_path, markup)
+    moved = _page_order(tmp_path, swapped)
+    assert base["ids"][:2] == ["panel-diagnostics", "panel-advice"], base["ids"]
+    assert moved["ids"][:2] == ["panel-advice", "panel-diagnostics"], moved["ids"]
+    assert moved["ids"][2:] == base["ids"][2:]
+    assert moved["states"][0] == base["states"][1]
+    assert moved["states"][1] == base["states"][0]
+    assert moved["states"][2:] == base["states"][2:]
+    assert set(base["states"]) == {"mounted"}, base["states"]
 
 
 # ---------------------------------------------------------------------------

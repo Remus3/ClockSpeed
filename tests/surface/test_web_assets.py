@@ -75,6 +75,7 @@ SCRIPT: Final = "app.js"
 #: itself - ``registerPanel`` and the mount loop - stays in ``app.js``, which is
 #: why that file is still named apart from these four.
 PANEL_MODULES: Final = (
+    "panel_diagnostics.js",
     "panel_advice.js",
     "panel_registry.js",
     "panel_scope.js",
@@ -495,7 +496,9 @@ def test_the_script_builds_nodes_and_fills_them_as_text() -> None:
     an existence check is satisfied by any single surviving mention. A page that
     builds a header, a table and a list needs several of each.
     """
-    code = code_only(read_asset(SCRIPT))
+    # CS-1439: the Endpoints and World nodes are built by the diagnostics module,
+    # so the page's builders are the seam and that module together.
+    code = code_only(read_asset(SCRIPT)) + code_only(read_asset(DIAGNOSTICS))
     minimum_calls = 3
     minimum_writes = 2
     built = code.count("createElement")
@@ -1253,6 +1256,146 @@ def test_focus_is_visible_and_is_not_removed_anywhere() -> None:
 # i. Wide content scrolls inside its own box, never the page
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# i0. CS-1439 - the Endpoints and World sections live in the diagnostics module
+#
+# The six arms below that used to read ``index.html`` for the sections now read
+# ``panel_diagnostics.js`` for the same facts. They share ONE grader, so the
+# control at the foot of this block can plant each fault in a COPY of the module
+# and watch the same grader name it - an arm that was never shown red is an arm
+# that may grade nothing.
+# ---------------------------------------------------------------------------
+
+#: The diagnostics panel module, which owns the two sections' markup now.
+DIAGNOSTICS: Final = "panel_diagnostics.js"
+
+#: The name stems its two scrollers declare, in page order.
+DIAGNOSTIC_STEMS: Final = ("Endpoint routes", "World counts")
+
+#: Every ``/api/world`` key the page reads, wherever it reads it.
+WORLD_KEYS: Final = (
+    "world",
+    "counts",
+    "unknown_classes",
+    "header_version",
+    "save_version",
+    "build_changelist",
+    "body_offset",
+)
+
+#: The arms the grader answers for, one key each.
+DIAGNOSTIC_ARMS: Final = (
+    "wide_table",
+    "tabindex",
+    "accessible_name",
+    "numeric_column",
+    "blocked_text",
+    "world_keys",
+)
+
+_STEM_ATTRIBUTE = re.compile(r'\.setAttribute\(\s*"data-scroll-label"\s*,\s*"([^"]+)"\s*\)')
+_COUNT_HEADER = re.compile(r'\bel\(\s*"th"\s*,[^;]*?"count"')
+_BLOCKED_TEXT = re.compile(r"\.textContent\s*=\s*\w+\.blocked_by\b")
+_ARIA_LABEL_GRANT = re.compile(r'\.setAttribute\(\s*"aria-label"')
+
+
+def diagnostics_faults(markup: str, panel: str, script: str) -> dict[str, list[str]]:
+    """Grade the diagnostics module against the six claims; empty lists mean sound.
+
+    Args:
+        markup: ``index.html`` with its comments removed.
+        panel: ``panel_diagnostics.js`` with its block comments removed.
+        script: ``app.js`` with its block comments removed.
+
+    Returns:
+        One list of faults per arm named in :data:`DIAGNOSTIC_ARMS`.
+    """
+    faults: dict[str, list[str]] = {arm: [] for arm in DIAGNOSTIC_ARMS}
+
+    if markup.count("<table"):
+        faults["wide_table"].append("index.html still holds a table")
+    for literal in ('"table"', '"scroll-x"'):
+        found = panel.count(literal)
+        if found != len(DIAGNOSTIC_STEMS):
+            faults["wide_table"].append(f"{literal} appears {found} time(s), not two")
+
+    if "tabindex" in panel:
+        faults["tabindex"].append("the module names tabindex; only app.js may grant a stop")
+
+    stems = tuple(_STEM_ATTRIBUTE.findall(panel))
+    if stems != DIAGNOSTIC_STEMS:
+        faults["accessible_name"].append(f"scroller stems read {stems}, not {DIAGNOSTIC_STEMS}")
+    if _ARIA_LABEL_GRANT.search(panel):
+        faults["accessible_name"].append("the module sets an aria-label; app.js builds the name")
+
+    if _COUNT_HEADER.search(panel) is None:
+        faults["numeric_column"].append('no th is built with the class "count"')
+
+    if _BLOCKED_TEXT.search(panel) is None:
+        faults["blocked_text"].append("no textContent is assigned from a blocked_by member")
+
+    read = script + "\n" + panel
+    for key in WORLD_KEYS:
+        if f'"{key}"' not in read:
+            faults["world_keys"].append(key)
+    return faults
+
+
+def _diagnostic_sources() -> tuple[str, str, str]:
+    """The shipped markup, module and script, each stripped of its comments."""
+    return (
+        markup_only(read_asset(INDEX)),
+        code_only(read_asset(DIAGNOSTICS)),
+        code_only(read_asset(SCRIPT)),
+    )
+
+
+def _diagnostics_faults() -> dict[str, list[str]]:
+    """:func:`diagnostics_faults` over the shipped assets."""
+    markup, panel, script = _diagnostic_sources()
+    return diagnostics_faults(markup, panel, script)
+
+
+#: One plant per arm: the literal removed or broken in a COPY of the module.
+_PLANTS: Final = (
+    ("wide_table", '"scroll-x"', '"scroll-y"'),
+    ("tabindex", "registerPanel(", 'node.setAttribute("tabindex", "0"); registerPanel('),
+    ("accessible_name", '"Endpoint routes"', '"World counts"'),
+    ("numeric_column", '"count" : null', '"cnt" : null'),
+    ("blocked_text", ".textContent = record.blocked_by", '.textContent = "-"'),
+    ("world_keys", '"body_offset"', '"body_offseX"'),
+)
+
+
+def test_the_shipped_diagnostics_module_passes_every_arm_before_any_plant() -> None:
+    """The control: with nothing planted the grader reports no fault on any arm."""
+    faults = _diagnostics_faults()
+    assert sorted(faults) == sorted(DIAGNOSTIC_ARMS)
+    dirty = {arm: found for arm, found in faults.items() if found}
+    assert not dirty, dirty
+
+
+@pytest.mark.parametrize(("arm", "old", "new"), _PLANTS)
+def test_each_diagnostics_arm_reddens_on_a_planted_copy_of_the_module(
+    arm: str, old: str, new: str
+) -> None:
+    """Each fault, planted in a copy, is named by its own arm and by no other.
+
+    The plant is asserted to LAND - a mutant that never applied reads as one
+    that survived nothing - and the other five arms are asserted to stay quiet,
+    so one plant cannot redden an arm it was not aimed at and hide that the
+    aimed one is blind.
+    """
+    markup, panel, script = _diagnostic_sources()
+    assert panel.count(old) >= 1, f"the plant for {arm} has nothing to replace"
+    planted = panel.replace(old, new, 1)
+    assert planted != panel, f"the plant for {arm} did not change the module"
+
+    faults = diagnostics_faults(markup, planted, script)
+    assert faults[arm], f"the {arm} arm did not go red on its plant"
+    quiet = {other: found for other, found in faults.items() if other != arm and found}
+    assert not quiet, quiet
+
 
 def test_the_wide_table_scrolls_inside_its_own_container() -> None:
     """The endpoint table sits in a container that owns its overflow.
@@ -1265,17 +1408,20 @@ def test_the_wide_table_scrolls_inside_its_own_container() -> None:
     CS-875 SWEEP: comments come out first. Both counts are presence claims, and
     one HTML comment holding ``<table`` beside another holding
     ``class="scroll-x"`` keeps them equal while the real markup has neither.
+
+    CS-1439 - THE TABLES MOVED. ``index.html`` now holds zero tables, and the two
+    wide ones are built by ``panel_diagnostics.js``, each inside its own
+    ``scroll-x`` box. The counts are taken over the module's code with the
+    comments out, two ``"table"`` and two ``"scroll-x"`` literals, so a wrapper
+    deleted from one table leaves the other count short.
     """
     css = read_asset(STYLESHEET)
-    markup = markup_only(read_asset(INDEX))
 
     wrapper = _block(css, ".scroll-x {")
     assert "overflow-x: auto" in wrapper, ".scroll-x does not own its overflow"
 
-    tables = markup.count("<table")
-    wrapped = markup.count('class="scroll-x"')
-    assert tables > 0, "there is no table for .scroll-x to wrap"
-    assert wrapped == tables, f"{wrapped} wrapper(s) for {tables} table(s)"
+    faults = _diagnostics_faults()["wide_table"]
+    assert not faults, faults
 
 
 # ---------------------------------------------------------------------------
@@ -1764,6 +1910,10 @@ def test_every_tabindex_is_a_scroll_container_at_the_default() -> None:
 
     scrollers = re.findall(r"<div class=\"scroll-x\"[^>]*>", markup)
     assert len(scrollers) == markup.count("<table"), "a table has no scroller"
+    assert markup.count("<table") == 0, "a table is back in the markup"
+
+    faults = _diagnostics_faults()["tabindex"]
+    assert not faults, faults
 
     code = code_only(read_asset(SCRIPT))
     mask = string_free(code)
@@ -1814,20 +1964,17 @@ def test_every_focusable_scroller_carries_its_own_accessible_name() -> None:
     rebuilt from a literal is a failure rather than a silent lie to a reader.
     """
     markup = markup_only(read_asset(INDEX))
-    scrollers = re.findall(r"<div class=\"scroll-x\"[^>]*>", markup)
-    assert scrollers, "no scroller found"
 
     assert not re.search(r'aria-label="[^"]*"', markup), (
         "an aria-label is declared in the markup; the name is built in app.js from "
         "data-scroll-label so it can state the scroll claim only where it is true"
     )
 
-    labels = []
-    for scroller in scrollers:
-        found = re.search(r'data-scroll-label="([^"]+)"', scroller)
-        assert found is not None, f"scroller carries no name stem: {scroller}"
-        labels.append(found.group(1))
-    assert len(set(labels)) == len(labels), f"two scrollers share a name: {labels}"
+    # CS-1439: the two stems are declared by the diagnostics module now, read off
+    # its setAttribute calls, and the module may not build a name of its own.
+    faults = _diagnostics_faults()["accessible_name"]
+    assert not faults, faults
+    assert len(set(DIAGNOSTIC_STEMS)) == len(DIAGNOSTIC_STEMS), DIAGNOSTIC_STEMS
 
     code = code_only(read_asset(SCRIPT))
     named = _ROLE_GRANT.search(code) is not None
@@ -2194,8 +2341,9 @@ def test_a_numeric_column_header_shares_the_alignment_of_its_cells() -> None:
         paired = "th.count" in selector and "td.count" in selector
         assert paired, f"a right-aligned rule does not carry its header with it: {selector}"
 
-    markup = markup_only(read_asset(INDEX))
-    assert '<th scope="col" class="count">' in markup, "no header cell claims the numeric column"
+    # CS-1439: the header cell is built by the diagnostics module, with the class.
+    faults = _diagnostics_faults()["numeric_column"]
+    assert not faults, faults
 
 
 def test_no_declared_font_size_falls_below_the_floor() -> None:
@@ -2392,10 +2540,14 @@ def test_the_script_renders_the_blocking_item_id_as_text() -> None:
     assert re.search(r"\bbody\.blocked_by\b", code), (
         "app.js does not read blocked_by off a response body"
     )
-    assert re.search(r"\.textContent\s*=\s*blockedFor\(", code), (
-        "the blocked-by reader's value is not assigned to a textContent"
+    assert re.search(r"\bblocked_by:\s*blockedFor\(", code), (
+        "the seam's fact row does not carry the blocked-by reader's value"
     )
     assert "blockedFor" in code, "the reader named by the assignment does not exist"
+
+    # CS-1439: the cell is filled by the diagnostics module, from the fact row.
+    faults = _diagnostics_faults()["blocked_text"]
+    assert not faults, faults
 
 
 def test_the_script_never_hardcodes_the_blocking_item_id() -> None:
@@ -2411,8 +2563,10 @@ def test_the_script_never_hardcodes_the_blocking_item_id() -> None:
     assert count > 0, "no blocking item to look for, so the arm grades nothing"
     in_script = sum(1 for blocker in blockers if blocker in script)
     in_markup = sum(1 for blocker in blockers if blocker in markup)
+    in_panel = sum(1 for blocker in blockers if blocker in read_asset(DIAGNOSTICS))
     assert in_script == 0, "app.js hardcodes a blocking item id"
     assert in_markup == 0, "index.html hardcodes a blocking item id"
+    assert in_panel == 0, "panel_diagnostics.js hardcodes a blocking item id"
 
 
 def test_the_page_shows_the_two_version_facts_and_the_two_presence_badges() -> None:
@@ -2433,14 +2587,11 @@ def test_the_page_shows_the_masked_token_and_the_world_scalars() -> None:
     CS-875 SWEEP: comments come out first, because a key quoted in a comment is
     not a key the page reads.
     """
-    code = code_only(read_asset(SCRIPT))
-    absent = tuple(key for key in ("world", "counts", "unknown_classes") if f'"{key}"' not in code)
-    total = len(absent)
-    assert total == 0, f"{total} world key(s) the page never reads: {absent}"
-
-    scalars = ("header_version", "save_version", "build_changelist", "body_offset")
-    unread = tuple(key for key in scalars if f'"{key}"' not in code)
-    assert not unread, f"version scalars the page never reads: {unread}"
+    # CS-1439: the world is read by the diagnostics module now, so the keys are
+    # sought in the script and the module together, comments out of both.
+    unread = _diagnostics_faults()["world_keys"]
+    total = len(unread)
+    assert total == 0, f"{total} world key(s) the page never reads: {unread}"
 
 
 #: A ``fetch`` call AS A CALL. The lookbehind separates the call from the same

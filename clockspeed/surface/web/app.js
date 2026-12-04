@@ -122,24 +122,6 @@ var ROUTES = [
   { template: "/api/power", method: "GET", probe: null }
 ];
 
-/* The five collections /api/world counts rather than lists, and their labels. */
-var COUNT_LABELS = [
-  ["objects", "object records"],
-  ["levels", "levels"],
-  ["nodes", "resource nodes"],
-  ["unknown_classes", "unmodeled classes"],
-  ["warnings", "load warnings"]
-];
-
-/* The scalar header facts, in the order the response carries them. */
-var WORLD_SCALARS = [
-  ["header_version", "header version"],
-  ["save_version", "save version"],
-  ["build_changelist", "build changelist"],
-  ["body_offset", "body offset"],
-  ["is_modded", "modded"]
-];
-
 var DASH = "-";
 var READING = "reading ...";
 var UNREACHABLE = "unreachable";
@@ -233,71 +215,6 @@ function blockedFor(result) {
   return DASH;
 }
 
-/* --- the endpoint table ------------------------------------------------- */
-
-function renderEndpoints(liveness, probes) {
-  var tbody = byId("endpoint-rows");
-  clear(tbody);
-
-  var probed = 0;
-  var pending = 0;
-
-  for (var index = 0; index < ROUTES.length; index += 1) {
-    var route = ROUTES[index];
-    var result = route.probe ? probes[route.probe] : null;
-    var word = liveness[route.template] || "unknown";
-    var code = NOT_PROBED;
-    var source = FROM_HEALTH;
-
-    if (result) {
-      probed += 1;
-      source = FROM_PROBE;
-      code = result.reached ? String(result.http) : UNREACHABLE;
-      if (result.body && typeof result.body.status === "string") {
-        word = result.body.status;
-      } else if (!result.reached) {
-        word = UNREACHABLE;
-      }
-    }
-    if (word === "not_implemented") {
-      pending += 1;
-    }
-
-    var row = document.createElement("tr");
-    row.appendChild(el("td", "route", route.template));
-    row.appendChild(el("td", "route", route.method));
-    row.appendChild(el("td", "route", code));
-
-    var statusCell = document.createElement("td");
-    statusCell.appendChild(el("span", "pill " + statusClass(word), word));
-    row.appendChild(statusCell);
-
-    var blockedCell = document.createElement("td");
-    blockedCell.className = "route";
-    /* blocked_by, rendered as text. See blockedFor above for why it is read. */
-    blockedCell.textContent = blockedFor(result);
-    row.appendChild(blockedCell);
-
-    row.appendChild(el("td", "dim", source));
-    tbody.appendChild(row);
-  }
-
-  var note = byId("probe-note");
-  clear(note);
-  note.appendChild(
-    document.createTextNode(
-      probed +
-        " of " +
-        ROUTES.length +
-        " routes answered a direct GET from this page; the remaining " +
-        (ROUTES.length - probed) +
-        " report the liveness /api/health publishes for them. " +
-        pending +
-        " have no layer beneath them yet."
-    )
-  );
-}
-
 /* --- the header line and the two presence badges ------------------------ */
 
 function renderHeader(result) {
@@ -309,7 +226,7 @@ function renderHeader(result) {
     pin.appendChild(document.createTextNode("/api/health did not answer"));
     setBadge("badge-registry", "registry", UNREACHABLE);
     setBadge("badge-world", "world", UNREACHABLE);
-    return {};
+    return;
   }
 
   pin.appendChild(
@@ -319,9 +236,6 @@ function renderHeader(result) {
   );
   setBadge("badge-registry", "registry", data["registry"]);
   setBadge("badge-world", "world", data["world"]);
-
-  var liveness = data["endpoints"];
-  return liveness && typeof liveness === "object" ? liveness : {};
 }
 
 function setBadge(id, label, word) {
@@ -329,15 +243,6 @@ function setBadge(id, label, word) {
   badge.className = "badge " + (statusClass(word) === "pill-ok" ? "badge-live" : "badge-absent");
   clear(badge);
   badge.appendChild(document.createTextNode(label + ": " + word));
-}
-
-/* --- the world panel ---------------------------------------------------- */
-
-function fact(label, value) {
-  var cell = document.createElement("div");
-  cell.appendChild(el("dt", null, label));
-  cell.appendChild(el("dd", null, value));
-  return cell;
 }
 
 /*
@@ -397,81 +302,6 @@ function syncScrollRegions() {
       box.removeAttribute("aria-label");
     }
   }
-}
-
-function renderWorld(result) {
-  var facts = byId("world-facts");
-  var note = byId("world-note");
-  var table = byId("count-table");
-  var scroller = byId("count-scroller");
-  var rows = byId("count-rows");
-  var list = byId("unmodeled-list");
-  var listNote = byId("unmodeled-note");
-
-  clear(facts);
-  clear(note);
-  clear(rows);
-  clear(list);
-  clear(listNote);
-  table.hidden = true;
-  scroller.hidden = true;
-
-  var data = bodyData(result);
-  if (!data) {
-    var refusal = result && result.body ? result.body : null;
-    var line = refusal && refusal.detail ? refusal.detail : "/api/world did not answer";
-    var code = result && result.reached ? String(result.http) : UNREACHABLE;
-    note.appendChild(document.createTextNode(code + " - " + line));
-    listNote.appendChild(document.createTextNode("no world loaded"));
-    return;
-  }
-
-  note.appendChild(document.createTextNode("200 - parsed and serialized by an allow-list"));
-  facts.appendChild(fact("world token (masked)", data["world"]));
-  for (var s = 0; s < WORLD_SCALARS.length; s += 1) {
-    facts.appendChild(fact(WORLD_SCALARS[s][1], data[WORLD_SCALARS[s][0]]));
-  }
-
-  var counts = data["counts"] || {};
-  table.hidden = false;
-  scroller.hidden = false;
-  for (var c = 0; c < COUNT_LABELS.length; c += 1) {
-    var countRow = document.createElement("tr");
-    countRow.appendChild(el("td", null, COUNT_LABELS[c][1]));
-    countRow.appendChild(el("td", "count", counts[COUNT_LABELS[c][0]]));
-    rows.appendChild(countRow);
-  }
-
-  /*
-    CS-1240 - THE LIST MOVED TO THE UNMODELLED CONTENT PANEL, AND THIS SECTION
-    NOW POINTS AT IT. panel_unmodelled.js lists every unmodelled class by its
-    stable id with its count and the save it was first read in, so a class
-    path is listed in ONE place on the page. This section keeps the number and
-    says where the list is. #unmodeled-list stays in the document, empty and
-    hidden, because tools/dashboard_probe.py names it as a node this script
-    reaches for.
-
-    THE OLD EMPTY-LIST LINE WAS WRONG IN ONE CASE AND IS NOT KEPT. It said
-    "every class in this world resolved against the registry" whenever the list
-    was empty - including a world read with no property map, where nothing was
-    checked at all. Whether a save was checked is the panel's to say, from the
-    body's own unmodelled.checked; this line claims nothing about it.
-  */
-  var unknown = data["unknown_classes"] || [];
-  var pointer = "the Unmodelled content panel below lists each one, with the save it was first read in";
-  if (unknown.length) {
-    listNote.appendChild(
-      document.createTextNode(unknown.length + " class path(s) this build does not model - " + pointer)
-    );
-    return;
-  }
-  listNote.appendChild(
-    document.createTextNode(
-      data["contains_unmodeled_content"]
-        ? "this world carries content this build does not model - " + pointer
-        : "no class path is listed here - the Unmodelled content panel below says whether this save was checked"
-    )
-  );
 }
 
 /* --- the panel seam ----------------------------------------------------- */
@@ -646,9 +476,9 @@ function mountPanel(entry, data) {
 function probeRows(probes) {
   /*
     One fact row per ROUTES row, in ROUTES order, each holding exactly template,
-    method, http, status, pill, blocked_by, source and detail. THE SAME READING
-    renderEndpoints makes of one probe, taken once and handed to the panels as
-    data: http is the code as text, "unreachable" or "not probed"; source is
+    method, http, status, pill, blocked_by, source and detail. THE READING THE
+    Endpoints table used to make of one probe, taken once and handed to the panels
+    as data: http is the code as text, "unreachable" or "not probed"; source is
     "probed" or "/api/health"; blocked_by is the open item a refusal names, read
     off the wire and never typed here, or "-"; detail is the refusal's detail
     where it is a string and null otherwise. A route never asked reads
@@ -1297,9 +1127,7 @@ async function refresh() {
       }
     }
 
-    var liveness = renderHeader(probes["/api/health"]);
-    renderEndpoints(liveness, probes);
-    renderWorld(probes["/api/world"]);
+    renderHeader(probes["/api/health"]);
     /*
       AFTER THE PROBES HAVE RESOLVED AND NEVER BEFORE. A panel is handed data,
       not a promise, so there is nothing for it to mount against until the
@@ -1337,13 +1165,16 @@ byId("refresh").addEventListener("click", refresh);
 */
 window.addEventListener("resize", syncScrollRegions);
 /*
-  BEFORE THE FIRST FETCH, NOT AFTER IT. The endpoint table overflows at 375px on
-  its headings alone, so it needs a keyboard route from first paint. Deriving the
+  BEFORE THE FIRST FETCH, NOT AFTER IT. The endpoint table (CS-1439: built by
+  panel_diagnostics.js, so it exists only from the first mount) overflows at 375px
+  on its headings alone, so it needs a keyboard route from the moment it exists;
+  the call in refresh()'s finally gives it one after the first mount, and this
+  call keeps the page's own bootstrap order. Deriving the
   stop only at the end of refresh() left it unreachable for a MEASURED 14641ms
   while the probes of the day resolved - there are more of them now, and the
   figure is left as measured rather than rescaled to a run nobody made; the
   count is not restated here because the ROUTES table below owns it and
-  renderEndpoints recomputes it - the static markup this replaced carried the
+  probeRows recomputes it - the static markup this replaced carried the
   stop
   immediately, so a derived affordance that waits is a regression against it.
 */

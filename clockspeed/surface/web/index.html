@@ -12,9 +12,9 @@
   CS-601 - the walking skeleton's operator-facing page.
 
   THIS DOCUMENT SHIPS NO CONTENT OF ITS OWN BEYOND ITS HEADINGS. Every value a
-  reader sees is written by app.js from a response this server produced, which
-  is why the empty states below say "reading" rather than showing a plausible
-  number. A page that renders a figure before the fetch lands is a page that
+  reader sees is written by app.js or by a panel module from a response this
+  server produced, which is why the empty states below say "reading" rather
+  than showing a plausible number. A page that renders a figure before the fetch lands is a page that
   renders a figure when the fetch never lands.
 
   NOTHING HERE REFERENCES ANYTHING OFF THIS MACHINE. No font host, no analytics,
@@ -37,108 +37,28 @@
 
 <main>
 
-  <section class="panel" aria-labelledby="h-endpoints">
-    <h2 id="h-endpoints">Endpoints</h2>
-    <p class="lede">
-      Every route this surface publishes, and what it answers today. A route
-      with no layer beneath it says so and names the open item that would
-      build it. That is the skeleton working, not a gap.
-    </p>
-    <p class="note" id="probe-note">reading ...</p>
-    <!--
-      THE TAB STOP IS DERIVED FROM MEASURED OVERFLOW, NOT DECLARED HERE (CS-600).
-      A scroller in the tab order is worth a stop only while it actually
-      scrolls: at 375px the right-hand columns of this table are reachable by
-      scrolling this box and by nothing else - it holds no link, no control, no
-      focusable descendant of any kind - so a reader who cannot use a pointer
-      needs the box to take focus before the arrow keys mean anything to it. At
-      1574px the same box has nothing to scroll, and a stop there announces a
-      capability that is not present.
-
-      SO tabindex, role AND aria-label ARE SET BY app.js FROM
-      scrollWidth > clientWidth, on every render and on resize, and removed when
-      the box does not overflow. THE STATIC MARKUP MADE THE CLAIM UNCONDITIONALLY
-      AND THE AUDIT MEASURED IT FALSE in two ways: the World scroller never
-      scrolls at any tested width, and it kept the stop even when its table was
-      hidden by a failed /api/world - a 1.33px empty box announced as a
-      scrollable region of world counts.
-
-      data-scroll-label CARRIES THE NAME the stop gets when it earns one. Focus
-      landing on an unnamed box is an announcement of nothing. The two scrollers
-      are named apart so the second is not the first. Whether a user agent makes
-      an overflow container focusable on its own is a Chromium decision that has
-      moved between releases, and the companion shell ships whichever Chromium
-      it ships - so it is still declared rather than left to the agent, just
-      declared only when true.
-    -->
-    <div class="scroll-x" data-scroll-label="Endpoint routes">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Route</th>
-            <th scope="col">Method</th>
-            <th scope="col">HTTP</th>
-            <th scope="col">Status</th>
-            <th scope="col">Blocked by</th>
-            <th scope="col">Read from</th>
-          </tr>
-        </thead>
-        <tbody id="endpoint-rows">
-          <tr><td class="empty" colspan="6">reading ...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="h-world">
-    <h2 id="h-world">World</h2>
-    <p class="lede">
-      What the save layer parsed, identified by a one-way digest. The token
-      itself is personal data and never crosses this wire.
-    </p>
-    <p class="note" id="world-note">reading /api/world ...</p>
-    <dl class="facts" id="world-facts"></dl>
-    <!--
-      HIDDEN MIRRORS THE TABLE'S OWN hidden, set by app.js. The wrapper used to
-      stay in the layout when /api/world failed, collapsing to a 1.33px band
-      that still took focus and still announced itself. A wrapper around a
-      hidden table is not a region; it is nothing.
-    -->
-    <div class="scroll-x" id="count-scroller" data-scroll-label="World counts" hidden>
-      <table id="count-table" hidden>
-        <thead>
-          <tr>
-            <th scope="col">Counted</th>
-            <!-- class="count" right-aligns this header over the digits it names. -->
-            <th scope="col" class="count">Total</th>
-          </tr>
-        </thead>
-        <tbody id="count-rows"></tbody>
-      </table>
-    </div>
-    <h3 id="h-unmodeled">Unmodeled classes</h3>
-    <p class="note" id="unmodeled-note">reading ...</p>
-    <!--
-      CS-1240 - EMPTY AND HIDDEN ON PURPOSE. The list itself lives in the
-      Unmodelled content panel; the note above counts and points there. The
-      node stays because tools/dashboard_probe.py requires every id app.js
-      reaches for, and app.js still clears it on every render.
-    -->
-    <ul class="paths" id="unmodeled-list" hidden></ul>
-  </section>
-
   <!--
     CS-962 - THE PANEL SEAM'S ONLY MARK ON THIS DOCUMENT, and it is deliberately
     the last one it will ever need. Every panel module builds its own
     section.panel inside this host, so adding a panel is a new file plus one
     script tag and never an edit to the markup above.
 
-    IT IS EMPTY AT REST because it is filled from app.js after the probes land,
-    exactly as the two sections above are. A host that shipped a placeholder
-    heading would be announcing a panel before anything had decided there was
-    one to announce.
+    CS-1439 - THE ORDER OF THE PAGE IS THE ORDER OF THE SCRIPT TAGS AND NOTHING
+    ELSE. The Endpoints and World sections that used to stand above this host as
+    static markup are the diagnostics panel's now, so no section sits between the
+    header and this host and the section order is one roster.
+
+    THE HOST HOLDS ONE LINE AT REST, NOT NOTHING. THE SLOT IS RESERVED BY THAT ONE
+    LINE: it is a paragraph, not a heading, because a heading here would announce
+    a panel before anything had decided there was one to announce. app.js removes
+    it where it creates the first section, so the line stands in the place the
+    panels will stand and nothing above it moves when they arrive. A scroller a
+    panel builds takes its keyboard stop from app.js, from measured overflow, on
+    every repaint and on resize - never from this markup.
   -->
-  <div id="panels"></div>
+  <div id="panels">
+    <p class="note" id="panels-reading">reading ...</p>
+  </div>
 
 </main>
 
@@ -154,6 +74,7 @@
   Neither async nor a module type would hold that.
 -->
 <script src="app.js" defer></script>
+<script src="panel_diagnostics.js" defer></script>
 <script src="panel_advice.js" defer></script>
 <script src="panel_registry.js" defer></script>
 <script src="panel_scope.js" defer></script>
