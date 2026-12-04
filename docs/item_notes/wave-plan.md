@@ -61,7 +61,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W0a | 2 | W0-G2-S1 | CS-914 | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md` | none | - | - | - | H040 1/9; H044 1/8 | - |
 | W0a | 2 | W0-G2-S2 | CS-1248.1 | product | `clockspeed/solve/` `quantity`; `tests/solve/` `test-quantity` | none | none | - | - | - | - | - |
 | W1 | 1 | W1-G1-S2 | CS-1401 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase5.md` | none | - | v0.3.0 | - | H013 1/17; H029 1/9; H036 1/9; H052 2/8; H079 1/5 | - |
-| W1 | 2 | W1-G2-S2 | CS-454.1 | product | none | none | none | - | - | - | H031 1/9; H038 1/9; H040 2/9 | - |
+| W1 | 2 | W1-G2-S2 | CS-454.1 | product | none | none | none | - | - | - | H031 1/10; H038 1/10; H040 2/9 | - |
 | W1 | 3 | W1-G3-S1 | CS-1261 | product | `docs/adr/` `0027-cs-1261-local-api-hardening` | none | none | - | - | - | H007 2/25; H012 1/19; H032 1/9; H050 1/8; H119 1/4 | - |
 | W1 | 3 | W1-G3-S2 | CS-1410 | process | none | none | none | - | - | - | H043 1/8 | - |
 | W1 | lane | W1-L01 | CS-887 | product | `tests/surface/` `test-exit_codes` | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md`, `tools/provenance.tsv` | `docs/OPERATIONS.md` | gap-w1 | - | - | H007 3/25; H012 2/19; H020 2/13; H021 1/12 | - |
@@ -72,6 +72,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W2 | 2 | W2-G2-S1 | CS-1204 | product | none | none | none | - | v0.2.0 | - | H003 3/31; H009 1/21; H032 2/9; H033 1/9; H045 1/8; H062 1/7 | - |
 | W2 | 2 | W2-G2-S2 | CS-454.2 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | - | - | - | H049 1/8 | - |
 | W2 | 2 | W2-G1-R1 | CS-1439 repair | process | none | none | none | - | - | CS-1439's one W2 repair round, on builder A's branch tip, after the W2 group 1 adjudication; lands after the serial set | H004 1/27; H123 2/4; H124 3/4 | - |
+| W2 | 3 | W2-G2-R1 | CS-454.2 repair | product | none | none | none | - | - | CS-454.2's one W2 repair round, on the W2-G2-S2 builder's branch tip, after the W2 group 2 adjudication; takes the first group 3 slot | H031 2/10; H038 2/10 | - |
 | W2 | 3 | W2-G3-S1 | CS-909 | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md` | none | - | - | - | H020 3/13 | - |
 | W2 | 3 | W2-G3-S3 | CS-1243.4 | product | none | none | none | - | - | text proposed by W2-G3-S2 and ruled first; lands ahead of W2-G3-S2 | D3 1/1 | - |
 | W2 | 3 | W2-G3-S2 | CS-1243.4 | product | `docs/adr/` `NNNN-the-degraded-d1-siting-form` | `BACKLOG.md`, `docs/adr/README.md`, `docs/item_notes/phase5.md`, `tools/provenance.tsv` | `BOOTSTRAP.md` | - | - | ADR 0028 reserved | D3 1/1 | - |
@@ -79,7 +80,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W3 | 1 | W3-G1-S1 | CS-619.1 | process | `shell/lib/` `persist`; `shell/test/` `persist.test` | `tools/provenance.tsv` | none | - | - | - | H002 1/37; H005 1/26 | - |
 | W3 | 1 | W3-G1-S2 | CS-1438 | product | none | `ROADMAP.md`, `THIRD_PARTY.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/item_notes/phase6.md` | `docs/OPERATIONS.md` | - | v0.2.0 | - | - | - |
 | W3 | 2 | W3-G2-S1 | CS-1437 part 1 | product | `tests/surface/` `test-admission` | none | none | - | - | - | H007 5/25; H012 4/19; H045 2/8 | - |
-| W3 | 2 | W3-G2-S2 | CS-1440 part 1 | product | `tests/data/` `test-data_root` | none | none | - | v0.2.0 | - | H031 2/9; H038 2/9; H040 3/9; H044 2/8; H057 1/7; H060 1/7; H063 1/6 | - |
+| W3 | 2 | W3-G2-S2 | CS-1440 part 1 | product | `tests/data/` `test-data_root` | none | none | - | v0.2.0 | - | H031 3/10; H038 3/10; H040 3/9; H044 2/8; H057 1/7; H060 1/7; H063 1/6 | - |
 | W3 | 3 | W3-G3-S1 | CS-1436 part 1 | product | `tests/surface/` `test-web_palette` | `config/lane_scopes.json`, `tools/provenance.tsv` | none | - | - | - | H004 2/27 | - |
 | W3 | 3 | W3-G3-S2 | CS-1048.1 | product | `clockspeed/advisor/` `annotations`; `tests/advisor/` `test-annotations` | none | none | - | - | extension filed by W2 | - | - |
 | W3 | filing | W3-F01 | CS-1058 extension unfiled | product | none | `docs/item_notes/phase5.md`, `docs/LEDGER.md` | none | - | - | - | - | - |
@@ -185,7 +186,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W16 | 3 | W16-G3-S1 | U-102.1 unfiled | product | `installer/__main__`; `installer/cli`; `tests/` `installer/test-cli` | `docs/LEDGER.md`, `tools/provenance.tsv` | none | - | v0.2.0 | filed by W15 | H034 1/9; H076 3/5; H077 3/5; H103 2/4 | - |
 | W16 | 3 | W16-G3-S2 | CS-1258.2 | product | none | none | none | - | - | extension filed by W13 | H001 18/45; H003 14/31; H016 8/15; H088 3/5; H089 3/5 | - |
 | W16 | filing | W16-F01 | U-099 unfiled | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/item_notes/phase6.md`, `docs/LEDGER.md` | none | - | - | - | - | - |
-| W16 | lane | W16-L01 | CS-468 | process | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | gap-w16 | - | - | H038 3/9 | SR 02 lane |
+| W16 | lane | W16-L01 | CS-468 | process | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | gap-w16 | - | - | H038 4/10 | SR 02 lane |
 | W17 | 1 | W17-G1-S1 | CS-619.3 | process | `shell/lib/` `wiring`; `shell/test/` `wiring.test` | `tools/provenance.tsv` | none | - | - | - | H002 15/37; H005 12/26 | - |
 | W17 | 1 | W17-G1-S2 | CS-1432 part 7 | product | `tests/surface/` `test-event_focus` | `docs/LEDGER.md` | `docs/hud_doctrine.md` | - | v0.3.0 | - | H001 19/45; H003 15/31 | - |
 | W17 | 2 | W17-G2-S1 | CS-619.4 | process | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md` | none | - | - | - | - | - |
@@ -485,7 +486,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W57 | 1 | W57-G1-S2 | U-120 unfiled | product | none | none | none | - | - | filed by W56 | H002 34/37; H005 26/26; H026 10/10; H035 9/9 | - |
 | W57 | 2 | W57-G2-S1 | U-121.2 unfiled | product | none | `BACKLOG.md`, `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase6.md` | none | - | - | filed by W55 | H053 8/8 | - |
 | W57 | 2 | W57-G2-S2 | CS-1262.6 | product | none | `ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/LEDGER.md`, `docs/item_notes/phase6.md` | `docs/OPERATIONS.md` | - | - | - | - | - |
-| W57 | 3 | W57-G3-S1 | CS-452.1 | product | none | none | none | - | - | - | H031 3/9; H038 4/9; H040 6/9; H044 5/8 | - |
+| W57 | 3 | W57-G3-S1 | CS-452.1 | product | none | none | none | - | - | - | H031 4/10; H038 5/10; H040 6/9; H044 5/8 | - |
 | W57 | 3 | W57-G3-S2 | CS-829.1 | product | none | none | none | - | - | - | H011 6/20 | - |
 | W58 | 1 | W58-G1-S1 | CS-452.2 | product | none | none | none | - | - | - | H014 9/16; H022 3/12; H048 2/8; H049 3/8; H069 3/6; H081 2/5; H104 2/4; H105 3/4; H106 1/4 | - |
 | W58 | 1 | W58-G1-S2 | CS-1150.1 | product | none | none | none | - | - | - | H011 7/20; H015 9/15 | SR 10 product |
@@ -494,7 +495,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W58 | 3 | W58-G3-S1 | CS-984.1 | product | `tests/save/` `test-struct_interior_seam` | none | none | - | - | - | H011 8/20; H014 10/16; H015 10/15; H039 3/9 | - |
 | W58 | 3 | W58-G3-S2 | CS-1089 | process | `tests/save/` `test-struct_interior_BLOCK` | `tools/provenance.tsv` | none | - | - | - | H048 3/8; H052 4/8; H070 1/6 | - |
 | W59 | 1 | W59-G1-S1 | CS-832 | product | none | none | none | - | - | - | H011 9/20; H022 4/12 | - |
-| W59 | 1 | W59-G1-S2 | CS-443.1 | product | none | none | none | - | - | - | H031 4/9; H038 5/9 | - |
+| W59 | 1 | W59-G1-S2 | CS-443.1 | product | none | none | none | - | - | - | H031 5/10; H038 6/10 | - |
 | W59 | 2 | W59-G2-S1 | CS-829.2 | product | none | none | none | - | - | - | H011 10/20 | - |
 | W59 | 2 | W59-G2-S2 | CS-1241.2 | product | `clockspeed/data/` `DECISIONS-TABLE`; `tests/data/` `test-build_variants`; `tests/data/` `test-decisions_table` | `config/lane_scopes.json` | none | - | - | - | - | SR 12 lane |
 | W59 | 3 | W59-G3-S1 | CS-1150.2 | product | `tests/save/` `test-residual_redaction` | `tools/provenance.tsv` | none | - | - | - | H039 4/9 | SR 13 product |
@@ -508,17 +509,17 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W60 | 3 | W60-G3-S2 | CS-443.2 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase4.md` | none | - | - | - | H040 7/9; H044 6/8 | - |
 | W60 | lane | W60-L01 | CS-446 | process | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase4.md` | none | gap-w60 | - | - | H069 4/6 | - |
 | W61 | 1 | W61-G1-S1 | CS-965.2 | product | none | none | none | - | - | - | H014 12/16; H015 12/15; H022 6/12 | SR 16 product |
-| W61 | 1 | W61-G1-S2 | CS-462 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | - | - | - | H031 5/9; H038 6/9; H048 5/8 | - |
+| W61 | 1 | W61-G1-S2 | CS-462 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | - | - | - | H031 6/10; H038 7/10; H048 5/8 | - |
 | W61 | 2 | W61-G2-S1 | CS-1053.1 | product | `tests/save/` `test-adr_0016_agreement` | none | none | - | - | - | H015 13/15; H117 1/4 | - |
 | W61 | 2 | W61-G2-S2 | CS-986 | product | `tests/save/` `test-native_struct_population` | `tools/provenance.tsv` | none | - | - | - | H011 13/20; H039 6/9 | - |
 | W61 | 3 | W61-G3-S1 | CS-828 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4-followups.md` | none | - | - | - | H011 14/20; H106 2/4 | - |
 | W61 | 3 | W61-G3-S2 | CS-1053.2 | product | none | `docs/LEDGER.md`, `docs/adr/README.md`, `tools/provenance.tsv` | none | - | - | - | - | - |
-| W62 | 1 | W62-G1-S1 | CS-861 | product | none | none | none | - | - | - | H031 6/9; H038 7/9 | - |
+| W62 | 1 | W62-G1-S1 | CS-861 | product | none | none | none | - | - | - | H031 7/10; H038 8/10 | - |
 | W62 | 1 | W62-G1-S2 | CS-440.3 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase4.md` | none | - | - | - | H014 13/16; H015 14/15 | - |
-| W62 | 2 | W62-G2-S1 | CS-449.1 | product | none | none | none | - | - | - | H031 7/9; H038 8/9; H040 8/9; H044 7/8; H049 4/8 | - |
+| W62 | 2 | W62-G2-S1 | CS-449.1 | product | none | none | none | - | - | - | H031 8/10; H038 9/10; H040 8/9; H044 7/8; H049 4/8 | - |
 | W62 | 2 | W62-G2-S2 | CS-829.4 | product | none | none | none | - | - | - | - | - |
 | W62 | 3 | W62-G3-S1 | CS-965.3 | product | `docs/adr/` `NNNN-cs-965-SLUG` | `ROADMAP.md`, `docs/LEDGER.md`, `docs/adr/README.md`, `docs/item_notes/phase4-followups-960.md`, `tools/provenance.tsv` | none | - | - | - | - | SR 17 product |
-| W62 | 3 | W62-G3-S2 | CS-852.1 | process | none | none | none | - | - | - | H011 15/20; H031 8/9 | SR 18 fill |
+| W62 | 3 | W62-G3-S2 | CS-852.1 | process | none | none | none | - | - | - | H011 15/20; H031 9/10 | SR 18 fill |
 | W63 | 1 | W63-G1-S1 | CS-843.3 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase4-followups.md` | none | - | - | - | H039 7/9; H070 4/6 | - |
 | W63 | 1 | W63-G1-S2 | CS-1090 | process | `tests/save/` `test-properties_BLOCK` | `tools/provenance.tsv` | none | - | - | - | H022 7/12; H048 6/8; H052 6/8; H118 2/4 | - |
 | W63 | 2 | W63-G2-S1 | CS-1052 | product | none | none | none | - | - | - | H014 14/16; H015 15/15; H039 8/9 | - |
@@ -568,7 +569,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W70 | 2 | W70-G2-S1 | CS-499.2 | process | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | - | - | - | H014 16/16; H105 4/4; H106 4/4 | SR 38 lane |
 | W70 | 2 | W70-G2-S2 | CS-966 | process | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4-followups-960.md` | none | - | - | - | - | - |
 | W70 | 3 | W70-G3-S1 | CS-1055.2 | process | `tests/` `test-live_copies_guard`; `tests/` `test-write_tracer` | `tools/provenance.tsv` | `docs/OPERATIONS.md` | - | - | - | - | - |
-| W70 | 3 | W70-G3-S2 | CS-439.2 | process | `tests/` `test-silent_loss_guard` | none | none | - | - | - | H031 9/9; H038 9/9 | - |
+| W70 | 3 | W70-G3-S2 | CS-439.2 | process | `tests/` `test-silent_loss_guard` | none | none | - | - | - | H031 10/10; H038 10/10 | - |
 | W70 | lane | W70-L01 | CS-1141 | process | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase4-followups-1000.md` | none | gap-w70 | - | - | - | SR 39 lane |
 | W71 | 1 | W71-G1-S1 | CS-988.7 | process | none | none | none | - | - | - | - | SR 40 fill |
 | W71 | 1 | W71-G1-S2 | CS-1056.2 | process | none | `tools/provenance.tsv` | none | - | - | - | H049 8/8; H070 6/6; H082 4/5 | - |
@@ -621,14 +622,14 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | H028 | `tests/surface/` `test-panel_play` | file | 10 |
 | H029 | `clockspeed/advisor/ranking.py` | file | 9 |
 | H030 | `clockspeed/advisor/rules/plan.py` | file | 9 |
-| H031 | `clockspeed/data/locate.py` | file | 9 |
+| H031 | `clockspeed/data/locate.py` | file | 10 |
 | H032 | `clockspeed/surface/api/contract.py` | file | 9 |
 | H033 | `clockspeed/surface/api/routes.py` | file | 9 |
 | H034 | `installer/cli` | file | 9 |
 | H035 | `shell/lib/window.js` | file | 9 |
 | H036 | `tests/advisor/test_advise.py` | file | 9 |
 | H037 | `tests/advisor/test_plan_world.py` | file | 9 |
-| H038 | `tests/data/test_locate.py` | file | 9 |
+| H038 | `tests/data/test_locate.py` | file | 10 |
 | H039 | `tests/save/synthetic.py` | file | 9 |
 | H040 | `tests/save/test_workdir.py` | file | 9 |
 | H041 | `tests/surface/test_advice_golden.py` | file | 9 |

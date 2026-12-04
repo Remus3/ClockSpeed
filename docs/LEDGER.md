@@ -75,6 +75,73 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-04 - CS-454 - FILING RECORD, W2 group 2. NOT A COMPLETION RECORD. NOTHING CLOSED. Repair slice W2-G2-R1 widened to the redactor for the unremembered spaced-name tail
+Verification: `docs/item_notes/wave-plan.md` (row W2-G2-R1; the `### Hub files` rows H031 and H038; the H031 and H038
+chain cells of rows W1-G2-S2, W3-G2-S2, W16-L01, W57-G3-S1, W59-G1-S2, W61-G1-S2, W62-G1-S1, W62-G2-S1, W62-G3-S2 and
+W70-G3-S2), `docs/item_notes/wave-plan-write-lists.md` (row W2-G2-R1), `tests/data/test_item_notes_index.py`,
+`tests/test_ledger_entry_shape.py`. This record closes nothing, so no test names one.
+SCOPE. The filing the W2 group 2 adjudication requires before its repair (its ruling (1) and STEP A), session 166, one
+filing batch graded on its UNCOMMITTED diff (`docs/OPERATIONS.md` section 10.8, Filing records). The second part of the
+redaction-scope item is graded and NOT landed: its candidate, tests only, re-defers the unremembered spaced
+account-directory tail to a slice of a different item, and the ruling's probe on the tree rendered "<account-dir> Backup
+Copy/<save-file>" for a synthetic spaced name with both memories emptied, so the item's one clause ("redacted in every
+rendered message") is not met.
+WHY THIS IS FIXED NOW AND NOT FILED ONWARD. The leaf's status detail (`docs/item_notes/phase4.md`, the CS-454 section):
+"FOUR THINGS REMAIN AND ALL FOUR ARE INSIDE THIS ITEM - do not file them as follow-ups, because a follow-up does not
+satisfy the clause it was filed against, which is what kept CS-422 open." The first part's record in this file,
+2026-11-25: "RESIDUALS, routed to part CS-454.2 for the whole-Acceptance grade: an unremembered spaced account-directory
+name keeps its tail (ruling G3, never written as an exemption)". The redactor's own docstring in
+`clockspeed/data/locate.py`: "This is a residual, not an exemption, and is carried to CS-454.2."
+THE WRITE-LIST, WIDENED. Repair slice W2-G2-R1 is the item's one W2 repair round and takes the first group 3 slot
+(section 10.8, group 3 taking repairs first). Its write-list: `clockspeed/data/locate.py`, `tests/data/test_locate.py`,
+`tests/test_redaction_scope.py`. The first two are not frozen files (CLAUDE.md section 6), and no other W2 row writes
+any of the three. Written: the wave table gains row W2-G2-R1 directly after row W2-G1-R1, chain H031 2/10 and H038 2/10;
+the write-list annex gains row W2-G2-R1 directly after row W2-G1-R1. No `docs/item_notes/phase4.md` edit: the item's
+section carries no `Write-list:` field, and the annex row owns it.
+HUB. H031 (the redactor's module) and H038 (its test module) go from 9 writers to 10. Each later chain cell moves up
+one, exactly as the ruling gives: W1-G2-S2 stays at 1/10 for both, W3-G2-S2 goes to 3/10 for both, W16-L01 to H038 4/10,
+W57-G3-S1 to H031 4/10 and H038 5/10, and so on to W70-G3-S2 at 10/10 for both; every other token is unchanged. Read
+back after the edit: ten H031 tokens and ten H038 tokens, numerators 1 to 10 once each, every denominator 10. The
+redaction-scope test module reaches three writers (W2-G2-S2, W2-G2-R1, W67-G3-S1), below the hub table's floor of four,
+so it gets no key.
+THE REPAIR'S RED FIRST (each shown red on the pre-repair tree, its log kept), carried from the ruling's STEP B (the arms
+are not yet built, so none is cited by name; the ruling names each): R1, a new arm in the test module of the redactor
+that an unremembered spaced account directory renders no tail, both memories emptied, a synthetic three-word account
+segment sharing no word with the save filename, no word of it in the output, each word checked as a scalar bool bound
+before the assert; R2 in `tests/test_redaction_scope.py`, an unremembered spaced shape at every one of the 12 derived
+sites, the real arm asserting no word of the name in any argument and the live arm (redactor replaced by str) asserting
+the name is rendered; R3 an arm over clockspeed/ that fails on a module importing the redactor under another name,
+binding it to a new name by assignment, or calling getattr with the constant string "redact", each shape red on a
+planted source.
+THE REPAIR'S FENCES, carried from the ruling's STEP B: _PATH_SEGMENT_CLASS is not edited and gains no character; none of
+the three widenings the leaf measured worse is reintroduced; diagnostic prose after a terminal account segment is NOT
+consumed (an arm: "<marker>/<spaced name> could not be read" keeps "could not be read"); redact() never raises and stays
+idempotent (existing arms green); any filesystem consultation is read-only listing, OSError-suppressed, never a write
+(non-negotiable 1); no float, no environment value rendered (rule 13). The leaf's "cheap route" is not assumed to work
+(COMMON-MODE RISK).
+THE REPAIR'S ACCEPTANCE, carried from the ruling's STEP B: (1) R1-R3 red first, green after. (2) The candidate's 12-site
+census, real and live arms green, and the per-site mutation re-run: each non-equivalent site reddens its own arms,
+read_header#0 and scan_world_tokens#0 stay the stated equivalents. (3) tests/data/test_locate.py,
+tests/save/test_workdir.py, tests/test_redaction_scope.py, tests/test_hook_env_echo.py, tests/test_docs_citations.py
+(locate.py line pins - a moved pin is reported for the merger's pin repair, never re-cut by the builder) and the
+OPERATIONS 10.8 census set green. (4) Bare python -m mypy, ruff check ., ruff format --check . exit 0. (5) Report lists
+every new tracked file (expect none).
+CAPACITY, the ruling's STEP (4): W2 group 3 is not blocked; the repair takes the first group 3 slot, its files disjoint
+from every group 3 row. If B 2 binds, the CS-909 row W2-G3-S1 keeps its slot and W2-G3-S2 spills to W3 with its doc
+slice W2-G3-S3; the wave-end record records that spill. The /done push is not blocked: nothing of the second part is on
+main. A refutation of the repair is this item's second in W2: the part goes to W3 whole, the candidate and the repair
+stay local and unlanded, and the hand-off carries the branch name.
+ANNEX CHECK. Run on this uncommitted diff with the untracked CHECK of the annex item (its session 164 copy), against the
+same CHECK on the clean tree at the roster item's closing commit: c4, c7, c8, c10 and c11 ok, and c3, c5 and c6 read as
+at base; c9 names only the three files of this batch. c1 and c2 move from 28 unkeyed hubs and 27 chains out of order to
+42 and 41, with the hub count unchanged at 124. The CHECK derives every key by writer count and then path, so H031 and
+H038 at 10 writers would be re-keyed between H028 and H029 and every key between them moved, which the annex item's
+clause 1 and its ruling R7 forbid (a key is never renumbered): the same residual the W2 group 1 filing recorded, not
+forced. The unchanged hub count confirms the redaction-scope test module, at three writers, is below the floor and takes
+no key. Parsed directly: the H031 and H038 chains run 1 to 10 in table order, holders equal to writers.
+RULING. The W2 group 2 adjudication by a distinct adjudicator: `<sidecars>/CS/Scratch/s166/w2g2-adjudication.txt`,
+sha256 bd10e6846b5102955faecba569d80b355e8ffcbc0dab5e5426744d4e119ac4c7, its ruling (1) and STEP A (A1 to A5).
+
 ### 2026-12-04 - CS-1439 - CLOSED: the Endpoints and World sections move behind the panel seam as the diagnostics panel, so page order is one roster - clauses 1 to 7 and 9 to 12 MET; clause 8 MET with its audit qualified: the first-paint keyboard route accepted as recorded, the repaint focus loss an accepted regression filed as CS-1453
 Verification: `clockspeed/surface/web/panel_diagnostics.js` (the new module), `clockspeed/surface/web/app.js` (the
 `probes` seam key; `panelSection` removing the reading line), `clockspeed/surface/web/index.html` (no section above the
