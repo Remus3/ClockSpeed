@@ -75,6 +75,87 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-03 - CS-1439 and CS-1453 - FILING RECORD, W2 group 1. NOT A COMPLETION RECORD. NOTHING CLOSED. The repair slice W2-G1-R1's write-list widened to the stylesheet, and the seam-wide focus loss on repaint filed as a new product item
+Verification: `docs/item_notes/phase6.md` (the CS-1439 `Write-list:` field, its repair line; the CS-1453 section and
+its `### Acceptance`), `docs/item_notes/wave-plan.md` (row W2-G1-R1; the `### Hub files` H004 row and its new H123 and H124 rows),
+`docs/item_notes/wave-plan-write-lists.md` (row W2-G1-R1), `ROADMAP.md` (the CS-1453 line), `config/lane_scopes.json`
+(the dashboard scope's CS-1453 exclusion); `tests/ops/test_lane_scope.py::test_the_dashboard_scope_partitions_its_anchor_phase`,
+`tests/data/test_item_notes_index.py`, `tests/test_ledger_entry_shape.py`. This record closes nothing, so no test
+names one.
+SCOPE. The two filings the W2 group 1 adjudication requires of the merger (its Q3 and its Q2 c), session 166, as one
+filing batch graded on its UNCOMMITTED diff, frozen with `tools/freeze_witness.py`, before its one commit
+(`docs/OPERATIONS.md` section 10.8, Filing records). Builder A's serial set for the endpoint-roster item is graded and
+NOT landed. Its five-phase audit found the Endpoints table 0px above the World heading (66px at base): a MUST-FIX
+inside the item (CONVENTIONS 13.2, "Every MUST-FIX is resolved in the same slice"), so clause 8 is NOT MET until the
+one W2 repair round fixes it.
+THE REPAIR WRITE-LIST, WIDENED (Q3). Repair slice W2-G1-R1 is the item's one repair round this wave
+(`docs/OPERATIONS.md` section 10.8), in the free group 2 slot: group 2 holds the second part of the redaction-scope
+item alone, the health item is not thawed, and their paths are disjoint. Its write-list is the stylesheet
+`clockspeed/surface/web/app.css`, the diagnostics panel module and its test module; the two modules are written by
+directory and stem, the leaf rule for a file not yet on main, as neither exists until the serial set lands. The
+stylesheet is not a frozen file (CLAUDE.md section 6), so no frozen-file route applies. Written: the item's
+`Write-list:` field gains the repair line; the write-list annex gains row W2-G1-R1; the wave table gains row W2-G1-R1
+(group 2, entry: on builder A's branch tip after the adjudication, landing after the serial set) with chain H004 1/27;
+the H004 hub row's writers count goes from 26 to 27 and each of the 26 later H004 chain cells moves up one place,
+W3-G3-S1 now 2/27. The repair row also makes the diagnostics panel module and its test module hub files, so
+the key table gains H123 (the module) and H124 (the test module), the next free keys, written by directory and stem
+(CS-1412 clause 1: a key is never renumbered; the CS-1412 record's R7), and each of their writers' chain cells gains
+its entry, the creating serial-set row at 1. No other W2 row writes the stylesheet or either diagnostics file.
+THE REPAIR'S SHAPE (Q3, carried for its brief). SCOPED, not the unscoped adjacent-section rule the audit proposed,
+which would also reach the adjacent warning-group sections of the Warnings panel: the diagnostics module sets one
+class on both of its group sections, and the stylesheet adds an adjacent-sibling rule on that class with margin-top
+1.5rem, the panel and h3 rhythm, with no new literal value and no colour literal. RED FIRST: a new static CSS arm in
+the diagnostics test module reads the comment-stripped stylesheet as served, finds the adjacent-sibling rule on that
+class and asserts its margin-top equals the panel top margin, and asserts the module sets the class on exactly two
+sections, the count bound to a scalar before the assert; shown red once on the pre-repair tree, and red on a planted
+copy of the stylesheet with the declaration removed. A static arm cannot claim computed style (CONVENTIONS 13.3), so
+the live re-audit below is the acceptance's second half.
+THE REPAIR'S ACCEPTANCE. (1) The new arm red first, green after. (2) Every arm of the diagnostics test module,
+`tests/surface/test_web_assets.py`, `tests/surface/test_panel_seam.py`, `tests/surface/test_panel_global_scope.py`,
+`tests/surface/test_panel_scope.py`, `tests/surface/test_server.py` and `tests/test_dashboard_probe.py` green; the
+panel scope, seam and global-scope test modules and the probe's REQUIRED_NODE_IDS zero-diff against the base. (3)
+Clause 9's twelve-literal-id count and clause 10's literal counts unchanged. (4) Bare `python -m mypy`,
+`ruff check .`, `ruff format --check .` and the census set's rendering guards pass. (5) A UI RE-AUDIT, five phases,
+at 1280 and 400 widths in the same harness: the Endpoints-to-World gap reads 20 to 28px at both widths; every other panel's
+bounding rects and the Warnings panel's internal gaps unchanged within 1px of the pre-repair tip, but for the uniform
+offset below the diagnostics panel; no new overflow; the focus outline unchanged; the first-paint keyboard route
+recorded as clause 8 accepts it; the repaint focus loss recorded against the new item below; AUDIT PASS on the
+spacing finding. GRADING: frozen at the repair commit with `tools/freeze_witness.py`; one adversary (correctness,
+does-it-reproduce) and the UI re-audit; one distinct adjudicator. A refutation is the item's second in W2: it goes
+to W3 whole, every commit of the set stays local and unlanded, and group 1 is called landed with the scrub-era guard
+alone.
+THE NEW ITEM (Q2 c). The audit measured focus lost to BODY on a mouse Refresh while the Endpoints scroller held
+focus, at 400px. That instance follows from moving Endpoints behind the panel seam; the class is seam-wide and
+pre-existing: in `clockspeed/surface/web/app.js` mountPanel empties every panel section on every repaint
+(refresh calls mountPanels, which mounts each panel), the comment above the panel host records it as a KNOWN
+LIMITATION that no arm measures, and the Registry scroller loses focus by the same unchanged path (measured on the
+candidate; at base established from the code and that recorded limitation, not by a base browser run). Filed as a
+product item, not BACKLOG: a measured accessibility defect, not process work (CLAUDE.md section 7). FIX IN A NEW
+SLICE, not in the repair: a red-first focus arm needs a browser leg the suite does not run, so the fix is item-sized,
+and widening the seam's repaint contract for every panel inside a repair round would change a recorded seam
+decision with no acceptance behind it. Not a landing blocker; the roster item's close record names the Endpoints
+regression and this item, and does not call the clause 8 audit passed unqualified.
+ID AND PLACE. The highest id read before filing was CS-1452, in `ROADMAP.md`, `docs/LEDGER.md`, `BACKLOG.md`,
+`docs/GATED.md`, the leaves, every local branch's `ROADMAP.md` and every linked worktree; the one commit message
+naming the next id names it as a rejected alternative, so it was never allocated. The leaf is
+`docs/item_notes/phase6.md` (Phase 6), at 130243 + 792 = 131035 / 131072 bytes after both leaf writes, so the
+section is terse and its reasoning lives in this record. The dashboard lane scope excludes it (the hub file app.js,
+a browser leg), which keeps that scope's anchor-phase partition whole. No wave-table row yet: wave W3 or later,
+placed by that wave's filing.
+ANNEX CHECK, run on this diff (the untracked CHECK of the annex item, its session 164 copy), against the base annex
+run the same way: c8 moves from 3 rows differing from the leaf to 0, the repair line now matched by its annex rows;
+c10 and c11 ok; c3, c5, c6 and c9 read as at base. c1 and c2 newly FAIL, with the same counts
+whether or not the H123 and H124 rows are present (c1: hub files 124, unkeyed 28; c2: chains out of order 27): the
+CHECK derives every key by sort order, so it wants the two new hubs keyed from H097 and every later key moved, which
+clause 1 and R7 forbid. The grader parsed the two new chains directly: holders equal writers, positions 1 to 4 in
+table order, the creating row at 1. RESIDUAL: the CHECK is not yet taught next-free keys for a hub that appears after
+the pack, so its c1 and c2 lines stay red on this table until it is.
+GRADE: a distinct adjudicator graded this uncommitted diff, frozen with `tools/freeze_witness.py`, in session 166:
+LAND AFTER 10 CHANGES, all applied above before the one commit, the witness re-taken. Ruling record:
+w2g1-r1-filing-adjudication.txt in the sidecar Scratch folder s166.
+RULING. The W2 group 1 adjudication, w2g1-adjudication.txt in the sidecar Scratch folder s166: Q2 c, Q3 and its
+landing plan steps 9 and 12.
+
 ### 2026-12-03 - CS-936 - NOT A COMPLETION RECORD. CS-936 NOT CLOSED. The merger partial record of W2 group 1: part 1, the pushable-ref guard, landed; the detector hardening keeps the item open
 Verification: `tools/scrub_era_refs.py` plus
 `tests/test_scrub_era_refs.py::test_a_marker_commit_on_a_pushable_branch_reads_red`,
