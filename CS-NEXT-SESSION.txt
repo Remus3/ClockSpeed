@@ -133,6 +133,11 @@ The empty sidecar folder adv-u138-1-wt (s163) is rmdir-busy: retry, never force.
    product block or red. NO GRANT, no edit.
 11 C13 REMAINDER: deferred to BACKLOG (its C13 / CS-700 bullet); wording at THE 159 BASE, lines 86-90; retire by
    content. C14 RESIDUALS: nothing to do (THE S159 RELOCATION).
+12 KIT v35 NOT ADOPTED (MAIN ORDER 2026-12-03-1915, ANSWERED TERMINAL 2026-12-04 0508, never re-send): vendor
+   MANIFEST.json, fleet_headless.py, fleet_inbox.py, fleet_suite_gate.py from moon_sync_inbox payload
+   2026-12-03-1915-from-MAIN-FLEET-KIT-v35 per docs/OPERATIONS.md 12.7. BLOCKED first on diagnosing the 12-red
+   gated suite of the 2026-12-04 04:00 kit train (pre-commit ruff-format parsing, pre-push hook-harness tests;
+   check CS-1447's system-vs-venv ruff).
  HOLD: CS-815, CS-1318, CS-1304, CS-1291 (items 7 to 10).
  FILED, unstarted: CS-1398 (advisor-ranking lane row). GATED: CS-1362 (CS-G11, an operator Node ADR). BACKLOG:
    CS-1386 (log timeout and env versions first, never rename back), CS-1387, CS-1388, CS-1391 to CS-1393, CS-1441, the
