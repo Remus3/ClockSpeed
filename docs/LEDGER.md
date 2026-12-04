@@ -75,6 +75,149 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-04 - CS-1439 - CLOSED: the Endpoints and World sections move behind the panel seam as the diagnostics panel, so page order is one roster - clauses 1 to 7 and 9 to 12 MET; clause 8 MET with its audit qualified: the first-paint keyboard route accepted as recorded, the repaint focus loss an accepted regression filed as CS-1453
+Verification: `clockspeed/surface/web/panel_diagnostics.js` (the new module), `clockspeed/surface/web/app.js` (the
+`probes` seam key; `panelSection` removing the reading line), `clockspeed/surface/web/index.html` (no section above the
+panel host; its one reading line), `clockspeed/surface/web/app.css` (the scoped adjacent-sibling rule on the diagnostics
+group class), `clockspeed/surface/server.py` (`STATIC_ROUTES`), `tools/dashboard_probe.py` (the module read as a second
+exchange) and `tools/provenance.tsv` (the two new files, item CS-1439). Tests by clause, all in
+`tests/surface/test_panel_diagnostics.py` unless named: (1)
+`::test_the_page_holds_no_section_between_the_header_and_the_panel_host`; (2)
+`::test_the_seam_publishes_one_fact_row_per_route`, `::test_an_empty_probe_set_yields_every_row_not_probed`; (3)
+`::test_the_panel_renders_one_endpoint_row_per_fact_row`, `::test_the_note_counts_follow_the_rows`,
+`::test_the_panel_renders_the_world_facts_counts_and_unmodelled_note`; (4)
+`::test_the_seam_script_holds_no_diagnostic_renderer`; (5) `::test_every_probe_failing_renders_the_refusal_text`,
+`::test_an_all_null_payload_mounts_and_says_no_probe_result`,
+`tests/surface/test_panel_seam.py::test_a_panel_that_throws_does_not_stop_the_others` (unedited); (6)
+`::test_swapping_two_script_tags_changes_the_section_order_and_nothing_else`; (7)
+`tests/surface/test_panel_global_scope.py::test_no_panel_module_adds_a_global`,
+`::test_the_module_is_wrapped_in_an_iife`, `::test_no_shipped_panel_module_holds_a_regular_expression_literal` and
+`tests/surface/test_panel_seam.py::test_no_panel_module_issues_its_own_fetch`, all unedited; (8)
+`::test_the_host_ships_one_non_heading_reading_line`,
+`::test_the_seam_removes_the_reading_line_where_it_creates_a_section`,
+`::test_the_first_section_removes_the_reading_line`, `::test_an_absent_reading_line_does_not_stop_a_mount`,
+`::test_the_page_comment_says_the_slot_is_reserved_by_that_one_line`, and the repair's
+`::test_the_two_groups_are_spaced_by_a_scoped_adjacent_sibling_rule`,
+`::test_the_module_sets_the_group_class_on_exactly_its_two_sections`,
+`::test_no_rule_spaces_sections_by_sibling_position_alone` and
+`::test_the_scoped_rule_names_only_the_group_class_on_both_sides`; (9)
+`tests/test_dashboard_probe.py::test_the_required_nodes_are_the_ones_the_page_script_asks_for`,
+`::test_the_required_nodes_are_all_declared_by_the_page_it_grades`,
+`::test_a_planted_missing_id_reddens_the_asked_for_arm`, `::test_a_planted_missing_id_reddens_the_declared_arm` and
+`::test_the_panel_builds_every_diagnostic_id_by_literal_assignment`; (10)
+`tests/surface/test_web_assets.py::test_the_wide_table_scrolls_inside_its_own_container`,
+`::test_every_tabindex_is_a_scroll_container_at_the_default`,
+`::test_every_focusable_scroller_carries_its_own_accessible_name`,
+`::test_a_numeric_column_header_shares_the_alignment_of_its_cells`,
+`::test_the_script_renders_the_blocking_item_id_as_text` and
+`::test_the_page_shows_the_masked_token_and_the_world_scalars`; (11)
+`::test_the_diagnostics_tag_is_first_after_the_seam`, `::test_the_panel_reads_no_refusal_envelope`,
+`::test_the_panel_types_no_blocking_item_id`, with `tests/surface/test_panel_scope.py` unedited; (12) the runs below.
+SCOPE. Plan key U-107, class process, W2 group 1, session 166. Landed on main by cherry-pick, in this order, of builder
+A's serial set - the panel module and the probes seam key (W2-G1-S3), the page moving Endpoints and World into the panel
+(W2-G1-S4), the probe reading the module (W2-G1-S1) - then the item's one W2 repair round, W2-G1-R1, the section gap
+(`docs/OPERATIONS.md` section 10.8). Each pick was committed through gitlock reusing its reviewed message and read back
+with an empty diff of its own files against its source commit; ten files in all, the same ten the ruling's landing plan
+names. Resolve each commit with `git log main --fixed-strings --grep` on a W2-G1 slice name. The landed commits, the
+stamps and the toolpath fix below were pushed to origin main by the merger at the coordinator's order (the pre-push
+suite of clause 12); this closing record is committed and not pushed.
+ADVERSARY, on the serial-set tip frozen in a scratch clone: STANDS. Clauses 1 to 7 and 9 to 11 MET by arms that exist
+and pass; 13 mutants landed and 13 killed (probes key, sentinel kept, module unpublished, dom_stage skip, tag reorder,
+innerHTML four ways, rows reversed, note count, world http, pill); each part's files match its plan row; the census
+guards, ruff and drift_guard clean; its one red, the provenance manifest naming the two new files, is closed by this
+landing's stamps. Its record: `<sidecars>/CS/Scratch/s166/adv-w2g1a-report.txt`, sha256
+4e5aa9fe0c4666546998d3e080308b75042321ad6b72519c39e5498af48f8896.
+UI AUDIT (CONVENTIONS 13.2, five phases, 1280 and 400 widths, a headless browser through a plain-HTTP loopback proxy,
+the pre-group main as baseline): FAILED on three MUST-FIX items - M1 the Endpoints table 0px above the World heading
+(66px at base), M2 no keyboard route to the endpoint table at first paint, M3 focus lost to BODY on a mouse Refresh
+while the Endpoints scroller holds focus at 400px. R1 RE-AUDIT of the repair, same harness: PASS on M1. The
+Endpoints-to-World gap reads 24px at 1280 and 24px at 400 (acceptance 20 to 28); computed margin, padding, display,
+position, font, line-height and height of all 834 elements outside the diagnostics panel, diffed against the pre-repair
+tip at both widths, differ only in the height of the main element and the panel host (the added gap), with zero
+differences in the Warnings, Registry and Unmodelled sections; the group class matches exactly the two diagnostics
+sections and nothing outside the panel; the probe exited 0 on that tree. Both passes:
+`<sidecars>/CS/Scratch/s166/ui-w2g1a-report.txt`, sha256
+1e0c37b34d5a78d24835a118acd52fc9c45f736825adab75e4fbc2721fe96bf1; the re-audit's probe transcript:
+`<sidecars>/CS/Scratch/s166/probe-r1.txt`, sha256 ff249b0326e342ff9d8d06f33b9815f521debde410cc6c6651bed500d5e56ace.
+RULING. The W2 group 1 adjudication by a distinct adjudicator, w2g1-adjudication.txt in the sidecar Scratch folder s166:
+its Q2, Q4 and Q5 and its landing plan, phase 3.
+CLAUSE 8, THE AUDIT RECORD - QUALIFIED, NOT A PLAIN PASS. M1 FIXED by the repair, as measured above. M2 ACCEPTED AS
+RECORDED: the clause itself records the keyboard route at first paint as none to the endpoint table until the first
+mount, Tab reaching it after. Measured: at first paint, with the API held, only the Refresh button is tabbable and the
+panel host holds only the reading line; after the mount the 400px tab order is Refresh, Endpoint routes, Registry items
+and on; at 1280px the endpoint box does not overflow, so it has no stop, as at base; real Tab key events reached Refresh
+in the same pages, the control. M3 AN ACCEPTED REGRESSION: the Endpoints scroller loses focus to BODY on a mouse Refresh
+at narrow widths, where at base it kept focus. It follows from moving Endpoints behind the seam, whose repaint empties
+every panel section (the KNOWN LIMITATION comment in `clockspeed/surface/web/app.js`; the Registry scroller loses focus
+by the same path); the fix is CS-1453's, filed this wave for W3 or later, and not this item's. Pre-existing and not
+caused here: N1, the first-data layout shift (0.78 and 0.85 against 0.77 and 0.76 at base); N2, a Warnings detail
+overflowing at 400px, present at base. The no-move half: the adversary read the no-reflow rule met for every item above
+the slot, and the diagnostics panel is the first panel after the seam script.
+CLAUSE 12, run by this landing from the main checkout, the .venv interpreter first on PATH and CLOCKSPEED_PYTHON set.
+Stamps: the two rows stamped by `tools/provenance_stamp.py add --class authored --item` with this item's id, and
+`tools/provenance_stamp.py check` exit 0 (PASS, 690 rows, every path accounted for). The whole suite: the pre-push
+hook's gated whole suite (`fleet_suite_gate.py run`) on the push that published this landing, 20150 passed, 15 skipped,
+0 failed, the push exit 0; its log `<sidecars>/CS/Scratch/s166/w2g1-prepush.log`, sha256
+301e21fc367fc19ad60ac448b1b0bd36738229f2b92da7fec4ecb42865e18550; the remote main read back equal to the pushed commit.
+The probe: `.venv/Scripts/python.exe tools/dashboard_probe.py`, run as its docstring says (it launches the main
+checkout's own server on the registry port and stops it), exit 0, pass 29, fail 0, skip 0, unavailable 1 (the screenshot
+leg: the browser wrote no image); `<sidecars>/CS/Scratch/s166/w2g1landa-probe.log`, sha256
+853c00160f1a105f88e9d9ecad8ad91fbef0afe12af759bb43f523ed463eb73f. The census set of `docs/OPERATIONS.md` section 10.8
+with no whole suite running: the thirteen named files plus the message, chained-cause, census-axis, provenance-stamp,
+architecture-attribution and three drift-guard test files, 3866 passed, exit 0; bare python -m mypy, ruff check . and
+ruff format --check . exit 0; `<sidecars>/CS/Scratch/s166/w2g1landa-census.log`, sha256
+c6ca5b4a2a26d6a73e8a22f4fdfb8e6ebe403e81389e353680d313f15e0e7915; `python tools/drift_guard.py` exit 0, CLEAN. The probe
+and the census ran on the landed tree before the toolpath fix below, which touched only `tools/scrub_era_refs.py`.
+THE EARLIER RED. This landing's first whole-suite run, through `fleet_suite_gate.py run` on the landed tree before the
+push, read 18 failed, 20132 passed, 15 skipped, PYTEST_EXIT 1 (`<sidecars>/CS/Scratch/s166/w2g1landa-suite.log`, sha256
+8d395445bb4b40c39f4d36167588f727f039d635ffe592dae6caf31b776de536). All 18 failures were arms of
+`tests/test_toolpath.py`, each naming the bare git spawn in `_git()` of `tools/scrub_era_refs.py`, the pushable-ref
+guard of CS-936.1 that landed earlier in this group; none was in a file this item touched. The same 18 failed in a
+scratch clone at the commit before this item's first pick, and that test file passed whole at the commit before the
+guard landed (`<sidecars>/CS/Scratch/s166/w2g1landa-toolpath-ee966d60.log` and `w2g1landa-toolpath-da354ca5.log` there).
+The red came from commit 68a5ac44 of CS-936.1 and was fixed by commit e2607fef, which routes that call through the
+toolpath helper, before this close; the pre-push whole suite above ran with the fix.
+RESIDUALS, accepted by the ruling's Q4 with no slice and no BACKLOG line (CLAUDE.md section 7, Product before process):
+(1) `tests/surface/test_web_assets.py::test_the_script_builds_nodes_and_fills_them_as_text` was edited to count over
+app.js plus the module and added no coverage of its own: an insertAdjacentHTML mutant of the module survives it, and
+`::test_no_asset_uses_a_markup_or_code_injection_sink` kills that mutant, so no coverage is lost. (2) The check that two
+scrollers share no name now runs over a constant tuple and is vacuous alone; the property survives in combination, since
+the stems read off the module must equal DIAGNOSTIC_STEMS, which is asserted distinct, so two equal stems in the module
+still redden.
+CLOSING ACTS: the item's section of `docs/item_notes/phase6.md` and its `ROADMAP.md` line deleted (161 D5); its
+exclusion removed from the dashboard scope in `config/lane_scopes.json`, because
+`tests/ops/test_lane_scope.py::test_the_dashboard_scope_partitions_its_anchor_phase` admits only takeable anchor-phase
+rows as exclusions and a closed item is none (the precedent of the 2026-11-25 close of the directive item CS-1261).
+THE ACCEPTANCE, carried verbatim from `docs/item_notes/phase6.md` before its section was deleted:
+`MOD` is `clockspeed/surface/web/panel_diagnostics.js`; `TPD` is `tests/surface/` test-panel_diagnostics.py; `app.js` and `index.html` are the files under `clockspeed/surface/web/`. Fixed values: panel id `diagnostics`; seam key `probes`; sentinel id `panels-reading`; sentinel text `reading ...`.
+1. (a) `TPD::test_the_page_holds_no_section_between_the_header_and_the_panel_host`: comment-stripped `index.html` holds zero `<section`, zero `<table`, and none of the nine ids `probe-note endpoint-rows world-note world-facts count-scroller count-table count-rows unmodeled-note unmodeled-list`; it still holds `pin`, `refresh`, `badge-registry`, `badge-world`, `panels`.
+2. (b) `TPD::test_the_seam_publishes_one_fact_row_per_route`: under node, `panelData(probes).probes` is an array with one row per `ROUTES` row, in `ROUTES` order, each row holding exactly the keys `template, method, http, status, pill, blocked_by, source, detail`. `http` is the code as text, `unreachable` or `not probed`; `source` is `probed` or `/api/health`; `blocked_by` is `-` when the body names none; `detail` is the body's `detail` when it is a string, else null. `panelData({})` yields every row `not probed` and does not throw.
+3. (b) `TPD::test_the_panel_renders_one_endpoint_row_per_fact_row`, ``test-the_note_counts_follow_the_rows`` and ``test-the_panel_renders_the_world_facts_counts_and_unmodelled_note``: mounted through `panel_harness.mount`, the panel shows the six columns (Route, Method, HTTP, Status, Blocked by, Read from) per row, the note sentence clockspeed/surface/web/app.js:289-296 builds today with its three numbers computed from the rows, the masked token plus the five scalars (clockspeed/surface/web/app.js:135-141), the five counts (clockspeed/surface/web/app.js:126-132) and the two unmodelled note wordings (clockspeed/surface/web/app.js:461-474), from `data.probes` and `data.world` only.
+4. (c) `TPD::test_the_seam_script_holds_no_diagnostic_renderer`: comment-stripped `app.js` holds none of `renderEndpoints`, `renderWorld`, `COUNT_LABELS`, `WORLD_SCALARS`.
+5. (d) `TPD::test_every_probe_failing_renders_the_refusal_text`: every row `unreachable` and `data.world` null gives state `mounted`, the World note `unreachable - /api/world did not answer`, the line `no world loaded`, a hidden count scroller. `tests/surface/test_panel_seam.py::test_a_panel_that_throws_does_not_stop_the_others` passes unedited. NEGATIVE `TPD::test_an_all_null_payload_mounts_and_says_no_probe_result`: `panel_harness.null_payload()` (no `probes` key) mounts and prints `no probe result was handed to this panel`.
+6. (e) `TPD::test_swapping_two_script_tags_changes_the_section_order_and_nothing_else`: in a tmp copy of the web dir, swap the `panel_diagnostics.js` and `panel_advice.js` tags; the host's child ids swap `panel-diagnostics` and `panel-advice`, every other position and every `data-panel-state` is unchanged.
+7. (f) `tests/surface/test_panel_global_scope.py::test_no_panel_module_adds_a_global`, `::test_the_module_is_wrapped_in_an_iife` and `::test_no_shipped_panel_module_holds_a_regular_expression_literal` pass unedited with MOD present; `tests/surface/test_panel_seam.py::test_no_panel_module_issues_its_own_fetch` passes unedited.
+8. (g) `TPD::test_the_host_ships_one_non_heading_reading_line`: `<div id="panels">` holds exactly `<p class="note" id="panels-reading">reading ...</p>` and no heading; `TPD::test_the_seam_removes_the_reading_line_where_it_creates_a_section`: the brace-matched body of `panelSection` names `PANEL_SENTINEL` and calls `removeChild`. BEHAVIOUR, under node with a private stand-in whose nodes set `parentNode` on `appendChild`: `TPD::test_the_first_section_removes_the_reading_line` (the sentinel is no child of the host after the first `panelSection` call, and a second call does not throw) and `TPD::test_an_absent_reading_line_does_not_stop_a_mount` (a host with no sentinel: `mountPanels` mounts every panel, none `failed`). The comment at clockspeed/surface/web/index.html:130-140 no longer says `EMPTY AT REST` and states the slot is reserved by that one line. Clause (g) also needs the 5-phase visual audit (CONVENTIONS 13.2), handed over in the part 3 report for the landing slice's ledger entry: no panel above the diagnostics slot moves when the rows replace the sentinel, and the audit records the keyboard route at first paint (none to the endpoint table until the first mount; Tab reaches it after).
+9. (h) `tools/dashboard_probe.py::REQUIRED_NODE_IDS` is byte-identical to HEAD (294-306, eleven literals). `tests/test_dashboard_probe.py::test_the_required_nodes_are_the_ones_the_page_script_asks_for` reads `app.js` plus MOD; `::test_the_required_nodes_are_all_declared_by_the_page_it_grades` grades `document_ids(index.html) | script_ids(MOD)`; NEW ``test-a_planted_missing_id_reddens_the_asked_for_arm`` and ``test-a_planted_missing_id_reddens_the_declared_arm`` plant `clockspeed-probe-planted-missing` and read it back as the one failure. `dom_stage` fetches `/panel_diagnostics.js` as a second exchange and grades each id against the union; a dead or wrong-typed module exchange is one FAIL finding naming `/panel_diagnostics.js` (the form `_exchange_finding` gives the document, tools/dashboard_probe.py line 1045) and the ids are then graded against the document alone. `TPD::test_the_panel_builds_every_diagnostic_id_by_literal_assignment` finds exactly twelve `.id = "<literal>"` assignments in MOD, and `script_ids(MOD)` equals that set: the nine ids of clause 1 plus the three heading ids `h-endpoints`, `h-world`, `h-unmodeled`.
+10. (i) In `tests/surface/test_web_assets.py`, six arms: `test_the_wide_table_scrolls_inside_its_own_container` requires zero tables in `index.html` and, in comment-stripped MOD, two `"table"` and two `"scroll-x"` literals; `test_every_tabindex_is_a_scroll_container_at_the_default` adds that MOD holds no `tabindex`; `test_every_focusable_scroller_carries_its_own_accessible_name` reads the stems `Endpoint routes` and `World counts` off MOD's `setAttribute("data-scroll-label", ...)` calls; `test_a_numeric_column_header_shares_the_alignment_of_its_cells` finds the `th` built with class `count` in MOD; `test_the_script_renders_the_blocking_item_id_as_text` requires `body.blocked_by` and `blocked_by: blockedFor(` in app.js and a `.textContent = <name>.blocked_by` assignment in MOD; `test_the_page_shows_the_masked_token_and_the_world_scalars` (tests/surface/test_web_assets.py line 2430) reads comment-stripped `app.js` plus MOD for the quoted keys `world`, `counts`, `unknown_classes`, `header_version`, `save_version`, `build_changelist`, `body_offset`. Each is shown red once on a MOD copy with the graded literal (for the sixth, one key) removed.
+11. `PANEL_MODULES` (tests/surface/test_web_assets.py lines 77-87), the script tags (clockspeed/surface/web/index.html:157-165), `STATIC_ROUTES` (clockspeed/surface/server.py lines 208-221) and the name list (tests/surface/test_server.py lines 2933-2945) each gain `panel_diagnostics.js`; it is FIRST after `app.js` in the page and in `PANEL_MODULES`. NEGATIVE: `tests/surface/test_panel_scope.py` passes with zero edits (`git diff --stat` names it nowhere); `TPD::test_the_panel_reads_no_refusal_envelope` finds no `body.` or `refusal.` member read in MOD; `TPD::test_the_panel_types_no_blocking_item_id` finds no `pending.BLOCKERS` value in MOD.
+12. Landing (D99 items 8 and 9, D-SEQ-8): the three parts are three LOCAL commits and no builder push. The part 3 report lists the two NEW tracked files by path. The wave's landing slice, not a builder, stamps their `tools/provenance.tsv` rows, writes the ledger entry, and runs once: the whole suite through `fleet_suite_gate.py run`, `.venv/Scripts/python.exe tools/dashboard_probe.py` (exit 0) and `.venv/Scripts/python.exe tools/provenance_stamp.py check` (exit 0). 0A lands with 0B in the same wave (D68).
+THE FILING NOTE, carried verbatim (its heading read `Filed 2026-11-25 by the session 161 wave 0 filing`):
+Plan key: U-107. Class: process. Lane flag: false (not eligible: the web owner lane builds all three parts, serially; U-107.1 is NOT parallel-safe, see Data corrections; D94 hub-component rule). Planned minutes: 330 (3 parts (120 + 115 + 95; the record says 110 + 115 + 95)).
+Depends on: none.
+Wave: W2 by ruling P4F-1 (the plan's wave lists place U-107.1 and U-107.2 in W1 and U-107.3 in W2; P4F-1 and P4F-21 hold U-107.1 and U-107.2 out of wave 1, filed or not: one builder builds U-107.1, U-107.2 and U-107.3 in that order in U-107.3's slice, as three local commits, and the landing slice lands them together).
+Hub chains (order read from the plan's wave lists; U-141 fills the annex chain column): U-107.1 in W1: `clockspeed/surface/web/app.js` 1/2, `tests/surface/` `test-panel_diagnostics` 1/2; U-107.2 in W1: `clockspeed/surface/server.py` 3/3, `clockspeed/surface/web/app.js` 2/2, `tests/surface/` `test-panel_diagnostics` 2/2, `tests/surface/test_server.py` 3/3.
+Write-list:
+- U-107.1 (W1-G1-S1 in the plan's wave list, held by P4F-1: built in U-107.3's slice, 120 min): `clockspeed/surface/web/` `panel_diagnostics`, `tests/surface/` `test-panel_diagnostics`, `clockspeed/surface/web/app.js`
+- U-107.2 (W1-G2-S1 in the plan's wave list, held by P4F-1: built in U-107.3's slice, 115 min): `clockspeed/surface/web/index.html`, `clockspeed/surface/server.py`, `tests/surface/test_server.py`, `clockspeed/surface/web/app.js`, `tests/surface/test_web_assets.py`, `tests/surface/` `test-panel_diagnostics`
+- U-107.3 (W2-G1-S1, 95 min): `tools/dashboard_probe.py`, `tests/test_dashboard_probe.py`
+- repair W2-G1-R1 (CS-1439's one W2 repair round): `clockspeed/surface/web/app.css`, `clockspeed/surface/web/` `panel_diagnostics`, `tests/surface/` `test-panel_diagnostics`
+Slice 0 of the frame row (D68, D94; the spec's ROADMAP line): filed in the same commit as the frame row, CS-1434 (plan key U-053), whose first part depends on U-107.3. Landing rule: clause 12 below.
+Departure, recorded in the leaf as the spec requires (the plan's Data corrections, verbatim):
+DEPARTURE from D68 item 1 and from R-structure-1 acceptance 2, recorded here and in the leaf because NO ruling carries it (UNVERIFIED as ruled; it needs the adjudicator's confirmation before dispatch). Decision: part 1 (0A) also edits `app.js` additively and the panel reads `data.probes` and `data.world`, not `data.health`. Alternatives: (a) 0A writes only the two new files and the panel reads `data.health` and `data.world` - it cannot show the same Endpoints rows, because `bodyData` drops the HTTP code, status word, `blocked_by` and `detail` (first trap); (b) the panel fetches for itself - refused by `test_no_panel_module_issues_its_own_fetch`. Why: clause (b) of the recommendation ("the same Endpoints rows") is only reachable through a new seam key. Consequence: U-107.1 writes a hub file, so it is a web-lane slice and is not built beside another `app.js` writer.
+Per 161 D5 and `docs/item_notes.md`: the ROADMAP line is removed and the `docs/item_notes/phase6.md` section deleted,
+its acceptance and filing notes carried here.
+
 ### 2026-12-03 - CS-1439 and CS-1453 - FILING RECORD, W2 group 1. NOT A COMPLETION RECORD. NOTHING CLOSED. The repair slice W2-G1-R1's write-list widened to the stylesheet, and the seam-wide focus loss on repaint filed as a new product item
 Verification: `docs/item_notes/phase6.md` (the CS-1439 `Write-list:` field, its repair line; the CS-1453 section and
 its `### Acceptance`), `docs/item_notes/wave-plan.md` (row W2-G1-R1; the `### Hub files` H004 row and its new H123 and H124 rows),

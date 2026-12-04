@@ -294,7 +294,6 @@ CS-1262 - a privacy-filtered local diagnostics bundle with a preview before writ
 CS-1434 - the page opens on the answer: four views (Play, Plan, Map, System), Play the default, one visible at a time, view state in the URL fragment, no document scroll at the default size - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1435 - the companion window, taskbar button and Alt-Tab entry show the stock runtime icon, and the tray has one picture for every display scale - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1438 - this checkout's installed Electron runtime is older than the pin, and no runbook says how the pin moves - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
-CS-1439 - the Endpoints and World sections are static markup above the panel host, so page order is not one roster - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1440 - every file the product writes resolves beside the code, so no install can keep the player's data apart from it - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1453 - a repaint drops focus inside every panel: a focused scroller ends on BODY after Refresh - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 
