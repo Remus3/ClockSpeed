@@ -75,6 +75,37 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-04 - CS-1243 - LANDED NOT CLOSED. NOT A COMPLETION RECORD. NOTHING CLOSED. The merger landing of part CS-1243.4, W2 group 3 slices W2-G3-S2 and W2-G3-S3: ADR 0028 accepted on a distinct adjudicator's ruling, and the BOOTSTRAP D1 degraded form
+Verification: `docs/adr/0028-the-degraded-d1-siting-form.md`, `docs/adr/README.md` (row 0028), `BOOTSTRAP.md` (section
+5.3, the D1 paragraph; section 8.3 step 4), `BACKLOG.md`, `docs/item_notes/phase5.md` (the CS-1243 section, its
+Acceptance), `tools/provenance.tsv` (the row stamped with this landing), `tests/test_provenance_manifest.py`,
+`tests/test_doc_sweep_tree.py::test_the_real_tracked_tree_sweeps_clean`, `tests/test_ledger_entry_shape.py`. This
+record closes nothing, so no test names the item closed.
+SCOPE. The merger landing of part CS-1243.4, the spec-amendment slice that opens the item, session 166. Slices
+W2-G3-S2 (the ADR) and W2-G3-S3 (the D3 doc slice) land on main in ONE commit holding every landing edit a distinct
+adjudicator's ruling ordered: ACCEPT WITH CHANGES, fourteen exact text pairs (A1 to A10 in the ADR, B1 in BOOTSTRAP
+section 5.3, R1 in the ADR index, K1 in BACKLOG, F1 in the leaf), applied verbatim, each old text found exactly once.
+The ruling's persistent copy: `<sidecars>/CS/Scratch/s166/adr0028-adjudication.txt`.
+LANDED, NOT CLOSED. W2-G3-S2 and W2-G3-S3 landed. ADR 0028 accepted on this ruling; its index row flips from reserved
+to accepted, and every plan ruling id the ADR cited is replaced by its reason inlined. The BACKLOG row for a headless
+top-down map is removed: its trigger, node-siting advice being built, fired, and ADR 0028 decision 7 is its recorded
+no-go. The ADR's provenance row is stamped under the item. The leaf's Acceptance clause for the synthetic fixture is
+replaced by the ruled leaf text.
+SPEC CHANGE, recorded under CLAUDE.md section 8 and the closing paragraph of BOOTSTRAP section 13: the save carries no
+field naming a chosen hub, and the degraded form measures from the HUB building, so section 5.3 gains one pointer.
+BOOTSTRAP 5.3 gains a pointer sentence: the degraded D1 form anchors on the one HUB building until a save field names a chosen hub (ADR 0028)
+The full-form sentence of section 5.3 is unchanged; section 8.3 step 4 names the degraded form.
+ORDER DEPARTURE. The wave-plan row W2-G3-S3 says it lands ahead of W2-G3-S2. By the ruling both land in one commit
+instead, because a separate S3-first commit would cite ADR 0028 while its index row still read reserved.
+WHY THIS IS NOT THE WAVE-END RECORD. The ruling places the BOOTSTRAP 5.3 line in the W2 wave-end record. W2 has not
+ended: its group 3 rows W2-G2-R1 and W2-G3-S1 are not part of this landing. The line is recorded here so the spec
+change is never unrecorded, and the W2 wave-end record names this landing by this record.
+STILL OPEN. The item stays OPEN: its ROADMAP line and its leaf section stay, and parts .1, .2, .3 and .9 remain.
+OWED: the HUB class-to-display-name confirmation by part .1 (ADR 0028 decision 3; a failure stops the build and
+returns it to an adjudicator); the completion record of part .9 cites ADR 0028, and the bearing word waits on the
+measured position-change sign; the leaf file sits near its budget after F1 (`tools/doc_budget.py`), so the next
+writer to it relocates first.
+
 ### 2026-12-04 - CS-454 - FILING RECORD, W2 group 2. NOT A COMPLETION RECORD. NOTHING CLOSED. Repair slice W2-G2-R1 widened to the redactor for the unremembered spaced-name tail
 Verification: `docs/item_notes/wave-plan.md` (row W2-G2-R1; the `### Hub files` rows H031 and H038; the H031 and H038
 chain cells of rows W1-G2-S2, W3-G2-S2, W16-L01, W57-G3-S1, W59-G1-S2, W61-G1-S2, W62-G1-S1, W62-G2-S1, W62-G3-S2 and

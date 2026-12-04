@@ -329,9 +329,6 @@ Ideas only, from an untracked external survey; nothing lifted. The product direc
   `clockspeed/data/locate.py` or save discovery.
 - Release tags carry our version and the pinned game build read from the pin, and release
   notes ship inside the artifact - TRIGGER: a release is actually being cut.
-- EVALUATE a headless top-down map of buildings, nodes and claims rendered server-side - spike
-  on the synthetic map fixture under a second with approved dependencies only, go or no-go in
-  an ADR - TRIGGER: node-siting advice is being built (CS-1243).
 - EVALUATE a save-to-save diff attributing each audit-metric change to the built objects that
   changed - TRIGGER: CS-1235's flow audit has landed and a consumer asks what changed.
 - EVALUATE measured-versus-nominal throughput: probe which per-machine state fields the save

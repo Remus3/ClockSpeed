@@ -294,7 +294,7 @@ From the inspiration ingest of 2026-10-04 - an untracked external survey whose i
 
 ### Acceptance
 
-a synthetic map fixture with three nodes and one gated region excludes the gated node until the unlock flag is set; distances are exact rationals or integers; claims rank by reachability band, then yield
+a synthetic fixture world with unreferenced nodes of two node classes, one class gated by an unlock flag, one extractor-referenced node, one deposit and exactly one HUB-class placement: the gated class is excluded until its unlock flag is set; the referenced node and the deposit are never candidates and the deposit is counted; distance from the HUB is exact (distance_sq an exact Fraction from the save centimetre positions, whole metres by integer square root, no float, math.sqrt or round, asserted by an AST arm); candidates rank by distance band (three policy edges named in clockspeed/audit/siting.py and listed in tier 3), then exact distance_sq, ties by node order; the model publishes region_gating_available False, discovered_filter_available False and the population token every-unreferenced-node; zero or two HUB placements yield no card and an input-missing trace step; no text names a node resource or purity without a label source; tier 2 says node contents are not in the save and the list may include nodes the player has not found; two runs over one fixture are byte-identical.
 
 ## CS-1248
 

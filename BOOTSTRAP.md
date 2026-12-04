@@ -548,7 +548,9 @@ gitignored. Include a schema version field from the first write.
 Which raw resource nodes to take next and in what order, given purity, distance to the
 player's chosen hub, current extractor tier, current logistics unlocks, and what the
 current or selected target milestone actually demands. Output is an ordered list with a
-reason per entry.
+reason per entry. Until a save field names the player's chosen hub, the degraded form of
+section 8.3 step 4 measures from the one HUB building instead and ranks by distance band
+(ADR 0028).
 
 **D2 - Process onsite versus transport, and by what method.**
 For a given node or cluster, decide whether to refine at the source or ship raw, then
@@ -751,9 +753,10 @@ step 2 is still required for the semantics half. See `docs/adr/0002` and `docs/a
    is used, and the result is stated explicitly in the ledger.**
 3. Do not lift a community-compiled node dataset. It carries provenance risk that a later
    public flip makes worse, and the two paths above are both cleaner.
-4. If both paths stall, D1 ships degraded - siting advice restricted to nodes the player
-   has already discovered - and the full version is filed as a gated item. **Say so
-   loudly rather than shipping quiet partial coverage.**
+4. If both paths stall, D1 ships degraded - siting advice over every node no extractor
+   references in the save, contents stated unknown, the card saying the list may include
+   nodes the player has not found (ADR 0028) - and the full version stays filed as the
+   gated item CS-G01. **Say so loudly rather than shipping quiet partial coverage.**
 
 ---
 
