@@ -67,6 +67,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final
 
+# `tools` carries no __init__.py, so the sibling resolver is imported under its
+# BARE name (CS-910), the way tools/census_axis.py does it.
+_TOOLS_DIR: Final = Path(__file__).resolve().parent
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+
+from toolpath import resolve_tool  # noqa: E402
+
 #: Subject prefixes of the two commits the scrub edited forward (the scaffold
 #: commit and the interpreter-resolution fix). Subjects, never a world name.
 DEFAULT_MARKERS: Final[tuple[str, ...]] = ("Phase 0: scaffold", "Fix interpreter resolution")
@@ -143,9 +151,12 @@ def _git(repo: Path, args: list[str]) -> str:
             exits non-zero. Neither the path nor git's stderr is carried.
     """
     verb = args[0]
+    git = resolve_tool("git")
+    if git is None:
+        raise ScrubRefsError("git could not run (not on PATH)")
     try:
         completed = subprocess.run(
-            ["git", "-C", str(repo), *args],
+            [git, "-C", str(repo), *args],
             env=_git_env(),
             capture_output=True,
             timeout=GIT_TIMEOUT,
