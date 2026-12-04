@@ -621,6 +621,7 @@ tests/test_repr_rendering.py	authored	CS-852	first-add:CS-852
 tests/test_save_name_not_a_token.py	authored	CS-1097	first-add:CS-1097
 tests/test_scaffold.py	authored	CS-1165	first-add:root
 tests/test_scratch_sweep.py	authored	CS-1344	stamped
+tests/test_scrub_era_refs.py	authored	CS-936	stamped
 tests/test_secret_sweep.py	authored	CS-939	first-add:CS-939
 tests/test_session_start_wiring.py	authored	CS-952	first-add:CS-952
 tests/test_sha_citation_gate.py	authored	CS-1222	stamped
@@ -674,6 +675,7 @@ tools/provenance.tsv	authored	CS-1165	stamped
 tools/provenance_stamp.py	authored	CS-1165	first-add:CS-1165
 tools/repin_kit.py	authored	CS-1368	stamped
 tools/scratch_sweep.py	authored	CS-1344	stamped
+tools/scrub_era_refs.py	authored	CS-936	stamped
 tools/sha_citation_binaries.json	authored	CS-1292	stamped
 tools/sha_citation_gate.py	authored	CS-1222	stamped
 tools/sha_citation_historical.json	authored	CS-700	stamped

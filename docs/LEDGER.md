@@ -75,6 +75,50 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-03 - CS-936 - NOT A COMPLETION RECORD. CS-936 NOT CLOSED. The merger partial record of W2 group 1: part 1, the pushable-ref guard, landed; the detector hardening keeps the item open
+Verification: `tools/scrub_era_refs.py` plus
+`tests/test_scrub_era_refs.py::test_a_marker_commit_on_a_pushable_branch_reads_red`,
+`tests/test_scrub_era_refs.py::test_a_marker_commit_reachable_only_from_a_non_pushable_ref_reads_green`,
+`tests/test_scrub_era_refs.py::test_the_default_pushable_prefixes_are_heads_and_tags_only`,
+`tests/test_scrub_era_refs.py::test_a_remote_tracking_ref_is_not_pushable`,
+`tests/test_scrub_era_refs.py::test_retention_does_not_exempt_any_other_pushable_ref`,
+`tests/test_scrub_era_refs.py::test_retention_matches_the_exact_ref_and_no_sibling`,
+`tests/test_scrub_era_refs.py::test_the_cli_exits_one_on_red_and_prints_counts_only`; `tools/provenance.tsv` (the
+two rows stamped with this landing); `tests/test_provenance_manifest.py`. This record closes nothing, so no test names
+the item closed.
+SCOPE. The merger partial record (part 2 of the item in the W2 plan) of W2 group 1, session 166. Part 1, slice
+W2-G1-S2 by builder B, is landed on main by cherry-pick, its two commits reusing their reviewed messages: the guard
+`tools/scrub_era_refs.py` and its arms `tests/test_scrub_era_refs.py`. It meets the ref-guard half of the acceptance:
+a pushable ref that reaches a scrub-era commit reads red, and the deliberately retained branch is counted as retained
+and exempts only itself, by its exact ref name.
+PUSHABLE, AS DEFINED AND PINNED. A pushable ref is one under refs/heads or refs/tags, what `git push --all` and
+`git push --tags` send. Refs under refs/archive and refs/remotes are NOT pushable, and a mirror push is out of scope.
+The repository config holds no push refspec, no mirror and no push.default today (the adjudicator's probe), so the
+definition is complete for this tree as it stands.
+REAL TREE. The guard run from the main checkout on the .venv interpreter at this landing reads GREEN, exit 0:
+scrub-era commits 2, pushable hits 0, retained hits 1, non-pushable hits 0. Counts only, no ref name and no commit id,
+by the guard's own output contract.
+GRADE. Adversary round 1 REFUTED part 1 on a prefix mutant: a retention match by prefix let a sibling ref under the
+retained name pass green. It was repaired in the second landed commit (subject "pin the retained exemption to its
+exact ref"), whose arm test_retention_matches_the_exact_ref_and_no_sibling kills that mutant in its suffix and child
+cases; the re-grade STANDS. The distinct W2 group 1 adjudicator re-ran the arms on the frozen tip and replayed the
+mutant, killed, before ruling that part 1 lands as is, first, in its own landing commit set.
+LANDING CHECKS, this landing, main checkout, .venv interpreter: `tests/test_scrub_era_refs.py` 28 passed and
+`tests/test_provenance_manifest.py` 68 passed, exit 0; `tests/test_ledger_entry_shape.py` and
+`tests/test_dated_headings.py` passed; `tools/drift_guard.py` exit 0; `tools/provenance_stamp.py` check exit 0, PASS.
+PROVENANCE PROOF (the stamp-proof clause of the landing-stamps unit), SHOWN by this group's stamps: git log over the
+base to builder B's tip, limited to `tools/provenance.tsv`, prints nothing (the builder wrote no manifest row); this
+landing's record commit adds one row per new file, two rows, each class authored for item CS-936; the stamp check
+exits 0. Builder A's serial set is not landed; its new files are stamped at its own landing, and the wave-end record
+carries the clause whole.
+RESIDUALS. A future configured push refspec, or a mirror push, naming refs/archive is outside the guard. No part
+acceptance is filed for part 1 (the W2 plan's Q4): the guard half of the parent acceptance was graded instead. This
+record has no annex row (the W2 plan's Q5). No ROADMAP.md line and no leaf section is edited.
+STILL OPEN. Part 3, the world-name detector hardening in the frozen `tools/precommit_gate.py`, waits on a frozen-file
+grant (the 2026-11-19 pre-screen DENY record of this item) and keeps the item OPEN.
+RULING. The W2 group 1 adjudication, w2g1-adjudication.txt in the session 166 scratchpad, its Q1 and its landing plan
+phase 1.
+
 ### 2026-12-03 - CS-1412 and CS-1048 - FILING RECORD, W2-F01, the wave 2 filing slice. NOT A COMPLETION RECORD. NOTHING CLOSED. The D3 doc slice row, the clause 3 serial-set exemption, and the CS-1048 extension carried STAGED for want of leaf room
 Verification: `docs/item_notes/wave-plan.md` (rows W2-G3-S3 and W2-G3-S2, the `### Hub files` D3 row),
 `docs/item_notes/wave-plan-write-lists.md` (row W2-G3-S3), `docs/item_notes/phase7.md` (CS-1412 `### Acceptance`,
