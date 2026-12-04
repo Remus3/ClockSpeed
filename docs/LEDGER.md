@@ -75,6 +75,64 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-03 - CS-1412 and CS-1048 - FILING RECORD, W2-F01, the wave 2 filing slice. NOT A COMPLETION RECORD. NOTHING CLOSED. The D3 doc slice row, the clause 3 serial-set exemption, and the CS-1048 extension carried STAGED for want of leaf room
+Verification: `docs/item_notes/wave-plan.md` (rows W2-G3-S3 and W2-G3-S2, the `### Hub files` D3 row),
+`docs/item_notes/wave-plan-write-lists.md` (row W2-G3-S3), `docs/item_notes/phase7.md` (CS-1412 `### Acceptance`,
+clause 3, its second Exempt sentence), this record; `tests/test_ledger_entry_shape.py`. This record closes nothing,
+so no test names one.
+SCOPE. The hand-off's W2 ENTRY step E3, session 166: the CS-1048 extension, the D3 doc slice row that clause 5 of
+the annex item owes before W2 starts, and the c3 serial-set record. The batch is graded on its UNCOMMITTED diff,
+frozen with `tools/freeze_witness.py`, before its one commit (`docs/OPERATIONS.md` section 10.8, Filing records).
+D3 DOC SLICE ROW. Row W2-G3-S3 (item CS-1243.4, group 3) names `BOOTSTRAP.md` alone in its Write-list cell, so it is
+a DOC SLICE row. It sits directly above W2-G3-S2, the build that relies on the amendment, so it lands ahead of that
+build in the group's landing order (clause 5, D3; `docs/OPERATIONS.md` section 10.9 item 3). It lands the wording the
+W2-G3-S2 builder returns as proposed text, once a distinct adjudicator rules it on a frozen candidate (10.9 item 4).
+Chain: the row carries `D3 1/1`, and W2-G3-S2, whose Hub text owed cell names `BOOTSTRAP.md`, carries the same entry;
+the D3 key row's writers cell is re-counted from the Write-list cells, which now name the document in this row. The
+untracked CHECK of the annex item (its session 164 copy) expects no writer on any D row and does not
+grade D entries yet, so its c1 fixed-row term and
+its c5 line need that script taught before they can read this row; its c5 count of owed documents with no doc slice
+row falls by one, BOOTSTRAP.md. The other owed documents in the table are `docs/OPERATIONS.md` and
+`docs/hud_doctrine.md`, owed by rows of other waves; each is its own wave's filing. This row serves W2-G3-S2 only:
+rows of later waves that owe `BOOTSTRAP.md` text take their own D3 entries from their own waves' filings.
+C3 SERIAL-SET EXEMPTION, A DECISION. Clause 3 gains a second Exempt sentence: the rows of one serial set (CS-1409
+clause 9) count as one slice, as CS-1439 parts 1 to 3 do under ruling P4F-1, and a path the set shares with a row
+outside it still counts. WHY: the CS-1409 clause 9 ruling of 2026-11-30 made rows whose Entry conditions cell opens
+"serial set" one set, built by one builder in the named order and landed together, and counts each set as one slice;
+clause 3's pairwise test read the same three rows as three writers, so the CHECK's c3 line printed shared paths 2
+(`clockspeed/surface/web/app.js` and the test-panel_diagnostics stem, each held by W2-G1-S3 and W2-G1-S4). One writer
+per group per file still holds at builder level: builder A holds the set, builder B holds W2-G1-S2, and their paths do
+not meet. ALTERNATIVES REJECTED: split the CS-1439 write-lists - part 2's arms live in the module part 1 creates, and
+both parts edit app.js, so neither part builds or grades alone; move a part to another group - W2-G2-S1 (CS-1204)
+also writes app.js, and the move splits the P4F-1 landing (the clause 9 record's own rejection); carry c3 FAIL - it
+keeps a graded clause red on rows a ruling already serialised. WORDING: drafted by this filing; a distinct agent rules
+it with the grade of this diff. RESIDUAL: the CHECK reads no serial set yet, so c3 prints shared paths 2 until it is
+taught to; the CS-1409 re-grade of all 17 clauses waits on that.
+THE CS-1048 EXTENSION, STAGED, NOT FILED (a distinct adjudicator, session 166, ruling A). BUDGETS (clause 6), printed
+by the filing script before this batch: docs/item_notes/phase5.md 129587 + 5479 = 135066 / 131072. CS-1048 appended
+clauses 1 to 17, 5479 bytes, W3, by W2, does not fit; it stays STAGED, unfiled (161 D2), and every later phase 5 row
+stays staged behind it. A section 4 relocate pass on docs/item_notes/phase5.md is OWED before W3-G3-S2 dispatches;
+W3-G3-S2's entry condition "extension filed by W2" is NOT MET.
+Re-measured this session: the 17 clause lines alone read 5425 bytes, 129587 + 5425 = 135012 / 131072, so the stop
+holds on either figure; 5479 is the 2026-11-25 phase 5 staging record's figure.
+ALTERNATIVES REJECTED by the ruling: relocate the leaf's "Wave 2 - the pre-dispatch spec check" block to
+`docs/history_notes.md` now - that file holds no live instructions for open work, and the block is live guidance for
+the open phase 5 items it names; file over the budget - it overturns 161 D2 and the staging record's "once the leaf
+has room"; split the leaf inside this filing - which leaf an item lands in is its own decision, kept out of a filing
+diff; trim the clauses - they file word for word. OWED NEXT: the relocate pass in its own commit: a split of
+docs/item_notes/phase5.md by id block, as the phase 4 follow-up leaves were split, the `docs/item_notes.md` leaf table
+updated, sections moved byte for byte with sizes printed before and after, the cut point ruled by a distinct
+adjudicator; the extension is filed after it, before W3-G3-S2 (and so before W4-G3-S1, which waits on it too).
+Ruling record: w2e-adj-cs1048-room.txt in the sidecar Scratch folder s166.
+ALSO FILED, on the grade: the W2-F01 row's Landing files cell names every file this filing writes, and W2-G3-S2's
+Entry conditions cell carries the reserved ADR number 0028 (`docs/OPERATIONS.md` section 10.9 item 7).
+GRADE: a distinct adjudicator graded this uncommitted diff, frozen with `tools/freeze_witness.py`, in session 166:
+LAND AFTER 6 CHANGES, all applied above before the one commit, the witness re-taken. The c3 wording is approved as
+filed. The CHECK's c1 and c3 lines are a script limitation, not a filing fault: CS-1412 clauses 1 and 3 stay NOT
+MET by CHECK until the script reads D rows and serial sets. The split of docs/item_notes/phase5.md precedes
+W3-G3-S2 and is no W2 slice; the CS-1048 extension is carried, unfiled, to the next hand-off. Ruling record:
+w2-f01-adjudication.txt in the sidecar Scratch folder s166.
+
 ### 2026-12-03 - CS-1413 - CLOSED: the WAVE STATE stanza and its rule line in the hand-off - clauses 1 to 9 MET, clause 6 both arms by one read-only agent at session 166 start
 Verification: `CS-NEXT-SESSION.txt` (the eight-line stanza under its next-action heading and the one "- WAVE STATE:"
 line in BRIEF RULES AND TRAPS), the frozen checker stanza_check.py in the sidecar Scratch folder s163/cs1413 (its

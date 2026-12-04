@@ -72,8 +72,9 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W2 | 2 | W2-G2-S1 | CS-1204 | product | none | none | none | - | v0.2.0 | - | H003 3/31; H009 1/21; H032 2/9; H033 1/9; H045 1/8; H062 1/7 | - |
 | W2 | 2 | W2-G2-S2 | CS-454.2 | product | none | `ROADMAP.md`, `docs/LEDGER.md`, `docs/item_notes/phase4.md` | none | - | - | - | H049 1/8 | - |
 | W2 | 3 | W2-G3-S1 | CS-909 | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md` | none | - | - | - | H020 3/13 | - |
-| W2 | 3 | W2-G3-S2 | CS-1243.4 | product | `docs/adr/` `NNNN-the-degraded-d1-siting-form` | `BACKLOG.md`, `docs/adr/README.md`, `docs/item_notes/phase5.md`, `tools/provenance.tsv` | `BOOTSTRAP.md` | - | - | - | - | - |
-| W2 | filing | W2-F01 | CS-1048 extension unfiled | product | none | `docs/item_notes/phase5.md`, `docs/LEDGER.md` | none | - | - | - | - | - |
+| W2 | 3 | W2-G3-S3 | CS-1243.4 | product | none | none | none | - | - | text proposed by W2-G3-S2 and ruled first; lands ahead of W2-G3-S2 | D3 1/1 | - |
+| W2 | 3 | W2-G3-S2 | CS-1243.4 | product | `docs/adr/` `NNNN-the-degraded-d1-siting-form` | `BACKLOG.md`, `docs/adr/README.md`, `docs/item_notes/phase5.md`, `tools/provenance.tsv` | `BOOTSTRAP.md` | - | - | ADR 0028 reserved | D3 1/1 | - |
+| W2 | filing | W2-F01 | CS-1048 extension unfiled | product | none | `docs/item_notes/phase5.md`, `docs/item_notes/phase7.md`, `docs/item_notes/wave-plan.md`, `docs/item_notes/wave-plan-write-lists.md`, `docs/LEDGER.md` | none | - | - | - | - | - |
 | W3 | 1 | W3-G1-S1 | CS-619.1 | process | `shell/lib/` `persist`; `shell/test/` `persist.test` | `tools/provenance.tsv` | none | - | - | - | H002 1/37; H005 1/26 | - |
 | W3 | 1 | W3-G1-S2 | CS-1438 | product | none | `ROADMAP.md`, `THIRD_PARTY.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/item_notes/phase6.md` | `docs/OPERATIONS.md` | - | v0.2.0 | - | - | - |
 | W3 | 2 | W3-G2-S1 | CS-1437 part 1 | product | `tests/surface/` `test-admission` | none | none | - | - | - | H007 5/25; H012 4/19; H045 2/8 | - |
@@ -713,4 +714,4 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | H122 | `tests/` `test-runtime_pins` | file | 4 |
 | D1 | `docs/OPERATIONS.md` | document | 0 |
 | D2 | `docs/hud_doctrine.md` | document | 0 |
-| D3 | `BOOTSTRAP.md` | document | 0 |
+| D3 | `BOOTSTRAP.md` | document | 1 |

@@ -53,6 +53,7 @@ row order; every other column stays in the wave table.
 | W2-G2-S1 | `clockspeed/surface/api/health.py`, `clockspeed/surface/providers.py`, `clockspeed/surface/api/contract.py`, `tests/surface/test_health.py`, `clockspeed/surface/web/app.js`, `clockspeed/surface/api/routes.py` |
 | W2-G2-S2 | `tests/test_redaction_scope.py`, `tests/save/reach_guard.py` |
 | W2-G3-S1 | `tests/ops/test_lane_scope.py` |
+| W2-G3-S3 | `BOOTSTRAP.md` |
 | W2-G3-S2 | none |
 | W2-F01 | none |
 | W3-G1-S1 | `shell/main.js`, `tests/shell/test_shell_assets.py` |
