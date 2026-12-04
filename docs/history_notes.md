@@ -9587,6 +9587,17 @@ grant reaches it and no tracked test can pin it. Also unmeasured: whether a work
 lane session gates against its own tree.
 
 
+## Session 163 - archived 2026-12-04 from `WAKEUP_NOTES.md`, verbatim
+
+## Session 163 - 2026-11-25 - wave 1 group 1: CS-1410 and CS-1261 closed, CS-454.1, CS-1411 and CS-1414 landed, CS-1413's stanza written by the /done, the serial track halted at CS-1415
+
+- Shipped: CS-1410 (the README disclaimer names the studio and the publisher and ends with one trademark sentence) and CS-1261 (local API hardening: loopback by construction, no query-string or header token, a closed set of logged refusal causes, a per-mint random cert subject) closed. Landed and not closed: CS-454.1 (a part of CS-454: the four remaining account-directory redaction defects), CS-1411 (OPERATIONS 10.8, the wave runbook), CS-1414 (the landing stamps paragraph and one New files spelling in the annex) and CS-1413 (the WAVE STATE stanza and its rule line, written into the hand-off by this /done). CS-1441 filed in BACKLOG. Detail in docs/LEDGER.md.
+- In flight: nothing dirty. CS-1415 stopped at its clause 7 CHECK with nothing written: three fill rows precede ready product rows in the filed annex, so session 164 first re-places those rows by a ruled unit-step and then resumes CS-1415. CS-1417, CS-1419 part 2 with U-157 and CS-1418 wait behind it on the serial track. CS-1413's binding dry-resume read (S4) and its close adjudication open session 164. CS-1366's read is on or after 2026-11-26 15:29 local; CS-1334 still waits on host RAM (22.0 GB free at this /done) and CS-1418. The queue stop file this session placed was removed at this /done.
+- Decisions: ADR 0027 (CS-1261), accepted. Seven adjudicator rulings, S163-R1 to R7, and CS-1413's gap rulings G1 to G19, each fenced in the hand-off's decision block.
+- Surprises: the first push was blocked by the SHA citation gate reading a joined RFC 2253 literal in a test file as a SHA; splitting the literal fixed it. CS-454.1's code change moved four pinned locate.py lines and reddened the line-pin citation arms until a pin repair landed. Session 162's CS-1412 adversary processes were still running, one a runaway, and were killed by ruling. The worktree reap deleted CS-1415's builder branch, merged by ancestry, and this /done restored it at the same tip. A targeted test of verify_env failed with the .venv interpreter not first on PATH and passed alone with it first. No spike contradicted BOOTSTRAP.md.
+- Failed paths: CS-1415's clause 7 against the filed annex as packed; landing a code change without re-running the line-pin citation tests; a hex-shaped literal joined to letters in a tracked test file.
+- Next action: read the remote ref against this HEAD by full SHA, CI for that SHA and this ritual's timing record; then CS-1413's S4 read beside the read-only planner of the CS-1415 fill-row re-placement.
+
 ## Session 162 - archived 2026-11-30 from `WAKEUP_NOTES.md`, verbatim
 
 ## Session 162 - 2026-11-25 - wave 1 group 1 merger track: U-138.5 and U-138.6 filed under CS-1409, CS-1412's chain column landed and left open by ruling, the serial track halted for /done

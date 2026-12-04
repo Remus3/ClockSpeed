@@ -66,6 +66,7 @@ row order; every other column stays in the wave table.
 | W3-G3-S2 | none |
 | W3-F01 | none |
 | W3-F02 | none |
+| W3-F03 | none |
 | W3-L01 | `shell/lib/state.js`, `shell/test/state.test.js`, `tests/ops/test_lane_scope.py` |
 | W4-G1-S1 | `clockspeed/surface/api/contract.py`, `tests/surface/test_contract.py`, `clockspeed/surface/server.py`, `tests/surface/` `test-admission` |
 | W4-G1-S2 | `clockspeed/surface/web/index.html`, `clockspeed/surface/web/app.js`, `clockspeed/surface/web/app.css`, `tests/surface/test_web_assets.py`, `tests/surface/test_panel_seam.py`, `tests/surface/panel_harness.py`, `tests/surface/test_panel_global_scope.py` |

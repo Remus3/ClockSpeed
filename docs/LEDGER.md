@@ -75,6 +75,147 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-04 - CS-1452 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 166 /done: its steps 0 to 6, the hand-off rewritten under 25000 bytes with the W2 carry, the second PLAN BURN-DOWN line, and QUEUE_STOP recycled
+Verification: `CS-NEXT-SESSION.txt` (SESSION: 167), this record; `tests/test_done_ritual_arms.py`,
+`tests/test_ledger_entry_shape.py`, `tests/test_tier1_budget.py` and `tests/test_dated_headings.py`. This record
+closes nothing, so no test names one. The burn-down item stays LANDED NOT CLOSED: this hand-off carries its second
+consecutive line, so its clause 2 is gradable by a distinct grader at session 167.
+THE RITUAL'S STEPS 0 TO 6: start 2026-12-04 07:14:09 local. Step 0: the CS-700 window CLOSED (two SHAs on the parents
+line; HEAD's own diff lists only the hand-off); the 12-hour hold reads PUSH (the newest pushed ritual key in this
+ritual's timing record, session_165, ended 2026-11-30 01:49:14, a later local date); git status clean; 4 local commits
+ahead of origin/main; this session's outbox note (12-04 05:08, kit v35 NOT ADOPTED) and the between-session one (11-30
+05:01, kit v34 ADOPTED) are both in the delivery record, verified; `python tools/inbox_watch.py` reports no unread
+items. Closed this session, each by its own record: the WAVE STATE stanza item and the diagnostics panel item; the
+highest tier touched is 2 (the dashboard panel module, the BOOTSTRAP amendment and the lint configuration). Step 1,
+from the repo root on the .venv interpreter with CLOCKSPEED_PYTHON set: `python -m mypy` exit 0, no issues in 495
+source files; `python -m ruff check .` exit 0; `python -m ruff format --check .` exit 0, 478 files already formatted;
+pytest over tests/surface whole, tests/shell/test_shell_assets.py, tests/test_scrub_era_refs.py and the 22
+done-ritual, citation, doc, ledger, guard, item-notes, lane-scope, fleet-kit, build-pin and provenance files with -q
+-n 4, exit 0, 4760 passed, 1 skipped (tests/test_scratch_sweep.py: Windows has a Recycle Bin). No whole suite in step
+1: the one gated whole suite is this ritual's push.
+Step 2: this record and the CS-454 decision and filing record directly below it. The session's closes, landings and
+filings already carry their own records, verified and not duplicated: the CS-1413 and CS-1439 closes, the CS-1439
+and CS-1453 filing, the CS-936 partial record, the W2-F01 filing, the W2-G2-R1 filing and the CS-1243.4 landing. The
+kit v34 adoption, made between sessions by a headless run, has no record in this file: its adoption commit body is
+its record, and CI's E501 red on it was repaired this session in pyproject.toml alone. Step 3: ROADMAP.md moves
+nothing (each close removed its own line) and gains no row; the wave table and the write-list annex gain the filing
+row W3-F03 (the record below), so this ritual stopped after step 6 for its verdict pass (CS-1451):
+`<sidecars>/CS/Scratch/s166/done166-verdict.txt`, VERDICT: PASS-WITH-FIXES, its three fixes applied verbatim to the
+record below with the verdict named there, its residual (the CS-454 Start from paragraph in
+docs/item_notes/phase4.md) carried by the hand-off to the W3-F03 filer, and the ritual resumed at step 7. CS-909 is
+not moved to docs/GATED.md: its close-check waits on one operator act batched in the hand-off's ask, inside its
+wave. BACKLOG.md unchanged. Step 4: the session 163 wake-up entry relocated verbatim to docs/history_notes.md; the
+session 166 entry added.
+Step 6: QUEUE_STOP, placed by the W2 entry, sent to the Recycle Bin (PowerShell, the Microsoft.VisualBasic
+FileSystem DeleteFile with SendToRecycleBin, the method stated first; no lane driver of this tree was running) and
+read back absent; QUEUE_DRAINED stays; no lane launched (no gap scope declared). The hand-off rewritten whole,
+24977 bytes after the verdict's carry line was added, tightened in place (session 159 D1): the older decision,
+residual, unverified and channel lines carried by pointer to the session 165 hand-off; the pinned stanza checker
+in the sidecar Scratch folder s163/cs1413 prints checks 19/19 ok; the two BRIEF RULES standing lines and the
+operator directive spliced byte for byte from the previous hand-off (a scripted compare reads both present).
+Wording repairs ordered for this hand-off: the kit version read from ops/fleet_kit/MANIFEST.json (34; the old
+hand-off said v33); sidecar files cited at their real subfolders (adj-gaps.txt in s163/cs1413); the next session's
+first dispatch stated; lane-0 named from reap's output (the fleet_lanes lane worktree, 32 top-level entries, kept,
+not prunable); the closed stanza item dropped from every LANDED NOT CLOSED mention. The PLAN BURN-DOWN line reads
+17 of 501 units, 2.1 per session so far, 228 sessions left at that rate (501 is the plan score's units_placed and
+equals the scheduled unit count; 17 counted this run by the step 6 heading rule: the two items closed this session
+hold plan U-keys, and the CS-936.1 and CS-1243.4 headings lack the rule's key form). ID DIFF of the hand-off,
+HEAD's against this one: 132 distinct ids before, 89 after; dropped 49, each a closed item or a line now carried
+by pointer to the session 165 hand-off (the older decisions, residuals and unverified lines, with the U-138, U-046
+and U-052 units); added CS-1048.1, CS-1243, CS-1243.9, CS-1453, CS-619.1 and CS-936.3. `fleet_done.py reap
+--apply` printed "reap applied: 1 removed, 3 kept, 4 listed (base main)": the W2-G1-R1 repair worktree removed
+(every commit on main by patch; its branch kept); the CS-936.1 and CS-1439 builder worktrees kept (owner process
+alive) and lane-0 kept; the cs-1358-rebased, CS-1243.4 builder, CS-454.2 candidate and CS-909 worktrees listed.
+`fleet_done.py archive --auto` printed "archive skipped" (24977 B on its re-run after the rewrite, under its
+threshold); the board render exit 0, a no-op (not opted in). Free RAM 21.7 GB.
+GATES on this commit's tree (step 5), from the repo root on the .venv interpreter, no whole suite:
+tools/drift_guard.py exit 0, 11 guards, 11 PASS, VERDICT CLEAN; tools/doc_budget.py exit 0, VERDICT PASS, 43 measured,
+0 over budget (docs/item_notes/phase5.md at 100 percent of its budget, its WARN level); tools/sha_citation_gate.py
+exit 0, PASS; tools/memory_sync.py exit 0 (the held frontmatter residual, 156 D8; no memory leaf changed); the 22 doc
+and ritual files of step 1 with -q -n 4, exit 0, 1806 passed, 1 skipped. AFTER THE VERDICT'S FIXES AND THE HAND-OFF
+REWRITE, re-run on the final bytes: tools/drift_guard.py exit 0, VERDICT CLEAN; tools/doc_budget.py exit 0, VERDICT
+PASS; the freeze witness re-taken over the tree and read back unmoved.
+The push of this batch is the ritual's one gated whole suite; its result is not recorded here (done.md step 8).
+
+### 2026-12-04 - CS-454 - DECISION AND FILING RECORD, W2 group 3. NOT A COMPLETION RECORD. NOTHING CLOSED. The repair W2-G2-R1 refuted and ruled HOLD-CARRY: part CS-454.2 returns to W3 whole, its candidate stays local and unlanded, and W3 gains the filing row W3-F03
+Verification: `docs/item_notes/wave-plan.md` (row W3-F03), `docs/item_notes/wave-plan-write-lists.md` (row W3-F03),
+`tests/ops/test_lane_scope.py`, `tests/data/test_item_notes_index.py`, `tests/test_ledger_entry_shape.py`. This record
+closes nothing, so no test names one.
+SCOPE. Session 166, written by its /done ritual, recording a ruling made in W2 group 3: the item's one W2 repair
+round, slice W2-G2-R1, was built on the W2-G2-S2 builder's branch tip and graded; the adversary's re-grade REFUTED it,
+and a distinct adjudicator, who authored, edited and specified no candidate and no prior ruling, ruled HOLD-CARRY. The
+ruling's persistent copy: `<sidecars>/CS/Scratch/s166/w2g2-r1-landing-adjudication.txt`, sha256
+90d4193db0c354a4741a979a9fa184112856613fec1325259ad3ff198058f710.
+THE RULING'S PROBES, run on scratch copies of both trees with a synthetic three-word name, a synthetic drive root and
+both name memories emptied (environment variables named, never rendered): the candidate leaks nowhere main does not (0
+new leaks over 13 inputs) and closes 4 of the 11 leaking inputs (the name before a slash or a backslash and a save
+file; a listed terminal name, with and without prose after it). Seven inputs still leak on both trees: a name split by
+a tab, U+00A0 or U+202F before a save file; an unlisted terminal name, with and without prose; and the tab and
+relative terminal forms, one probe row; and a listed name split by a tab before a save file, which the listing finds
+and the whole-name pass misses. The candidate adds one over-redaction: "<root>/<one-word name> is missing, see other
+dir/readme" renders "<root>/<account-dir>/readme", because its marked-end rule takes any later slash as the end of the
+name and its word class admits commas. Its docstring states an unlisted terminal spaced-name exemption wider than the
+leaf permits, false for the tab and no-break-space forms, and pinned by its wording alone.
+DECISION: HOLD-CARRY. The item's one clause ("redacted in every rendered message", `docs/item_notes/phase4.md`, the
+item's Acceptance) is NOT MET on seven inputs; the repair brief's land-part precondition (strictly less leakage, no
+new leak, no over-redaction) FAILS on the over-redaction probe; and `docs/OPERATIONS.md` section 10.8 allows one
+repair round per item per wave, a second refutation sending the item to a later wave. So the part goes to W3 whole,
+exactly as this item's W2 group 2 filing record pre-committed. ALTERNATIVES the ruling weighed: LAND-PART (main leaks
+more today and the candidate adds no leak) lost on the over-redaction, the false docstring and the pre-committed path;
+HOLD-R2 inside W2 is barred by section 10.8.
+THE CANDIDATE, KEPT LOCAL AND UNLANDED: the a7d5 agent branch (its name starts worktree-agent-a7d5, unique among local
+branches), its worktree under the agent worktree folder in .claude, two commits over the W2 base, the build and the R1
+repair (no unpublished SHA spelled here, session 161 D4). The worktree reap lists it and never removes it. Nothing of
+the part is on main, so the ritual push is not blocked by this item.
+THE WAVE-PLAN ROW CHANGE, a filing record under section 10.8, graded on the uncommitted diff before the first commit
+(CS-1451): the wave table gains the filing row W3-F03, "CS-454.2 W3 row unfiled", directly after row W3-F02, its entry
+condition "first at the W3 entry, before any W3 dispatch; its place in W3 ruled by a distinct adjudicator", its chain
+and track cells "-"; the write-list annex gains row W3-F03, "none", directly after row W3-F02. The rows W2-G2-S2 and
+W2-G2-R1 stay as filed, because they record what W2 ran; the W2 wave-end record, owed at the next session and not yet
+written, is to name the return under its repair_rounds key. No hub row, chain token or other row changes: a filing row
+writes no hub file.
+ANNEX CHECK. Run by this record's verdict pass (CS-1451) on the uncommitted diff with the untracked CHECK of the annex
+item (its session 164 copy), against the same CHECK on HEAD's two annex files: every clause reads as at base, the slice
+join moving from 555 to 556 with 0 orphans and c10 from 101759 to 102042 of 131072 bytes; c4, c7, c8, c10 and c11 ok;
+c3, c5 and c6 as at base; c1 and c2 unchanged at 42 unkeyed hubs and 41 chains out of order, the residual the W2 group
+1 and group 2 filing records carry, not forced; c9 also names the ritual's other uncommitted files, outside this record.
+THE ROW SHAPE, decided by this ritual (FLEET item 1: decision, alternatives, why): the W3 row's filing is filed now as
+a W3 filing row, and the W3 build row itself at the W3 entry. ALTERNATIVE: file the W3 build row now. Why it lost:
+W3's six planned build slots fill its capacity at B 2 and G 3 (section 10.8, Sizing); its row W3-G2-S2 writes both of
+this part's hub files, so the part's place sets every later H031 and H038 chain cell; and the redaction-scope test
+module would reach the hub table's floor of four writers and need a new key. Each is a placement a distinct
+adjudicator rules, and this ritual cannot dispatch one. The verdict pass on this diff grades the choice.
+THE W3 REPAIR SPEC, carried from the ruling for the W3 filing, not an R2 order inside W2: write-list
+`clockspeed/data/locate.py`, `tests/data/test_locate.py`, `tests/test_redaction_scope.py`, built ON TOP of the
+candidate's repair tip. (1) The separator is any character Python's str.isspace() accepts, in the spaced-segment
+pattern, the spaced-tail pattern and the whole-name pass, so a listed tab or no-break-space name matches too;
+_PATH_SEGMENT_CLASS is untouched. (2) A run of spaced words is consumed only when the segment after the next slash is
+a save file, or that slash ends the text or is followed by another separator; prose before a later slash is never
+consumed. (3) An unlisted terminal spaced name eats no prose: an exemption bounded to "terminal, not a child of any
+known root", its OUTPUT extent pinned by a behavioural arm, a docstring pin beside it and never alone; the W3 closing
+adjudicator grades it against the item's clause. RED FIRST, each shown red on the candidate's repair tip (the arms are
+not yet built, so none is cited by name here; the ruling and the hand-off name them): four new arms in
+`tests/data/test_locate.py` - an unremembered name split by any Unicode space (tab, U+00A0, U+202F) before a save file
+renders no tail, each word a scalar bool bound before the assert; a listed name split by a tab renders no tail; prose
+before a later slash is not consumed as name words; an unlisted terminal spaced name redacts exactly its first word -
+and in `tests/test_redaction_scope.py` a non-U+0020 variant of the 12-site unremembered arm, its real arm clean and
+its live arm rendering the name. Plus items (2) to (5) of the W2 group 2 filing record's REPAIR'S ACCEPTANCE,
+unchanged.
+RESIDUAL, from the ruling: computed getattr or importlib reach of the redactor stays outside the census; whether an
+unlisted terminal spaced name can be closed at all without eating prose is unsettled and is the W3 closing
+adjudicator's to settle; the candidate's census and suite counts were not observed by the ruling and are re-run by the
+W3 adversary on the repair tip.
+VERDICT. The distinct verdict pass on this uncommitted diff (CS-1451; `docs/OPERATIONS.md` section 10.8, Filing
+records), frozen by tools/freeze_witness.py and read unmoved before grading:
+`<sidecars>/CS/Scratch/s166/done166-verdict.txt`, sha256
+34e4136bcd38bba5648ae54e3ee50c5a5d351b6bcbc5dcadd2b06832fcdb99a1, VERDICT: PASS-WITH-FIXES. Its three fixes were
+applied verbatim before the first commit: F1 the seventh input still leaking on both trees (the listed name split by a
+tab), F2 the W2 wave-end record stated as owed and not yet written, F3 the ANNEX CHECK paragraph above. Its graded
+choice, the W3-F03 row shape, UPHELD. Its residual outside the graded paths: the CS-454 Start from paragraph in
+`docs/item_notes/phase4.md` still says no branch holds work for the item, now false (the a7d5 branch holds the
+candidate); the hand-off carries its correction to the W3-F03 filer, which adds that leaf to the filing. The witness
+was re-taken over the tree after the fixes.
+
 ### 2026-12-04 - CS-1243 - LANDED NOT CLOSED. NOT A COMPLETION RECORD. NOTHING CLOSED. The merger landing of part CS-1243.4, W2 group 3 slices W2-G3-S2 and W2-G3-S3: ADR 0028 accepted on a distinct adjudicator's ruling, and the BOOTSTRAP D1 degraded form
 Verification: `docs/adr/0028-the-degraded-d1-siting-form.md`, `docs/adr/README.md` (row 0028), `BOOTSTRAP.md` (section
 5.3, the D1 paragraph; section 8.3 step 4), `BACKLOG.md`, `docs/item_notes/phase5.md` (the CS-1243 section, its

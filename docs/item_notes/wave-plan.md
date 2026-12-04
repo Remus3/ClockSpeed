@@ -85,6 +85,7 @@ Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning 
 | W3 | 3 | W3-G3-S2 | CS-1048.1 | product | `clockspeed/advisor/` `annotations`; `tests/advisor/` `test-annotations` | none | none | - | - | extension filed by W2 | - | - |
 | W3 | filing | W3-F01 | CS-1058 extension unfiled | product | none | `docs/item_notes/phase5.md`, `docs/LEDGER.md` | none | - | - | - | - | - |
 | W3 | filing | W3-F02 | CS-1058 child row unfiled | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/item_notes/phase5.md`, `docs/LEDGER.md` | none | - | - | - | - | - |
+| W3 | filing | W3-F03 | CS-454.2 W3 row unfiled | product | none | `docs/item_notes/wave-plan.md`, `docs/item_notes/wave-plan-write-lists.md`, `docs/LEDGER.md` | none | - | - | first at the W3 entry, before any W3 dispatch; its place in W3 ruled by a distinct adjudicator | - | - |
 | W3 | lane | W3-L01 | CS-618 | product | none | `ROADMAP.md`, `config/lane_scopes.json`, `docs/LEDGER.md`, `docs/history_notes.md`, `docs/item_notes/phase6.md` | none | gap-w3 | - | - | H020 4/13 | - |
 | W4 | 1 | W4-G1-S1 | CS-1437 part 2 | product | none | none | none | - | - | - | H012 5/19; H032 3/9; H050 2/8 | - |
 | W4 | 1 | W4-G1-S2 | CS-1434 part 1 | product | `tests/surface/` `test-views` | none | none | - | v0.3.0 | - | H001 3/45; H003 4/31; H004 3/27; H016 2/15; H071 2/6; H073 1/6; H084 1/5; H115 1/4 | - |

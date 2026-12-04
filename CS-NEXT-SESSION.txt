@@ -1,8 +1,8 @@
 CLOCKSPEED - NEXT SESSION CONTINUATION PROMPT
-Written by the session 165 /done, 2026-11-30. Unacted items are carried verbatim or tighter (full wording: THE 164
+Written by the session 166 /done, 2026-12-04. Unacted items are carried verbatim or tighter (full wording: THE 165
 BASE). The operator starts with "continue".
 
-SESSION: 166
+SESSION: 167
 
 === NAMES (gitignored paths are named in words; no unpublished SHA is spelled) ===
 THE PLAN - CLOCKSPEED-MASTER-PLAN.md on the operator's Desktop, by name and place, never a path: 4159679 bytes, 32085
@@ -12,166 +12,181 @@ THE PLAN SCRATCH - <sidecars>\CS\Scratch\plan-s159, outside the repo: the plan's
   is the session's record. THE PLAN TOOLS - <sidecars>\CS\plan-s159-tools: U-158's durable copy and exit-W0.json.
 THE WAVE PLAN - docs/item_notes/wave-plan.md. THE W2 PLAN - <sidecars>/CS/Scratch/s165/w2/plan.md. THE
   CS-1295 PLAN - <sidecars>/CS/Scratch/s165/cs1295/plan.md. THE S163 RULINGS - the sidecar Scratch folder s163:
-  rulings.md (S163-R1 to R7), adj-gaps.txt, adj-side.txt.
-THE 164 BASE - `git show b1c76ed9:CS-NEXT-SESSION.txt`; 163 (829fe5dc), 162 (1478abf8), 161 (2f5e7291), 160 (d553b572) and 159 (69151dfb) the same way; THE 159 BASE's NAMES block gives THE 158
-  BASE (4b1ca1e3), each older base, THE RULINGS, THE OUT FOLDER, THE S148 COPY and THE UI-157 AUDIT (CS-1400).
+  rulings.md (S163-R1 to R7) and adj-side.txt; adj-gaps.txt sits in its subfolder s163/cs1413.
+THE S166 RULINGS - the sidecar Scratch folder s166: w2g2-r1-landing-adjudication.txt (CS-454.2 HOLD-CARRY and its
+  W3 REPAIR SPEC; sha256 in its LEDGER record) beside the session's other rulings. THE CS-909 COPIES - the sidecar Scratch folder w2g3 (the combined
+  ROADMAP.md and lane-scope copies).
+THE 165 BASE - `git show cda0c5be:CS-NEXT-SESSION.txt` with its OPEN ITEMS line 12 (kit v35, added session 166); 164
+  (b1c76ed9), 163 (829fe5dc), 162 (1478abf8), 161 (2f5e7291), 160 (d553b572) and 159 (69151dfb) the same way; THE 159
+  BASE's NAMES block gives THE 158 BASE (4b1ca1e3), each older base, THE RULINGS, THE OUT FOLDER, THE S148 COPY and
+  THE UI-157 AUDIT (CS-1400).
 THE U5 RELOCATION, THE RELOCATION, THE S159 RELOCATION - docs/history_notes.md hand-off blocks (2026-10-26, MAIN
   ORDER U5; 2026-10-20; 2026-11-19, the session 159 /done).
 THE WALK HARNESS - walk1334-s151-harness in the data directory. THE SWEEP ARCHIVE - session 152's sweep archive
   folder; ref refs/archive/s152/s137_cs1308f2_land_wt.
 THE ORDERS - moon_sync_inbox: the MAIN orders THE 159 BASE lists at lines 20-21 (CS-1390 to CS-1393), 2026-11-16-1947
-  (kit v32), -2005, -2145, 2026-11-27-1618 (kit v33), the -2239 FIX, 2026-11-29-1415 (W48) and -1512, each ANSWERED.
+  (kit v32), -2005, -2145, 2026-11-27-1618 (kit v33), the -2239 FIX, 2026-11-29-1415 (W48), -1512, -1808 (kit v34)
+  and 2026-12-03-1915 (kit v35), each ANSWERED.
 THE KEPT REFS - the branches THE 159 BASE lists at lines 22-23, the a232 agent branch (CS-1358, unlanded; its name
-  starts worktree-agent-a232), cs-1358-rebased (its s165 rebase), s165-done-rules (on main by patch) and the live
-  branches of a worktree removed in sessions 160 to 164 (worktree-agent-a4ae, -a8b1: 4-char prefixes, each one live).
-  NEVER `git branch -D`; classify by content. Retired s165 (CS-1449): every ref under refs/archive/s165/ (47) is the
-  kept ref of its branch.
+  starts worktree-agent-a232), cs-1358-rebased (its s165 rebase), s165-done-rules (on main by patch), the live
+  branches of a worktree removed in sessions 160 to 164 (worktree-agent-a4ae, -a8b1), and from session 166 (4-char
+  prefixes, each unique): a7d5 (CS-454.2's candidate, KEEP), ac9c (CS-909's commit, KEEP), a7b3, a684, a87e (builders
+  whose work landed) and w2g1-r1. NEVER `git branch -D`; classify by content. Retired s165 (CS-1449): every ref
+  under refs/archive/s165/ (47) is the kept ref of its branch.
 
-=== THE SINGLE NEXT ACTION - SESSION 166, IN ORDER ===
+=== THE SINGLE NEXT ACTION - SESSION 167, IN ORDER ===
 WAVE STATE - a hint; ROADMAP.md, docs/LEDGER.md and git by content win; record any difference.
 WAVE: W2
-PHASE: entry
-LANDED NOT CLOSED: CS-1409, CS-1411, CS-1412, CS-1413, CS-1414, CS-1451, CS-1452, CS-1295, CS-454
-IN FLIGHT: CS-1358 on branch cs-1358-rebased
+PHASE: landed
+LANDED NOT CLOSED: CS-1409, CS-1411, CS-1412, CS-1414, CS-1451, CS-1452, CS-1295, CS-454, CS-936, CS-1243
+IN FLIGHT: CS-1358 on branch cs-1358-rebased; CS-454 part 2 held on the a7d5 branch; CS-909 held on the ac9c branch
 PUSH: pending
 LANE: none
 NEXT WAVE: W3
-0. Print "Session 166 checklist" (FLEET 13a; the box U+2610, never the glyph); no board (opted out).
-1. FIRST ACT: the remote ref against this HEAD by full SHA (`git ls-remote origin`, `git rev-parse HEAD`), CI tier1
-   for that SHA (`gh run list --commit <full SHA>`), read, never assumed, and this ritual's timing record
-   (session_165). A remote NOT this HEAD: push FIRST (the git lock, .venv first on PATH, CLOCKSPEED_PYTHON the .venv
-   python), the one gated whole suite for the carried commits, then file any blocked_by_flake test it names. A red CI
-   is the top item, never rerun green. That read is CS-1411's clause 10 close read (a distinct adjudicator grades its
-   close). Then a DISTINCT read-only agent with no transcript runs CS-1413's positive dry resume (clause 6: it names W2
-   and the next slice, matched to the WAVE W1 END record and this stanza); a distinct adjudicator re-grades CS-1413.
+0. Print "Session 167 checklist" (FLEET 13a; the box U+2610, never the glyph); no board (opted out).
+1. THE FIRST DISPATCH: ONE read-only first-act agent, no transcript, runs every read below and reports; nothing else
+   starts before it returns. The remote ref against this HEAD by full SHA (`git ls-remote origin`, `git rev-parse
+   HEAD`), CI tier1 for that SHA (`gh run list --commit <full SHA>`), read, never assumed, and this ritual's timing
+   record (session_166). A remote NOT this HEAD: push FIRST (the git lock, .venv first on PATH, CLOCKSPEED_PYTHON the
+   .venv python), the one gated whole suite for the carried commits, then file any blocked_by_flake test it names. A
+   red CI is the top item, never rerun green. That read is CS-1411's clause 10 close read (a distinct adjudicator
+   grades its close).
    READS: (a) remote refs exactly HEAD, refs/heads/main, tag v0.1.0, else STOP, a distinct adjudicator; porcelain EMPTY
-   or attributed. (b) STOP, INBOX_STOP, HOLD_MAIN_SPAWN absent; QUEUE_STOP ABSENT (QUEUE_DRAINED and the pause log
-   present; KNOW FIRST); ops/stop_sentinels.json sha256
+   or attributed. (b) STOP, INBOX_STOP, HOLD_MAIN_SPAWN absent; QUEUE_STOP ABSENT (this /done recycled it; QUEUE_DRAINED
+   and the pause log present; KNOW FIRST); ops/stop_sentinels.json sha256
    9b34ab97b0abe1b4e5b1b6e69dd77f6295013ddb9bb26015d50189539db78e1f; the usage log and budget file. (c) CPU, free RAM,
    no whole suite running. (d) `python tools/inbox_watch.py`; the remote PUBLIC; `git worktree list`; any "BUILD PIN
-   DRIFT:" line the responder wrote here (CS-1390): re-pin as its own slice (CS-1383). open
-   Dependabot alerts, count only (`gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length`): one on a
-   shipped runtime dependency (Electron, undici) is a top item.
-   ONE BATCHED
-   OPERATOR ASK (FLEET 1; optional, nothing typed back; full text: the plan, Part 1):
+   DRIFT:" line the responder wrote here (CS-1390): re-pin as its own slice (CS-1383). Open Dependabot alerts, count
+   only (`gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length`): one on a shipped runtime
+   dependency (Electron, undici) is a top item.
+   ONE BATCHED OPERATOR ASK (FLEET 1; optional, nothing typed back; full text: the plan, Part 1):
    A1 free 24 GB RAM: CS-1334, CS-1349; else both stay open.
    OV overlay sitting (5 min, borderless, tray 'Start overlay spike'): skipped, the overlay stays unbuilt.
    A2 one progressed non-dev save into corpus: CS-913; else BLOCKED.
    A3 Node ADR words: CS-1362 (CS-G11); else no.
    A5 save, walk 50 m north, save: siting bearing; else none.
-2. W2 ENTRY (THE W2 PLAN, section 1): E1 QUEUE_STOP placed and read; E2 ADR 0028 reserved for CS-1243.4 (merger,
-   before that builder); E3 W2-F01 filing (CS-1048 extension, the D3 BOOTSTRAP.md doc-slice row of CS-1412 clause 5,
-   the c3 serial-set record), graded on the uncommitted diff (CS-1451); E4 the CS-1204 thaw read-back (P4F-6): NOT
-   MET, so W2 runs without CS-1204 unless a distinct adjudicator records a thaw. CS-1409's all-17 re-grade follows
-   once annex_check learns serial sets (its c3 shared-paths residual).
-3. W2 GROUPS: G1 builder A, ONE builder, the CS-1439 serial set W2-G1-S3, S4, S1 (three local commits), and builder B
-   W2-G1-S2 (CS-936.1): the next slices. G2 CS-454.2 (CS-1204 only on a thaw). G3 CS-909's close-check, the D3 doc
-   slice, CS-1243.4; over the 11 h wave cap, G3 may spill to W3. Every W2 brief carries BRIEF RULES' two standing
-   lines word for word (CS-1414 clause 8, B of B); CS-1414 clause 6's proof is owed at the first group adding a file.
+   A6 re-run docs/OPERATIONS.md 8.5 checks 1 to 6 on Electron 44.9.1 and date their Observed lines: CS-909 (W2-G3-S1;
+   its commit unlanded on the ac9c branch; THE CS-909 COPIES); else CS-909 stays HELD.
+2. W2 END: the merger writes the WAVE W2 END record (OPERATIONS 10.8; EXIT RECORD from session 166's progress files
+   and this ritual's timing record): repair_rounds names CS-454.2, returned to W3; W2-G3-S1 (CS-909) HELD on A6;
+   W2-G2-S1 (CS-1204) not run, thaw NOT MET; the BOOTSTRAP 5.3 line per the CS-1243.4 record. A distinct adjudicator
+   grades it.
+3. W3 ENTRY (THE WAVE PLAN, W3 rows): E1 QUEUE_STOP placed and read. E2 FIRST row W3-F03: CS-454.2's W3 build
+   row, its write-list row and the H031 and H038 chain cells (10 to 11 writers; the redaction-scope test module reaches
+   the four-writer floor: a new key), placed by a distinct adjudicator (W3's six slots are full; W3-G2-S2 writes both
+   hubs), graded on the uncommitted diff (CS-1451). The same filer corrects the CS-454 Start from paragraph in
+   docs/item_notes/phase4.md (its "no branch holds work" is false: the a7d5 branch holds the candidate's two commits),
+   adding that leaf to W3-F03's landing files (the verdict's residual). E3 the W3-F01
+   and W3-F02 filings. The docs/item_notes/phase5.md split (at its WARN level) lands before W3-G3-S2 (CS-1048.1).
+   CS-454.2 IN W3 (THE S166 RULINGS, its W3 REPAIR SPEC): the same three files, clockspeed/data/locate.py,
+   tests/data/test_locate.py, tests/test_redaction_scope.py, built ON TOP of the a7d5 tip. RED FIRST on that tip, in
+   tests/data/test_locate.py: test_an_unremembered_name_split_by_any_unicode_space_renders_no_tail,
+   test_a_listed_name_split_by_a_tab_renders_no_tail, test_prose_before_a_later_slash_is_not_consumed_as_name_words,
+   test_an_unlisted_terminal_spaced_name_redacts_exactly_its_first_word; in tests/test_redaction_scope.py, a
+   non-U+0020 variant of the 12-site unremembered arm. CS-1409's all-17 re-grade follows once annex_check learns serial
+   sets (its c3 shared-paths residual). Every W3 brief carries BRIEF RULES' two standing lines word for word (CS-1414
+   clause 8, B of B); CS-1414 clause 6's proof: owed at the first group adding a file (read W2 group 1's landing).
 4. CS-1366, the last track unit: close read on or after 2026-12-05 15:43:49 local (from the CS-1448 push,
    f5ad1377; or the first wave entry after), met only if every later exit-nonzero gated run kept a failing-ids log.
-5. CS-1358 (branch cs-1358-rebased, a locked worktree): re-run its gated whole suite with .venv/Scripts first on PATH
+5. CS-1358 (branch cs-1358-rebased, a listed worktree): re-run its gated whole suite with .venv/Scripts first on PATH
    and CLOCKSPEED_PYTHON set (s165's run: 7 launch-environment reds, a system ruff 0.17.3 outside the pin, not code),
-   never beside a W2 census; still owed: the 13 ls-files sites, the provenance rows citing CS-1356, the ruling, and the
-   ANSWER note to MAIN (SPEED-CS item 2).
-6. CS-1295: S1 and S2 done (the CS-1292, CS-1293 fold); next S3, the review-only driver, ONE headless run through the kit spawn helper
-   only (kind build, sonnet, about USD 8-15, 60-120 min; THE CS-1295 PLAN), then S4 verifier, S5 close; after W2's
-   product rows.
-7. CS-1334 once host RAM reads 24 GB free (22.6 GB at this /done; A1: restart Windows or free RAM).
-8. The rest of OPEN ITEMS as THE PLAN places them (its Part 7; the dispositions below bind), by sub-agents; a lane
+   never beside a census; still owed: the 13 ls-files sites, the provenance rows citing CS-1356, the ruling, and the
+   ANSWER note to MAIN (SPEED-CS item 2). Not started.
+6. CS-1295: S1 and S2 done (the CS-1292, CS-1293 fold); next S3, the review-only driver, ONE headless run through the
+   kit spawn helper only (kind build, sonnet, about USD 8-15, 60-120 min; THE CS-1295 PLAN), then S4 verifier, S5
+   close; after the wave's product rows. Not started.
+7. CS-1334 once host RAM reads 24 GB free (21.7 GB at this /done; A1: restart Windows or free RAM).
+8. CS-1453 (filed session 166): seam-wide focus loss on repaint; no wave row yet, placed by the next filing. KIT
+   v35: OPEN ITEMS 12.
+9. The rest of OPEN ITEMS as THE PLAN places them (its Part 7; the dispositions below bind), by sub-agents; a lane
    cycle by THE LANES. /done when the operator stops the run, or unprompted when no task remains.
 
 === PLAN STATE (detail: THE PLAN's parts; THE PLAN SCRATCH's CONTINUATION.md) ===
 SIZE: its Part 1 (695 units, 501 scheduled; 74 waves at 2 slices, k 1; v0.2.0 at wave 28; 103 sessions as the bound).
-PLAN BURN-DOWN: 17 of 501 units, 2.4 per session so far, 200 sessions left at that rate
-VERIFIED: every scripted check passed but U-158's line (D-P4-7; landed in session 161); the cold-start read did NOT
-pass clean: 21 findings carried as P4F-1 to P4F-21 (Parts 9 and 10), no cold re-read since.
+PLAN BURN-DOWN: 17 of 501 units, 2.1 per session so far, 228 sessions left at that rate
+  (counted by the step 6 rule; why the session's closes do not count: the /done LEDGER record).
+VERIFIED, SCRATCH, ASK: THE 165 BASE, unchanged (the cold-start read's P4F-1 to P4F-21 open, no cold re-read since;
+NOBODY cleans or moves either scratch until the plan ends; the batched ask is U-152's, NEXT ACTION 1).
 WAVES: W0 EXITED in session 161; W1 ENDED in session 165 (its WAVE W1 END record and correction: EXPECTED 81 waves, 107
-sessions at k 1.10; B stays 2, G 3).
+sessions at k 1.10; B stays 2, G 3); W2 RAN in session 166, its END record owed (NEXT ACTION 2).
 KNOW FIRST: U-107.1 and U-107.2 are built and landed with U-107.3, never in wave 1 (P4F-1, P4F-21); whoever places
-QUEUE_STOP removes it at session end, before any lane launch and before /done; CS-909 closes in wave 2; CS-1366's read
-is the last merger-track unit.
-SCRATCH: NOBODY cleans or moves either until the plan ends; FALLBACK-STOP stays in its root unless a fallback runner is
-used; never run the unpatched P4 script or re-apply unit-spec corrections (CONTINUATION.md's state update 5).
-ASK: put once by delivering THE PLAN (its Part 1); the batched block is U-152's (NEXT ACTION 1).
+QUEUE_STOP removes it at session end, before any lane launch and before /done; CS-909 closes in wave 2 (HELD on A6);
+CS-1366's read is the last merger-track unit.
 
-=== SESSION 165 (detail: docs/LEDGER.md 2026-11-29 and 11-30; 164, 163: WAKEUP_NOTES.md) ===
-CLOSED: CS-1418, CS-1419, CS-1449, CS-1450. LANDED NOT CLOSED: CS-1451 (clause 3: a week with plan filing), CS-1452
-  (clause 2: this burn-down line in two hand-offs in a row); the WAVE W1 END record and its
-  correction; U-046 NO-GO (CS-1427's leaf); CS-1437 clause 14 corrected (U-089.1 dispatchable).
-CS-1412 OPEN BY RULING: clause 5 (E3 files the D3 row), 6 (shell/main.js's entry read at CS-619's first wave entry,
-  W3).
-The empty sidecar folder adv-u138-1-wt (s163) is rmdir-busy: retry, never force. SESSION 161: THE 161 BASE.
+=== SESSION 166 (detail: docs/LEDGER.md 2026-12-03 and 12-04; 165, 164: WAKEUP_NOTES.md) ===
+CLOSED: CS-1413 (dry resume passed), CS-1439 (the diagnostics panel move; R1 gap repaired; M3 filed as
+  CS-1453). LANDED NOT CLOSED: CS-936.1 (tools/scrub_era_refs.py and its test, git through the toolpath helper; CS-936
+  open for CS-936.3), CS-1243.4 (ADR 0028 accepted, BOOTSTRAP 5.3 and 8.3; CS-1243.9 writes the completion record).
+  pyproject.toml exempts the vendored kit v34 fleet_identity.py from E501 (CI's lint red on v34). W2 ENTRY E1 to E4
+  done. FILINGS: W2-F01, W2-G1-R1 with CS-1453, W2-G2-R1, and this /done's CS-454 record with row W3-F03.
+CS-454.2 REFUTED at R1; HOLD-CARRY (THE S166 RULINGS): W3 whole; two commits local and unlanded on the a7d5 branch
+  (worktree under .claude/worktrees/; reap LISTS it, never removes it). CS-909 (W2-G3-S1): HELD on A6, its one
+  commit on the ac9c branch. NO W2 END RECORD written. KIT v34: adopted between sessions by a headless run
+  (2026-11-30; its commit body is its record).
+CS-1412 OPEN BY RULING: clause 5's trigger fired in W2-F01 (grade owed); clause 6 at W3-G1-S1 (CS-619.1). CS-1451
+  clause 3 and CS-1452 clause 2 (its second hand-off line in a row): gradable by a distinct grader. The empty sidecar
+  folder adv-u138-1-wt (s163) is rmdir-busy: retry, never force.
 
 === THE UNVERIFIED (labelled, never rounded up) ===
-- CS-1361's repair: no verifier or adversary graded it (its LEDGER record). CS-1382's library re-read (CS-1388).
-- The UI audits' state press (H2), flow block and CS-1360 view ran on in-page mocks only (158 D5). Linux beyond CI.
-- Session 160's two ungraded LEDGER fixes (CS-914's retry budget, the CS-913.1 split) have no distinct grader.
-- Adversary verdicts: U-138.3 and U-138.4 (no file); U-138.5's record correction NOT REFUTED, leaving unchecked the
-  CS-1257 headline reason, the phase7 pointer offset, and the U-157 and 1967 counts.
+- THE 165 BASE's four lines, unchanged: CS-1361's repair, CS-1382's re-read (CS-1388), the mocked UI audits (158
+  D5), Linux beyond CI, session 160's two LEDGER fixes, the U-138.3 to U-138.5 verdicts.
+- The a7d5 candidate's census and suite counts (the HOLD-CARRY ruling did not observe them; the W3 adversary re-runs).
 
 === OPEN ITEMS, PRIORITY ORDER (ROADMAP.md owns the lines; acceptance: each "### Acceptance"; leaf phase7.md) ===
- 1 W2 (NEXT ACTION 2 and 3), then the W0b merger-track closes (CS-1409, CS-1411 to CS-1414, CS-1451, CS-1452).
-   Open fill rows (wave-plan.md): CS-1151 (W10), CS-807.1 (W50), CS-852.1 (W62).
+ 1 W2 END and W3 (NEXT ACTION 2 and 3), then the W0b merger-track closes (CS-1409, CS-1411, CS-1412, CS-1414, CS-1451,
+   CS-1452). Open fill rows (wave-plan.md): CS-1151 (W10), CS-807.1 (W50), CS-852.1 (W62).
  2 CS-1366 OPEN (157 D4): READ FAIL in sessions 161 and 164; next read: NEXT ACTION 4; the 22 classified rows stay
    gitignored in the data directory. No ANSWER owed.
- 3 CS-1334 OPEN, BLOCKED on host RAM (a MemoryInMB 20480 Sandbox, THE WALK HARNESS). AFTER it, no builder running:
-   the walk, folding in its three fired BACKLOG triggers and CS-1349's walk clause (CS-1349 folded in by U-052.5; its
-   U+017F name residual: BACKLOG); a separate grade. Never shrink the Sandbox or the gate.
+ 3 CS-1334 OPEN, BLOCKED on host RAM (a MemoryInMB 20480 Sandbox, THE WALK HARNESS); then the walk with its three
+   fired BACKLOG triggers and CS-1349's walk clause, a separate grade. Never shrink the Sandbox or the gate.
  4 CS-1295 OPEN: NEXT ACTION 6; the s151 row data is gone, so S3 re-reviews every file. RESULT ANSWER SENT 2026-11-13
    09:05, never re-send.
- 5 CS-1231 KEEP OPEN, ON HOLD: gate-before-lift NOT MET at v20.1, v32 and v33 (its 2026-11-28 decision record); waits
-   on a MAIN kit newer than v33: a non-builder adjudicator's gate over every file, committed ALONE first; the lift
-   descends from it; re-graded at that tip.
+ 5 CS-1231 KEEP OPEN, ON HOLD: gate-before-lift NOT MET at v20.1, v32 and v33; waits on a graded kit newer than v33
+   (v34 vendored, ungraded): a non-builder adjudicator's gate committed ALONE first, the lift descending from it.
  6 CS-1358: NEXT ACTION 5; it collides with tools/provenance.tsv writers.
- 7 CS-815 KEEP OPEN, ON HOLD (IC-CS-815): CS-G09 DISCHARGED (U-155; grant LEDGER 2026-10-31); remaining proof under
-   D81: an arm pointing the kit launcher at an argument-ignoring program; FIX note sent 1 of 1, never re-send.
- 8 CS-1318 ON HOLD: reopen only on a hook-shard red at unchanged code (Linux via WSL); KEEP its refuted branch.
- 9 CS-1304: WAIT for a natural child_failure; retry-once DENIED; watch deciding suites for a cs1172 or cs1175 canary
-   "did not fail: exit 2" or a withheld exception: record it, an adjudicator; status over 255 never counts.
-10 CS-1291: R6's frozen-file grant DENIED (session 151); Rev: the operator's words or a measured pre-push-caused
-   product block or red. NO GRANT, no edit.
+ 7 to 10 ON HOLD, wording at THE 165 BASE: CS-815 (IC-CS-815; the argument-ignoring launcher arm under D81; FIX
+   sent 1 of 1, never re-send); CS-1318 (reopen only on a hook-shard red at unchanged code; KEEP its refuted branch);
+   CS-1304 (WAIT for a natural child_failure; retry-once DENIED; a canary "did not fail: exit 2" goes to an
+   adjudicator); CS-1291 (R6's frozen-file grant DENIED; NO GRANT, no edit).
 11 C13 REMAINDER: deferred to BACKLOG (its C13 / CS-700 bullet); wording at THE 159 BASE, lines 86-90; retire by
    content. C14 RESIDUALS: nothing to do (THE S159 RELOCATION).
-12 KIT v35 NOT ADOPTED (MAIN ORDER 2026-12-03-1915, ANSWERED TERMINAL 2026-12-04 0508, never re-send): vendor
-   MANIFEST.json, fleet_headless.py, fleet_inbox.py, fleet_suite_gate.py from moon_sync_inbox payload
-   2026-12-03-1915-from-MAIN-FLEET-KIT-v35 per docs/OPERATIONS.md 12.7. BLOCKED first on diagnosing the 12-red
-   gated suite of the 2026-12-04 04:00 kit train (pre-commit ruff-format parsing, pre-push hook-harness tests;
-   check CS-1447's system-vs-venv ruff).
- HOLD: CS-815, CS-1318, CS-1304, CS-1291 (items 7 to 10).
+12 KIT v35 NOT ADOPTED (tree at v34 by MANIFEST.json; ORDER 2026-12-03-1915, ANSWERED TERMINAL 12-04 0508): vendor
+   MANIFEST.json, fleet_headless.py, fleet_inbox.py, fleet_suite_gate.py from its inbox payload per OPERATIONS 12.7;
+   BLOCKED first on the 12-red gated suite of the 12-04 04:00 kit train (pre-commit ruff-format parsing, pre-push
+   hook-harness tests; check CS-1447's system-vs-venv ruff).
+13 CS-1453 OPEN (tier 2, filed session 166): NEXT ACTION 8.
+ HOLD: CS-815, CS-1318, CS-1304, CS-1291 (items 7 to 10); CS-909 (A6).
  FILED, unstarted: CS-1398 (advisor-ranking lane row). GATED: CS-1362 (CS-G11, an operator Node ADR). BACKLOG:
    CS-1386 (log timeout and env versions first, never rename back), CS-1387, CS-1388, CS-1391 to CS-1393, CS-1441, the
    session 157, 158, 164 and 165 residuals.
  CARRIED: CS-828, CS-829 as filed. FROZEN unless it blocks product or reddens a suite: CS-1207, -1196, -1217, -1218,
-   -1208, -1204, -1205, -1206, -1215, -1197, -1211, -1212, -1213, -1202, -1194, -1032. CS-907 open. CS-936 contained
-   (CS-936.1 is W2-G1-S2). TIER-1: shard or cache, NEVER raise the pin.
+   -1208, -1204, -1205, -1206, -1215, -1197, -1211, -1212, -1213, -1202, -1194, -1032. CS-907 open. CS-936 open
+   (CS-936.1 landed; CS-936.3 waits on a grant). TIER-1: shard or cache, NEVER raise the pin.
 
 === RESIDUALS ===
+- SESSION 166: the CS-454.2 builder and adversary both probed whitespace as U+0020 only (common mode), and the R1 end
+  marker ate prose before a later slash; both are in the W3 REPAIR SPEC. Reap keeps the a684 and a87e
+  worktrees only while their owner process lives.
 - SESSION 165, three in BACKLOG Session 165 residuals: the git lock refuses cherry-pick (ten ran bare; a candidate kit
   note to MAIN, not urgent); a venv-less launch's 7 reds; the claims and suite-gate near-deadlock.
-  CS-1295.1 and .2: docs/item_notes/wave-plan.md line 561 against the write-list annex.
-- SESSION 163: the CS-1412 scope adversary's hub-writer recount never completed (a 16-key disagreement). CS-1413's
-  G11 residual (its record).
-- SESSION 162 UNRESOLVED (the CS-1409 U-138.6 and CS-1412 chain records): "wave per its leaf" rows unchecked, CS-619's
-  leaf has no Wave line; the CS-1047 wave-0 doc-slice owner owed before W42; CS-1334's stale line pointers; U-159 has
-  no spec or id; ten staged-unfiled extensions (phase 5 from CS-1048, phase 6 from CS-1258); child rows of CS-962,
-  CS-1058, CS-1047, CS-1260 unfiled. COMMON MODE: write-lists copied from untested plan data.
-- SESSION 160: unfiled, the CS-846 ref classifier was not distinct from the cut's writer (U-052.6 caveat c); the rest
-  is BACKLOG (F1 CS-1248.1, F2, CS-1407). CS-1248 open (part 1 of 7); CS-913 GATED on CS-G06.
-- SESSION 159: a workflow resume after usage-limit refusals re-ran finished calls (feedback drafted, NOT sent); THE
-  PLAN's ruling record has five in-place supersession marks (THE PLAN SCRATCH) a re-render would drop (P4F-13-type).
+  CS-1295.1 and .2: rows W69-G2-S2 and W72-G2-S2 of docs/item_notes/wave-plan.md against the write-list annex.
+- SESSIONS 163, 162, 160 AND 159, unchanged, wording at THE 165 BASE (RESIDUALS): the CS-1412 hub-writer recount;
+  CS-1413's G11; "wave per its leaf" rows, CS-619's leaf Wave line, the CS-1047 doc-slice owner before W42, CS-1334's
+  stale pointers, U-159, the staged-unfiled extensions and unfiled child rows (COMMON MODE: write-lists copied from
+  untested plan data); the CS-846 classifier caveat, CS-1248 part 1 of 7, CS-913 GATED on CS-G06; the workflow-resume
+  feedback NOT sent and THE PLAN's five supersession marks.
 - tests/test_tmp_path_privacy.py's worker-interpreter-path test skips here (no home-directory interpreter).
   memory_sync: memory/feedback_model_and_effort_fit_the_task.md's frontmatter name uses hyphens; HELD (156 D8).
 - ID RACE: lanes allocate ids too (CS-1396 renumbered after one collision): re-check before a new id; renumber the
   later filer.
 
 === MAIN ORDERS AND TIMING CARRIED ===
-R1. KIT: v33 adopted (CS-1447; v32 was CS-1403, v31 CS-1399); MAIN reads the remote. v27 step 3 NOT wired (nothing
-    calls fleet_inbox.mark_seen; wiring needs a seen-ledger backfill first). MAIN byte-copied the 0026 and 0450
-    ANSWERs: NEVER RESEND.
+R1. KIT: v34 vendored (MANIFEST.json version 34; v33 was CS-1447, v32 CS-1403, v31 CS-1399); v35 NOT adopted (OPEN
+    ITEMS 12); MAIN reads the remote. v27 step 3 NOT wired (no fleet_inbox.mark_seen caller; it needs a seen-ledger
+    backfill first). MAIN byte-copied the 0026 and 0450 ANSWERs: NEVER RESEND.
 R2, R3 (closed orders) and the session_157 timing: relocated verbatim, THE S159 RELOCATION.
-TIMING: the s164 ritual push (a4da89b7) 20067 passed 15 skipped 1082.81 s, CI green; the s165 first-act push
-(b11dc968) 20067 passed 15 skipped 1233.48 s, CI green; older: bases.
+TIMING: the s165 ritual push (cda0c5be) 20067 passed, 15 skipped, 1086.23 s (timing record session_165); older:
+    THE 165 BASE.
 
 === OPERATOR DIRECTIVE FOR SESSION 150 - THE OPERATOR'S OWN WORDS, VERBATIM (session 149) ===
 "when these are completed and **/done for clear to proceed next session as the headless background
@@ -181,14 +196,13 @@ flow."
 "use as many open lane slots as possible each round etc."
 BOUNDS: FLEET 10, at most 120 headless runs per rolling 24 h, lanes and responder together.
 The RAM, PRODUCT BEFORE PROCESS, STOP (QUEUE_STOP, CS-1342) and main-checkout bounds: THE 159 BASE, lines 132-134.
-
 === THE LANES ===
-NONE LIVE; PLANNED only: a lane starts after a wave's landing push reads back (OPERATIONS 10.8). No gap scope is
-declared; W1's lane row (CS-887) never ran, placement owed. advisor-ranking holds CS-1398; dashboard excludes CS-1434 to
-CS-1440. Never touch a live lane or its files; keep any item main builds out of every lane scope.
+NONE LIVE; a lane starts only after a wave's landing push reads back (OPERATIONS 10.8); no gap scope is declared, so
+this /done launches none. W1's lane row (CS-887) never ran, placement owed. advisor-ranking holds CS-1398; dashboard
+excludes CS-1434 to CS-1440. Never touch a live lane; keep main's items out of every lane scope.
 
 === OPERATOR (FLEET 1 - never ask; record if volunteered; physical acts batched) ===
-OWED NOW: the batched ask (NEXT ACTION 1): A1, OV, A2, A3, A5. STILL OWED: CS-1207 - HALTED by a safety
+OWED NOW: the batched ask (NEXT ACTION 1): A1, OV, A2, A3, A5, A6. STILL OWED: CS-1207 - HALTED by a safety
 classifier, never re-dispatch; round 17 interactively, out of scope, or LANDED-NOT-CLOSED.
 
 === STATE OF THE TREE (read live) ===
@@ -197,46 +211,27 @@ ROOT the E: checkout (ADR 0026), C: a junction. Land by cherry-pick, never merge
   linked worktree carries the M2 guard. Push from main only (CS-968).
 REFS: remotes exactly origin/HEAD, origin/main, tag v0.1.0; refs/preserve local (s146, s150, s150b, s150c, heads);
   refs/archive/s152 and s165 local. NEW IDS: `git grep`, `git log --all`, origin/main's ROADMAP.md first; the
-  responder and lanes allocate too (CS-1452 the highest filed; CS-1377 unallocated; CS-G11 the highest gate).
-REAP (this /done): reap applied: 2 removed, 1 kept, 1 listed (base main); listed: the cs-1358-rebased worktree.
+  responder and lanes allocate too (CS-1453 the highest filed; CS-1377 unallocated; CS-G11 the highest gate).
+REAP (this /done): "reap applied: 1 removed, 3 kept, 4 listed (base main)": removed w2g1-r1's worktree (branch kept);
+  kept a684, a87e (owner process alive) and lane-0, the fleet_lanes lane worktree in the sidecar Worktree folder
+  (detached, 32 top-level entries; NOT prunable); listed cs-1358-rebased, a7b3, a7d5, ac9c.
 THE RESPONDER commits and pushes on main when live: its status file first; a refusal every tick: the proxy listener.
   Its tick may write one BUILD PIN DRIFT line here (158 D4).
-KIT v33 (CS-1447; OPERATIONS 12.7); never edit a kit file. Commits and pushes through fleet_gitlock.py (done.md steps 7
-  and 8), whole suites through fleet_suite_gate.py. SUBAGENT-FIRST is deny. THE REMOTE: PUBLIC since 2026-10-18;
-  protections and CodeQL ON. THE BOARD: opted out (FLEET 18); no render or sentinel change during a main-checkout
-  whole suite (S0b D-D1).
+KIT v34 (MANIFEST.json; OPERATIONS 12.7); never edit a kit file; commits and pushes through fleet_gitlock.py, whole
+  suites through fleet_suite_gate.py. SUBAGENT-FIRST is deny. THE REMOTE: PUBLIC since 2026-10-18; protections and
+  CodeQL ON. THE BOARD: opted out (FLEET 18).
 
-=== DECISIONS IN FORCE ("Rev:" what reverses it; full wording: THE 164 BASE and the bases it names) ===
-- SESSIONS 165 AND 164 (distinct adjudicators; Rev: a distinct adjudicator's recorded ruling; wording: each LEDGER
-  record): 165: CS-1418 clause 8; CS-1409 clauses 6 (a staged row in no wave is carried in the ledger), 7, 9 (the
-  P4F-1 serial set exempt from the same-group rule), 10 (drive paths only), 11, the W2 move of CS-1439 parts 1 and 2;
-  CS-1412 clause 3, 8 CLEAR, 5 and 6 OPEN BY RULING; the git branch -D fence read as archive ref, read back, then
-  compare-and-delete (CS-1449); CS-1437 clause 14; ORDER 1512 taken for attended; U-046 NO-GO STANDS. 164: CS-1413 and
-  CS-1366 NOT CLOSED; CS-1231 NOT MET at v33, the v33 commit not split; CS-1415-FILL; CS-1415 CLOSE (its dep_unmet
-  residual: the next CHECK re-run); CS-1417 clauses 1, 3, 4 amended (cap 2), CLOSE.
-- SESSIONS 163 AND 162 (Rev: a distinct adjudicator's recorded ruling; 163 wording: THE S163 RULINGS): 163 R1 orphans
-  killed; R2 one site-scoped census entry; R3 CS-1410 CLOSE; R4 CS-1411 LAND; R5 CS-1261 CLOSE, CS-454.1 part record;
-  R6 CS-1414 LAND; R7 CS-1415's STOP correct, U-046 after the overflow; CS-1413's G1 to G19 bind its close. 162 A
-  CS-1412 ran on the wave table alone (its CS-1409 part 6 dependency binds only the table it consumes); B, C spent.
-- SESSION 161 (each Rev: a distinct adjudicator's recorded ruling unless stated): D1 U-052 (CS-1406) and U-145 NOT
-  filed; D2 leaf-budget staging follows wave order, staged rows in the LEDGER batch record; D3 filed acceptance writes
-  "path line N"; D4 tracked text cites no unpublished SHA (Rev: none); D5 a closed item's leaf section is DELETED when
-  its LEDGER record carries it; D6 CS-1401 visible cards first, D51 over spec clause 6 (Rev: an operator ADR); D8
-  every U-138 batch gate includes tests/test_citation_guard_shapes.py.
-- SESSION 159 D1: a hand-off block is relocated only verbatim, into a text fence at the end of docs/history_notes.md
-  (Route B), never by the kit archive or into a new file; live decision wording is tightened in place. Rev: a kit
-  archive reading one-line "===" headings, a MAIN ORDER naming docs/handoff-archive/, or framed headings here, then
-  an adjudicator.
-- SESSION 158: D1 to D6 in force (CS-1394, CS-1395, CS-1360, CS-1390, the mocked UI audits, CS-1362); THE 159 BASE
-  lines 168-185.
-- SESSIONS 156 (D1-D9, D5 CS-1379's) AND 157 (D1-D7, D3 CS-1397's), one line by D80; wording, Rev: THE 158 BASE.
-  Kept: 156 D2 each push sets CLOCKSPEED_PYTHON to the .venv python, forward-slash drive path, never persisted (Rev:
-  it back on the pins, or CS-1387); 156 D7 CS-484's frozen-file edit DENIED (Rev: that record's three conditions);
-  157 D2 a false LEDGER CLOSED is corrected by a later NOT A COMPLETION record, never an edit (Rev: none); 157 D7 no
-  clause is built before its gaps are adjudicated.
-- SESSIONS 150 TO 155 and OLDER FENCES (S0, S0b, A-S12a, SUITE-GATE, CS-1283 to CS-1329, CS-700 gate design):
-  wording at THE 156 BASE and U5 BASE. The most-hit list: THE 159 BASE, lines 201-205 (CS-1321 route A, CS-1302,
-  CS-1344, CS-1371, CS-1380 and more).
+=== DECISIONS IN FORCE ("Rev:" what reverses it; full wording: THE 165 BASE and the bases it names) ===
+- SESSION 166 (distinct adjudicators; Rev: a distinct adjudicator's recorded ruling; wording: each LEDGER record):
+  CS-1413 CLOSE; CS-1439 CLOSE, the repaint focus loss an accepted regression (CS-1453); the W2-F01, W2-G1-R1 and
+  W2-G2-R1 filings; ADR 0028 ACCEPT WITH CHANGES (S2 and S3 in one commit); CS-454.2 HOLD-CARRY (W3 whole, the a7d5
+  candidate kept; LAND-PART and an in-wave R2 refused); W3-F03's row shape (this /done; its verdict pass grades it).
+- SESSIONS 165 TO 156, 150 TO 155 and OLDER FENCES: wording and each Rev at THE 165 BASE (DECISIONS IN FORCE),
+  unchanged. MOST-HIT: the git branch -D fence: archive ref, read back, compare-and-delete (CS-1449); 161 D4 tracked
+  text cites no unpublished SHA (Rev: none); 161 D5 a closed item's leaf section is DELETED when its LEDGER record
+  carries it; 159 D1 a hand-off block is relocated only verbatim, into a text fence at the end of
+  docs/history_notes.md, never by the kit archive; 156 D2 each push sets CLOCKSPEED_PYTHON to the .venv python, never
+  persisted; 157 D2 a false LEDGER CLOSED is corrected by a later NOT A COMPLETION record, never an edit (Rev: none).
 - OWN WORDS; PRODUCT BEFORE PROCESS; CLAUDE.md never condensed to fit FLEET-COMMON and governing where it differs;
   PRODUCT rulings: wording and each Rev at THE 159 BASE, lines 206-208.
 - HARD RULES: no merge-commit landing; never raise a tier2 timeout or the 420/480 pin; never re-dispatch
@@ -262,28 +257,22 @@ KIT v33 (CS-1447; OPERATIONS 12.7); never edit a kit file. Commits and pushes th
 - READ BEFORE THE FIRST BRIEF, LANDING OR TRACKED WRITE: THE 159 BASE, lines 214-241, that block whole (`git cherry`
   signs, gitlock verbs, reading CI, the CS-1383 re-pin, its ALSO LIVE line and the rest).
 - WAVE STATE: read, reconciled at first act. Closed = LEDGER record, no ROADMAP line; landed = on main by content, not subject or cherry; in flight = git branch --list. Every /done rewrites whole from tree, never carried forward unchanged.
-
 === THE CHANNEL AND EXTERNAL CONDITIONS ===
-KIT v33 (ORDER 2026-11-27-1618; CS-1447): G3-FIX item 1 steps a-d read back (enforce_admins false, contexts
-[fleet-identity-guard], the rest unchanged); step e read back at the a4da89b7 and b11dc968 pushes (accepted with the
-bypass line, the identity guard green, no GH006). OWED: step e rides the next batched ANSWER, with CS-1358's when it
-lands. SENT, each 1 of 1 in the
-delivery record, never re-send: 2026-11-14 11:30 (MAIN 0931); 11-15 05:17 (kit v31); 11-16 20:37 (MAIN 2005); 11-16
-22:45 (MAIN 2145) and 11-27 23:00 (MAIN 2239 FIX): delivery rows only, no outbox copy, do not recreate; 11-17 05:02 and
-07:04 (kit v32; 07:04 supersedes); 11-28 04:47 (v33 NOT ADOPTED; no cap-log row) and 15:55 (v33 ADOPTED, G3-FIX item 1,
-CS-1361, CS-1390; supersedes 04:47); 11-29 14:30 (W48 1415); 11-30 01:04 (1512, W48 CS-1 to CS-4; supersedes 14:30's
-lines); earlier: THE 157 BASE, CHANNEL. Never answer an answer. MAIN's 13:16 RULING: no reply. Cap 12 a day.
-WAITING ON: MAIN's v27 retry path; CS-1231's gate (a kit newer than v33); the 0647, 0420 and CS-815 FIXes in a kit
-version; MAIN's answers to the 1213 FIX and S5; CS-1318's evidence; host RAM; CS-1366's
-restarted window (NEXT ACTION 4); the operator's Node ADR (CS-G11).
+KIT v33 G3-FIX item 1: steps a-d and e read back (THE 165 BASE, CHANNEL). OWED: step e rides the next batched
+ANSWER, with CS-1358's when it lands. SENT, each 1 of 1 in the delivery record, never re-send: 11-29 14:30 (W48 1415); 11-30 01:04 (1512, W48 CS-1
+to CS-4); 11-30 05:01 (kit v34 ADOPTED); 12-04 05:08 (kit v35 NOT ADOPTED, suite red);
+earlier, the delivery-row-only 11-16 22:45 and 11-27 23:00 included (do not recreate): THE 165 BASE, CHANNEL. Never
+answer an answer. MAIN's 13:16 RULING: no reply. Cap 12 a day.
+WAITING ON: MAIN's v27 retry path; CS-1231's gate (a graded kit newer than v33); the 0647, 0420 and CS-815 FIXes in a
+kit version; MAIN's answers to the 1213 FIX and S5; CS-1318's evidence; host RAM; CS-1366's restarted window (NEXT
+ACTION 4); the operator's Node ADR (CS-G11); the operator's A6 re-run (CS-909).
 
-REPORT (one line by D80): the session 165 /done's steps 0 to 6 are its 2026-11-30 CS-1413 and CS-1452 record in
-docs/LEDGER.md.
+REPORT (one line by D80): the session 166 /done's steps 0 to 6 are its 2026-12-04 CS-1452 record in docs/LEDGER.md.
 PUSH: push of this commit pending at write time; push result and CI UNREAD - the next session's first act reads the
 remote ref against this HEAD and the CI run.
 
 === READ FIRST ===
 CLAUDE.md; memory/MEMORY.md; WAKEUP_NOTES.md; docs/ARCHITECTURE.md; .claude/commands/done.md; docs/OPERATIONS.md
 sections 10 and 12; tools/headless-queue.md; THE W2 PLAN; docs/item_notes/wave-plan.md and the unit's leaf; ROADMAP.md
-and docs/LEDGER.md (2026-11-30 first); the bases for any shortened item. Then run: python tools/inbox_watch.py
-(listing never acks)
+and docs/LEDGER.md (2026-12-04 first); the bases for any shortened item. Then run:
+python tools/inbox_watch.py (listing never acks)
