@@ -327,7 +327,6 @@ CS-1366 - MAIN FLEET-9: read back zero live-state or timing failures in gated ru
 CS-1409 - the session 159 plan's accepted rows are in no tracked file: file each as a line and a leaf section, and add the wave annex - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1411 - a session has no stated wave size, push count or exit measurement, so each wave is sized by guess and pays the whole suite several times - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1412 - the wave annex gives no writer order for a file several slices write, so two builders of one group can be handed the same file - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
-CS-1413 - a hand-off behind HEAD costs a session: open the next-action block with a WAVE STATE stanza and reconcile it from the tree at every start - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1414 - a new tracked file with no provenance row is found only by the wave's one push: name new files per slice and stamp them at each group landing - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1451 - MAIN W48 CS-3: a filing record's adversary pass runs after its first commit, so fixes land as same-day correction commits - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
 CS-1452 - MAIN W48 CS-4: no /done line burns the plan down; write units done of 501, units per session, sessions left - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`

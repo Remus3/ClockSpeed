@@ -1060,38 +1060,6 @@ Hub chains (order read from the plan's wave lists; U-141 fills the annex chain c
 Write-list:
 - U-141 (one part): `docs/item_notes/wave-plan.md`
 
-## CS-1413
-
-### Acceptance
-
-1. Byte room, checked before any edit (D80, D129 - verify only, no new ruling): the writer prints `CS-NEXT-SESSION.txt <before> + <stanza bytes> + <rule line bytes> = <after> / 25000`, newlines counted, and writes only if `<after>` is under 25000. That printed line is the read-back. `grep -c "S0 RULING 3" CS-NEXT-SESSION.txt` is supporting evidence only: it prints 1 at HEAD 30157505 (CS-NEXT-SESSION.txt line 93; line 265 carries the different token `S0R3`, which that grep does not see), and 0 says the session 159 /done dropped open item 14, not that the bytes were freed.
-2. If clause 1 does not fit, the route is D80's and nothing else: the session 156 and 157 decision blocks become one line that keeps each still-binding gist and its Rev clause (at least 156 D2, 156 D7, 157 D2, 157 D7) and points at THE 158 BASE; if that is not enough, the /done report block becomes one line pointing at its docs/LEDGER.md record. Negative: no hand-off block is copied into docs/history_notes.md, no file is created, and `ops/fleet_kit/fleet_done.py archive --apply` is not run. The record cites D80.
-3. The stanza sits directly under the `=== THE SINGLE NEXT ACTION` heading line and above item 0, exactly 8 lines, at most 800 bytes, with these labels in this order:
-   `WAVE STATE - a hint; ROADMAP.md, docs/LEDGER.md and git by content win; record any difference.`
-   `WAVE: <wave id from docs/item_notes/wave-plan.md>`
-   `PHASE: <entry|built|adjudicated|landed|pushed|ci-read>`
-   `LANDED NOT CLOSED: <item ids, or none>`
-   `IN FLIGHT: <item id on branch <name>; ..., or none>`
-   `PUSH: <pending|landed|blocked by a test|left local by a done.md stop>`
-   `LANE: <scope name from config/lane_scopes.json, or none>`
-   `NEXT WAVE: <wave id>`
-   Check: a scratch script prints `stanza lines 8, bytes B (max 800), labels ok, position ok`.
-4. Negative: the stanza holds no closed id (docs/LEDGER.md owns those), no commit id or short hex token, no worktree agent id (a branch is named by its item-named branch, or in words as the hand-off already does), no backticked gitignored path. The commit passes the pre-commit gate and the citation gate (`tools/sha_citation_gate.py`) with no allow row added.
-5. Reconcile at entry (D79: the entry step reads the stanza, then applies the fetch and fast-forward rule): an item is closed only if docs/LEDGER.md holds its closure record and ROADMAP.md holds no line for it; landed only if its change is on main by content, never by subject or by `git cherry` sign alone; in flight only if `git branch --list <name>` prints the branch. Every difference is one line in that session's first docs/LEDGER.md record and the tree's answer is acted on. Home of this rule (decision on the adversary's finding: docs/OPERATIONS.md and done.md stay barred by clause 9 and no other spec carries a stanza step; lifting the done.md bar was the alternative and lost to D99's "done.md unchanged"): ONE line in the hand-off's `=== BRIEF RULES AND TRAPS` block, beginning `- WAVE STATE:`, at most 240 bytes, giving the three tests in short form and the two moments - read and reconciled at the first act, rewritten whole from the tree by every /done (the wave end), never carried forward unchanged. /done carries the rule line itself forward verbatim (FLEET item 5). Check: `grep -c "^- WAVE STATE:" CS-NEXT-SESSION.txt` prints 1.
-6. Dry resume, positive: at the start of the session after this unit a read-only agent, given the tree and no transcript, names the wave and the next slice; it matches what the stanza's writer recorded in the wave-end record. Dry resume, negative: on a scratch copy whose stanza lists under LANDED NOT CLOSED an id that has a closure record, the same agent reports `stanza differs: <id> is closed` and names the slice the tree implies.
-7. Every wave end writes one docs/LEDGER.md record headed `### <date> - WAVE <id> END - NOT A COMPLETION RECORD. NOTHING CLOSED BY THIS RECORD.` whose body names, in prose lines that do not open with an id: what closed (each by its own record), what is landed and not closed, what returned to a later wave. This is the ONE heading form of a wave-end record, with no item id (precedent docs/LEDGER.md line 2745); U-140's decided fallback for a first wave end before this unit lands uses it too, and that spec's spelling with an item id is superseded here. This unit writes the first one. `tests/test_ledger_entry_shape.py` passes and `.venv/Scripts/python.exe tools/drift_guard.py` exits 0.
-8. The stanza survives /done: the hand-off that session's /done writes has `grep -c "^WAVE STATE - " CS-NEXT-SESSION.txt` equal to 1 and `grep -c "^- WAVE STATE:" CS-NEXT-SESSION.txt` equal to 1, its eight lines re-derived from the tree, `wc -c` under 25000, 7-bit ASCII and LF, and `ops/fleet_kit/fleet_done.py mark` succeeds.
-9. Negative: `git diff --stat <base> HEAD -- CLAUDE.md .claude/commands/done.md docs/history_notes.md docs/OPERATIONS.md` prints nothing.
-
-### Filed 2026-11-24 by the session 161 wave 0 filing
-
-Plan key: U-142. Class: process. Lane flag: false (not eligible: the hand-off and the ledger are written in the main checkout only). Planned minutes: 90.
-Depends on: CS-1409 part 6 (U-138.6).
-Wave: W0b, merger track.
-Hub chains (order read from the plan's wave lists; U-141 fills the annex chain column): `CS-NEXT-SESSION.txt`, W0b merger-track order U-138.6, U-142, U-147, CS-1366; a /done applies U-151.2, U-157 and U-152 in that order.
-Write-list:
-- U-142 (one part): `CS-NEXT-SESSION.txt`, `docs/LEDGER.md`
-
 ## CS-1414
 
 ### Acceptance

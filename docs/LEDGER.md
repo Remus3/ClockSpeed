@@ -75,6 +75,57 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-03 - CS-1413 - CLOSED: the WAVE STATE stanza and its rule line in the hand-off - clauses 1 to 9 MET, clause 6 both arms by one read-only agent at session 166 start
+Verification: `CS-NEXT-SESSION.txt` (the eight-line stanza under its next-action heading and the one "- WAVE STATE:"
+line in BRIEF RULES AND TRAPS), the frozen checker stanza_check.py in the sidecar Scratch folder s163/cs1413 (its
+sha256 in the 2026-11-25 CS-1413 record, re-read equal), `tests/test_ledger_entry_shape.py`, `tools/drift_guard.py`
+and `tools/sha_citation_gate.py`. The acceptance graded prose and a hand-off by reading, so no test is named for this
+item alone.
+READER. A distinct adjudicator of session 166 that authored, specified and graded none of the unit, on the tree
+frozen at the kit v34 adoption commit, read through a scratch clone. Its record: the session 166 adjudication file
+cs1413-adjudication.txt in the session scratchpad.
+VERDICT: CLOSE. Clauses 1 to 5, 8 and 9 MET (9 per commit, ruling G7). Clause 7 MET: the WAVE W1 END record of
+2026-11-29 is the one heading form and its correction keeps it; this unit's "writes the first one" stays PRE-EMPTED
+(ruling G5), the condition the session 164 ruling set being met. Clause 6 MET: one cold read-only agent with no
+transcript named wave W2 and slice W2-G1-S3, matching the stanza, the WAVE W1 END record and its correction; on a
+scratch copy with CS-1450 planted under LANDED NOT CLOSED it reported "stanza differs: CS-1450 is closed" and the
+same slice, and the frozen checker printed "FAIL closed_id: CS-1450 is closed", 18 of 19, exit 1 on the plant and
+19 of 19, exit 0 on the pinned control. Checks run this time: the ledger-shape test 11 passed, drift_guard exit 0
+CLEAN, the citation gate exit 0 PASS.
+CLOSING ACTS: the CS-1413 section of docs/item_notes/phase7.md and its ROADMAP.md line deleted (161 D5).
+RESIDUAL: the agent was the same for both arms only by the dispatcher's statement; writer and verifier both read
+the next slice from the hand-off's NEXT ACTION 3 and the wave-plan rows, one shared source; the hand-off wording
+items (kit version read from the manifest, the adj-gaps.txt subfolder, the first dispatch named, lane-0 named or
+pruned) carry to the next /done.
+THE ACCEPTANCE, carried verbatim from `docs/item_notes/phase7.md` before its section was deleted:
+1. Byte room, checked before any edit (D80, D129 - verify only, no new ruling): the writer prints `CS-NEXT-SESSION.txt <before> + <stanza bytes> + <rule line bytes> = <after> / 25000`, newlines counted, and writes only if `<after>` is under 25000. That printed line is the read-back. `grep -c "S0 RULING 3" CS-NEXT-SESSION.txt` is supporting evidence only: it prints 1 at HEAD 30157505 (CS-NEXT-SESSION.txt line 93; line 265 carries the different token `S0R3`, which that grep does not see), and 0 says the session 159 /done dropped open item 14, not that the bytes were freed.
+2. If clause 1 does not fit, the route is D80's and nothing else: the session 156 and 157 decision blocks become one line that keeps each still-binding gist and its Rev clause (at least 156 D2, 156 D7, 157 D2, 157 D7) and points at THE 158 BASE; if that is not enough, the /done report block becomes one line pointing at its docs/LEDGER.md record. Negative: no hand-off block is copied into docs/history_notes.md, no file is created, and `ops/fleet_kit/fleet_done.py archive --apply` is not run. The record cites D80.
+3. The stanza sits directly under the `=== THE SINGLE NEXT ACTION` heading line and above item 0, exactly 8 lines, at most 800 bytes, with these labels in this order:
+   `WAVE STATE - a hint; ROADMAP.md, docs/LEDGER.md and git by content win; record any difference.`
+   `WAVE: <wave id from docs/item_notes/wave-plan.md>`
+   `PHASE: <entry|built|adjudicated|landed|pushed|ci-read>`
+   `LANDED NOT CLOSED: <item ids, or none>`
+   `IN FLIGHT: <item id on branch <name>; ..., or none>`
+   `PUSH: <pending|landed|blocked by a test|left local by a done.md stop>`
+   `LANE: <scope name from config/lane_scopes.json, or none>`
+   `NEXT WAVE: <wave id>`
+   Check: a scratch script prints `stanza lines 8, bytes B (max 800), labels ok, position ok`.
+4. Negative: the stanza holds no closed id (docs/LEDGER.md owns those), no commit id or short hex token, no worktree agent id (a branch is named by its item-named branch, or in words as the hand-off already does), no backticked gitignored path. The commit passes the pre-commit gate and the citation gate (`tools/sha_citation_gate.py`) with no allow row added.
+5. Reconcile at entry (D79: the entry step reads the stanza, then applies the fetch and fast-forward rule): an item is closed only if docs/LEDGER.md holds its closure record and ROADMAP.md holds no line for it; landed only if its change is on main by content, never by subject or by `git cherry` sign alone; in flight only if `git branch --list <name>` prints the branch. Every difference is one line in that session's first docs/LEDGER.md record and the tree's answer is acted on. Home of this rule (decision on the adversary's finding: docs/OPERATIONS.md and done.md stay barred by clause 9 and no other spec carries a stanza step; lifting the done.md bar was the alternative and lost to D99's "done.md unchanged"): ONE line in the hand-off's `=== BRIEF RULES AND TRAPS` block, beginning `- WAVE STATE:`, at most 240 bytes, giving the three tests in short form and the two moments - read and reconciled at the first act, rewritten whole from the tree by every /done (the wave end), never carried forward unchanged. /done carries the rule line itself forward verbatim (FLEET item 5). Check: `grep -c "^- WAVE STATE:" CS-NEXT-SESSION.txt` prints 1.
+6. Dry resume, positive: at the start of the session after this unit a read-only agent, given the tree and no transcript, names the wave and the next slice; it matches what the stanza's writer recorded in the wave-end record. Dry resume, negative: on a scratch copy whose stanza lists under LANDED NOT CLOSED an id that has a closure record, the same agent reports `stanza differs: <id> is closed` and names the slice the tree implies.
+7. Every wave end writes one docs/LEDGER.md record headed `### <date> - WAVE <id> END - NOT A COMPLETION RECORD. NOTHING CLOSED BY THIS RECORD.` whose body names, in prose lines that do not open with an id: what closed (each by its own record), what is landed and not closed, what returned to a later wave. This is the ONE heading form of a wave-end record, with no item id (precedent docs/LEDGER.md line 2745); U-140's decided fallback for a first wave end before this unit lands uses it too, and that spec's spelling with an item id is superseded here. This unit writes the first one. `tests/test_ledger_entry_shape.py` passes and `.venv/Scripts/python.exe tools/drift_guard.py` exits 0.
+8. The stanza survives /done: the hand-off that session's /done writes has `grep -c "^WAVE STATE - " CS-NEXT-SESSION.txt` equal to 1 and `grep -c "^- WAVE STATE:" CS-NEXT-SESSION.txt` equal to 1, its eight lines re-derived from the tree, `wc -c` under 25000, 7-bit ASCII and LF, and `ops/fleet_kit/fleet_done.py mark` succeeds.
+9. Negative: `git diff --stat <base> HEAD -- CLAUDE.md .claude/commands/done.md docs/history_notes.md docs/OPERATIONS.md` prints nothing.
+THE FILING NOTE, carried verbatim (its heading read `Filed 2026-11-24 by the session 161 wave 0 filing`):
+Plan key: U-142. Class: process. Lane flag: false (not eligible: the hand-off and the ledger are written in the main checkout only). Planned minutes: 90.
+Depends on: CS-1409 part 6 (U-138.6).
+Wave: W0b, merger track.
+Hub chains (order read from the plan's wave lists; U-141 fills the annex chain column): `CS-NEXT-SESSION.txt`, W0b merger-track order U-138.6, U-142, U-147, CS-1366; a /done applies U-151.2, U-157 and U-152 in that order.
+Write-list:
+- U-142 (one part): `CS-NEXT-SESSION.txt`, `docs/LEDGER.md`
+Per 161 D5 and `docs/item_notes.md`: the ROADMAP line is removed and the `docs/item_notes/phase7.md` section deleted, its
+acceptance and filing notes carried here.
+
 ### 2026-11-30 - CS-1413 and CS-1452 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 165 /done: its steps 0 to 6, the WAVE STATE stanza re-derived to W2, the standing lines restored and the first PLAN BURN-DOWN line
 Verification: `CS-NEXT-SESSION.txt` (SESSION: 166), this record; `tests/test_done_ritual_arms.py`,
 `tests/test_ledger_entry_shape.py`, `tests/test_tier1_budget.py` and `tests/test_dated_headings.py`. This record closes
