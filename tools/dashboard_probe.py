@@ -134,6 +134,7 @@ import argparse
 import contextlib
 import json
 import os
+import re
 import signal
 import ssl
 import subprocess
@@ -265,6 +266,17 @@ HEALTH_PATH: Final = health.ENDPOINT
 #: the two cannot disagree about which request path serves the page.
 DOCUMENT_PATH: Final = next(
     request for request, (name, _type) in server.STATIC_ROUTES.items() if name == "index.html"
+)
+
+#: The panel module the DOM leg also asks for (CS-1439). The Endpoints and World
+#: sections moved out of the document into it, so nine of the ids the page script
+#: writes into are declared by ``.id = "<literal>"`` assignments in this file and
+#: by no markup. Read from the server's own static table, like the document, so
+#: the two cannot disagree about which request path serves it.
+MODULE_PATH: Final = next(
+    request
+    for request, (name, _type) in server.STATIC_ROUTES.items()
+    if name == "panel_diagnostics.js"
 )
 
 #: The JSON keys asserted, as key paths into the parsed body, each with the
@@ -488,6 +500,33 @@ def document_ids(document: str) -> frozenset[str]:
     collector.feed(document)
     collector.close()
     return frozenset(collector.found)
+
+
+#: A JavaScript block comment, removed before ids are read so prose that quotes an
+#: assignment declares nothing.
+_SCRIPT_COMMENT: Final = re.compile(r"/\*[\s\S]*?\*/")
+
+#: An id assigned a string LITERAL: ``node.id = "name"``. A comparison (``==``) and
+#: an assignment from a variable are not matches - a built id is not a declared one.
+_SCRIPT_ID: Final = re.compile(r'\.id\s*=\s*"([^"\\]+)"')
+
+
+def script_ids(script: str) -> frozenset[str]:
+    """Every element id a script declares by assigning a string literal to ``.id``.
+
+    THE MODULE-BUILT HALF OF THE DECLARED SET (CS-1439). A node the page script
+    writes into can be declared by the document or built by a panel module, and
+    the module builds each of its ids by a literal assignment precisely so this
+    function can read them: an id assembled from pieces could not be found here
+    and would read as absent. Comments come out first.
+
+    Args:
+        script: The script's text, decoded.
+
+    Returns:
+        The ids. Empty for text that assigns none.
+    """
+    return frozenset(_SCRIPT_ID.findall(_SCRIPT_COMMENT.sub(" ", script)))
 
 
 def follow_path(payload: object, path: tuple[str, ...]) -> tuple[bool, object]:
@@ -1028,17 +1067,25 @@ def dom_stage(options: Options, backends: Backends) -> tuple[Finding, ...]:
     """Assert the named DOM nodes against the live document.
 
     WHAT THIS PROVES AND WHAT IT DOES NOT, stated so nobody upgrades it later.
-    It proves the document was SERVED and carries every node the page script
-    reaches for. It does NOT prove the script ran - the served markup holds the
-    empty states rather than any value. The screenshot leg is what would show
-    the page filled in, and that leg cannot decide because it needs a browser.
+    It proves the document and the diagnostics module were SERVED and that
+    together they declare every node the page script reaches for. It does NOT
+    prove the script ran - the served markup holds the empty states rather than
+    any value. The screenshot leg is what would show the page filled in, and that
+    leg cannot decide because it needs a browser.
+
+    THE MODULE IS A SECOND EXCHANGE (CS-1439). Nine of the required ids are built
+    by ``panel_diagnostics.js`` by literal assignment, so each id is graded
+    against the document's ids UNIONED with the module's. A dead or wrong-typed
+    module exchange is one finding naming the module, and the ids are then graded
+    against the document alone - so the nine read absent and the run cannot pass
+    on a module it never read.
 
     Args:
         options: What the operator asked for.
         backends: The injected effects.
 
     Returns:
-        One finding for the exchange, then one per required node.
+        One finding for each exchange, then one per required node.
     """
     exchange = backends.fetch(options.port, DOCUMENT_PATH, options.request_deadline_s)
     html_type = server.STATIC_ROUTES[DOCUMENT_PATH][1]
@@ -1046,7 +1093,14 @@ def dom_stage(options: Options, backends: Backends) -> tuple[Finding, ...]:
     if exchange.error or exchange.status != contract.HTTP_OK:
         return (*findings, _skipped("dom", "the required nodes", "the exchange did not stand"))
 
+    module = backends.fetch(options.port, MODULE_PATH, options.request_deadline_s)
+    script_type = server.STATIC_ROUTES[MODULE_PATH][1]
+    module_finding = _exchange_finding(MODULE_PATH, module, script_type)
+    findings.append(module_finding)
+
     present = backends.find_ids(exchange.body)
+    if module_finding.verdict == PASS:
+        present = present | script_ids(module.body)
     # THE LIVE CONTROL, against the same document every node below is graded in.
     findings.append(
         _arm(

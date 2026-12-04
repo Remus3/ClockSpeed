@@ -181,6 +181,59 @@ def document(*, ids: Iterable[str] | None = None) -> str:
     return f"<!doctype html><html><body>{nodes}</body></html>"
 
 
+#: The three headings the diagnostics module names beside the nine ids the page
+#: script writes into.
+MODULE_HEADING_IDS: Final = ("h-endpoints", "h-world", "h-unmodeled")
+
+#: An id no page and no module declares, planted to prove an arm can go red.
+PLANTED_MISSING_ID: Final = "clockspeed-probe-planted-missing"
+
+
+def _read_web(name: str) -> str:
+    """One shipped web asset, as text.
+
+    Args:
+        name: The file name under the web directory.
+
+    Returns:
+        The text.
+    """
+    return (config.default_web_dir() / name).read_text(encoding="utf-8")
+
+
+#: The required ids the page document does NOT declare: the ones the diagnostics
+#: module builds. DERIVED from the shipped page, so a page that takes one back
+#: moves this set by itself and the arms below follow.
+PANEL_BUILT_IDS: Final = tuple(
+    node
+    for node in probe_module.REQUIRED_NODE_IDS
+    if node not in probe_module.document_ids(_read_web("index.html"))
+)
+
+
+def module_script(*, ids: Iterable[str] | None = None) -> str:
+    """A served diagnostics module assigning the given ids by literal.
+
+    Args:
+        ids: The ids to assign, defaulting to every one the page leaves to it.
+
+    Returns:
+        The script text.
+    """
+    built = PANEL_BUILT_IDS if ids is None else tuple(ids)
+    lines = "".join(f'  node.id = "{name}";\n' for name in built)
+    return f"(function () {{\n{lines}}})();\n"
+
+
+def script_type() -> str:
+    """The content type the server declares for the diagnostics module.
+
+    Returns:
+        The type, read from the server's own static table.
+    """
+    return server.STATIC_ROUTES[probe_module.MODULE_PATH][1]
+
+
 def ok_exchange(body: str, content_type: str) -> probe_module.Exchange:
     """A completed 200.
 
@@ -259,14 +312,18 @@ def wired(
     page: str | None = None,
     health_exchange: probe_module.Exchange | None = None,
     page_exchange: probe_module.Exchange | None = None,
+    module: str | None = None,
+    module_exchange: probe_module.Exchange | None = None,
 ) -> FakeWire:
-    """A wire that answers both paths the probe asks for.
+    """A wire that answers all three paths the probe asks for.
 
     Args:
         body: The health body, or None for a good one.
         page: The served page, or None for a good one.
         health_exchange: A whole exchange to use for health, overriding ``body``.
         page_exchange: A whole exchange to use for the page, overriding ``page``.
+        module: The served diagnostics module, or None for a good one.
+        module_exchange: A whole exchange to use for the module, overriding ``module``.
 
     Returns:
         The wire.
@@ -277,6 +334,8 @@ def wired(
             or ok_exchange(body if body is not None else health_body(), server.CONTENT_TYPE_JSON),
             probe_module.DOCUMENT_PATH: page_exchange
             or ok_exchange(page if page is not None else document(), html_type()),
+            probe_module.MODULE_PATH: module_exchange
+            or ok_exchange(module if module is not None else module_script(), script_type()),
         }
     )
 
@@ -558,6 +617,72 @@ def test_a_dead_page_fetch_is_a_transport_failure_not_a_dom_failure() -> None:
     assert report.code == probe_module.EXIT_TRANSPORT
 
 
+def _page_without_the_module_ids() -> str:
+    """A served page declaring only what the shipped page itself declares."""
+    kept = [node for node in probe_module.REQUIRED_NODE_IDS if node not in PANEL_BUILT_IDS]
+    return document(ids=kept)
+
+
+def test_the_module_is_asked_for_as_a_second_exchange() -> None:
+    wire = wired()
+    run(wire=wire)
+    assert wire.asked.count(probe_module.MODULE_PATH) == 1
+    assert wire.asked.index(probe_module.MODULE_PATH) > wire.asked.index(probe_module.DOCUMENT_PATH)
+
+
+def test_ids_the_module_builds_are_graded_in_the_union_with_the_document() -> None:
+    report = run(wire=wired(page=_page_without_the_module_ids()))
+    assert report.code == probe_module.EXIT_PASS, probe_module.render(report)
+
+
+def test_an_id_neither_the_page_nor_the_module_declares_is_a_dom_failure() -> None:
+    dropped = PANEL_BUILT_IDS[0]
+    report = run(
+        wire=wired(
+            page=_page_without_the_module_ids(),
+            module=module_script(ids=PANEL_BUILT_IDS[1:]),
+        )
+    )
+    rendered = probe_module.render(report)
+    assert (report.code, f'id="{dropped}"' in rendered) == (probe_module.EXIT_DOM, True)
+
+
+def test_the_shipped_page_and_module_satisfy_the_dom_stage() -> None:
+    wire = wired(page=_read_web("index.html"), module=_read_web("panel_diagnostics.js"))
+    report = run(wire=wire)
+    assert report.code == probe_module.EXIT_PASS, probe_module.render(report)
+
+
+def test_a_dead_module_exchange_is_one_failure_naming_the_module() -> None:
+    report = run(
+        wire=wired(page=_page_without_the_module_ids(), module_exchange=dead_exchange()),
+    )
+    named = [
+        finding
+        for finding in report.findings
+        if finding.verdict == probe_module.FAIL and probe_module.MODULE_PATH in finding.name
+    ]
+    graded_alone = [
+        finding
+        for finding in report.findings
+        if finding.verdict == probe_module.FAIL and finding.name.startswith("the document declares")
+    ]
+    assert (len(named), len(graded_alone)) == (1, len(PANEL_BUILT_IDS))
+    assert report.code == probe_module.EXIT_TRANSPORT
+
+
+def test_a_wrong_typed_module_exchange_is_one_failure_naming_the_module() -> None:
+    wrong = ok_exchange(module_script(), html_type())
+    report = run(wire=wired(page=_page_without_the_module_ids(), module_exchange=wrong))
+    named = [
+        finding
+        for finding in report.findings
+        if finding.verdict == probe_module.FAIL and probe_module.MODULE_PATH in finding.name
+    ]
+    assert len(named) == 1
+    assert report.code == probe_module.EXIT_DOM
+
+
 def test_a_non_200_health_answer_is_a_json_failure_not_a_transport_failure() -> None:
     refusal = probe_module.Exchange(
         status=contract.HTTP_UNAVAILABLE,
@@ -722,19 +847,82 @@ def test_the_probe_source_measures_deadlines_on_a_monotonic_clock() -> None:
     )
 
 
+def unasked_nodes(required: Iterable[str], script_text: str) -> list[str]:
+    """The required ids the page script never reaches for by name.
+
+    Args:
+        required: The ids to look for.
+        script_text: The page script and the diagnostics module, together.
+
+    Returns:
+        The ids no quoted name in the text matches.
+    """
+    return [node for node in required if f'"{node}"' not in script_text]
+
+
+def undeclared_nodes(required: Iterable[str], page_text: str, module_text: str) -> list[str]:
+    """The required ids neither the page nor the module declares.
+
+    Args:
+        required: The ids to look for.
+        page_text: The page markup.
+        module_text: The diagnostics module.
+
+    Returns:
+        The ids in neither ``document_ids(page)`` nor ``script_ids(module)``.
+    """
+    declared = probe_module.document_ids(page_text) | probe_module.script_ids(module_text)
+    return [node for node in required if node not in declared]
+
+
 def test_the_required_nodes_are_the_ones_the_page_script_asks_for() -> None:
-    script = (config.default_web_dir() / "app.js").read_text(encoding="utf-8")
-    unasked = [node for node in probe_module.REQUIRED_NODE_IDS if f'"{node}"' not in script]
+    script = _read_web("app.js") + "\n" + _read_web("panel_diagnostics.js")
+    unasked = unasked_nodes(probe_module.REQUIRED_NODE_IDS, script)
     assert unasked == [], (
-        f"every required id must be one app.js reaches for by name; these are not: {unasked}"
+        "every required id must be one app.js or the diagnostics module reaches for "
+        f"by name; these are not: {unasked}"
     )
 
 
 def test_the_required_nodes_are_all_declared_by_the_page_it_grades() -> None:
-    page = (config.default_web_dir() / "index.html").read_text(encoding="utf-8")
-    declared = probe_module.document_ids(page)
-    missing = [node for node in probe_module.REQUIRED_NODE_IDS if node not in declared]
+    missing = undeclared_nodes(
+        probe_module.REQUIRED_NODE_IDS,
+        _read_web("index.html"),
+        _read_web("panel_diagnostics.js"),
+    )
     assert missing == []
+
+
+def test_a_planted_missing_id_reddens_the_asked_for_arm() -> None:
+    script = _read_web("app.js") + "\n" + _read_web("panel_diagnostics.js")
+    planted = (*probe_module.REQUIRED_NODE_IDS, PLANTED_MISSING_ID)
+    assert unasked_nodes(probe_module.REQUIRED_NODE_IDS, script) == []
+    assert unasked_nodes(planted, script) == [PLANTED_MISSING_ID]
+
+
+def test_a_planted_missing_id_reddens_the_declared_arm() -> None:
+    page = _read_web("index.html")
+    module = _read_web("panel_diagnostics.js")
+    planted = (*probe_module.REQUIRED_NODE_IDS, PLANTED_MISSING_ID)
+    assert undeclared_nodes(probe_module.REQUIRED_NODE_IDS, page, module) == []
+    assert undeclared_nodes(planted, page, module) == [PLANTED_MISSING_ID]
+
+
+def test_the_ids_the_module_builds_are_the_nine_the_page_left_it_and_three_headings() -> None:
+    built = probe_module.script_ids(_read_web("panel_diagnostics.js"))
+    assert built == frozenset(PANEL_BUILT_IDS) | frozenset(MODULE_HEADING_IDS)
+    assert len(PANEL_BUILT_IDS) == len(built) - len(MODULE_HEADING_IDS)
+
+
+def test_script_ids_reads_a_literal_assignment_and_nothing_else() -> None:
+    text = (
+        'a.id = "kept";\n'
+        '/* b.id = "commented"; */\n'
+        "c.id = built;\n"
+        'if (d.id == "compared") { return; }\n'
+    )
+    assert probe_module.script_ids(text) == frozenset({"kept"})
+    assert probe_module.script_ids("var x = 1;") == frozenset()
 
 
 def test_the_value_shape_renderer_never_reproduces_string_content() -> None:
