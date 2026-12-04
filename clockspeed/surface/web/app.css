@@ -305,6 +305,16 @@ h3 {
 }
 
 /*
+  CS-1439 repair: the Diagnostics panel holds two group sections (Endpoints, World) in one
+  card, and h2 carries no top margin, so they touched. The rule is scoped to the class the
+  module sets on its own sections and spaces them as .panel and h3 space theirs. A bare
+  sibling-section selector would also reach the Warnings panel's groups.
+*/
+.diag-group + .diag-group {
+  margin-top: 1.5rem;
+}
+
+/*
   THE CHANGING LINE OUTRANKS THE FIXED ONE, and it did not before this rule.
 
   .lede is prose typed into index.html - identical on every load, and already

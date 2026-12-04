@@ -31,6 +31,7 @@ import pytest
 
 from clockspeed.surface.api import pending
 from tests.surface import panel_harness
+from tests.surface.test_panel_advice_layout import parse_rules
 from tests.surface.test_panel_seam import code_only, read_module
 
 if TYPE_CHECKING:
@@ -864,3 +865,85 @@ def test_the_module_registers_one_panel_under_its_id() -> None:
     code = code_only(read_module(MOD))
     assert code.count("registerPanel(") == 1
     assert f'registerPanel("{PANEL_ID}"' in code
+
+
+#: The one class the panel sets on both of its group sections, and the stylesheet rule's selector.
+GROUP_CLASS: Final = "diag-group"
+GROUP_SELECTOR: Final = f".{GROUP_CLASS} + .{GROUP_CLASS}"
+
+#: The sections the module builds: the Endpoints group and the World group.
+GROUP_COUNT: Final = 2
+
+#: The sibling-section selector the UI audit proposed. It would reach the Warnings panel too.
+UNSCOPED_SIBLINGS: Final = re.compile(r"\bsection\s*\+\s*section\b")
+
+#: Room the second group needs above it, in px at the 16px root: 20 to 28 per the re-audit.
+GAP_REM_RANGE: Final = (20 / 16, 28 / 16)
+
+
+def _sheet_rules() -> list[tuple[tuple[str, ...], dict[str, str], str]]:
+    """Every rule of the shipped stylesheet, comments stripped, as ``parse_rules`` returns them."""
+    return parse_rules(panel_harness.WEB_DIR.joinpath("app.css").read_bytes().decode("ascii"))
+
+
+def _rem(value: str | None) -> float:
+    """A ``<n>rem`` length as a number; a missing or non-rem value fails the arm by name."""
+    assert value is not None, "the declaration is absent"
+    match = re.fullmatch(r"(\d*\.?\d+)rem", value)
+    assert match is not None, f"not a rem length: {value!r}"
+    return float(match.group(1))
+
+
+def test_the_two_groups_are_spaced_by_a_scoped_adjacent_sibling_rule() -> None:
+    """CS-1439 repair: the Endpoints and World groups sit 20-28px apart, by one scoped rule.
+
+    A static arm reads the rule, not the computed style; the live re-audit owns the pixels.
+    The rule is keyed on the class the module sets, in the sheet's own rem scale, and it
+    states the same top margin ``.panel`` gives a panel.
+    """
+    rules = _sheet_rules()
+    matching = [
+        declared
+        for selectors, declared, within in rules
+        if within == "" and GROUP_SELECTOR in selectors
+    ]
+    assert len(matching) == 1, GROUP_SELECTOR
+    top = _rem(matching[0].get("margin-top"))
+    low, high = GAP_REM_RANGE
+    assert low <= top <= high, (top, GAP_REM_RANGE)
+    panel = [d["margin"] for s, d, w in rules if w == "" and ".panel" in s and "margin" in d]
+    assert panel, "no .panel margin to compare against"
+    assert _rem(panel[-1].split()[0]) == top, (panel[-1], top)
+
+
+def test_the_module_sets_the_group_class_on_exactly_its_two_sections() -> None:
+    """Both ``section`` elements the module creates carry the class, and nothing else does."""
+    code = code_only(read_module(MOD))
+    sections = code.count('document.createElement("section")')
+    assigned = code.count(f'group.className = "{GROUP_CLASS}";')
+    assert sections == GROUP_COUNT, sections
+    assert assigned == GROUP_COUNT, assigned
+    assert code.count(GROUP_CLASS) == GROUP_COUNT, code.count(GROUP_CLASS)
+
+
+def test_no_rule_spaces_sections_by_sibling_position_alone() -> None:
+    """The unscoped ``section + section`` form is absent: it would also reach Warnings groups."""
+    leaks = [
+        selector
+        for selectors, _declared, _within in _sheet_rules()
+        for selector in selectors
+        if UNSCOPED_SIBLINGS.search(selector)
+    ]
+    assert leaks == [], leaks
+    assert UNSCOPED_SIBLINGS.search(".panel > section + section") is not None
+
+
+def test_the_scoped_rule_names_only_the_group_class_on_both_sides() -> None:
+    """Every rule that joins siblings through the group class names it on both sides."""
+    joined = [
+        selector
+        for selectors, _declared, _within in _sheet_rules()
+        for selector in selectors
+        if GROUP_CLASS in selector
+    ]
+    assert joined == [GROUP_SELECTOR], joined

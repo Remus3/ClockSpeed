@@ -192,6 +192,7 @@
   function endpointsSection(rows) {
     /* The Endpoints group: heading, lede, note and the six-column table. */
     var group = document.createElement("section");
+    group.className = "diag-group";
     var heading = el("h2", null, "Endpoints");
     heading.id = "h-endpoints";
     group.setAttribute("aria-labelledby", "h-endpoints");
@@ -282,6 +283,7 @@
   function worldSection(world, rows) {
     /* The World group: heading, note, facts, the counts table and the unmodelled note. */
     var group = document.createElement("section");
+    group.className = "diag-group";
     var heading = el("h2", null, "World");
     heading.id = "h-world";
     group.setAttribute("aria-labelledby", "h-world");
