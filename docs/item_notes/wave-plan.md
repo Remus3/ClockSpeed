@@ -28,6 +28,23 @@ acceptance while it is open, its `docs/LEDGER.md` record once closed.
 
 Re-pack tools: <sidecars>/CS/plan-s159-tools/ - the five plan files of planning session 159, sha256 values in their docs/LEDGER.md copy record.
 
+## Grading and pace - filed 2026-12-04 for CS-W49-2 and CS-W49-3
+
+**Grade a group before it lands (CS-W49-2).** A group's slices are graded by a distinct
+reviewer - never a slice's builder - against the group's acceptance and each slice's
+Write-list cell, BEFORE the group-landing commit. A finding is repaired before the landing.
+A group's repair row (`-R1`) is then filed only for what that grade missed, and names the
+grade it escaped. Why: both W2 groups landed and then needed a same-day repair row
+(W2-G1-R1, W2-G2-R1). Met when W3 lands a group graded before landing with no R1 row.
+
+**Units-per-session floor (CS-W49-3).** The floor is 5 units closed per session. Each
+`/done` hand-off reads the session's closed-unit count. Once two hand-offs in a row read
+under the floor, the next session's first dispatch cuts ledger, record and other work that
+closes no unit until a hand-off reads at or above it. Why: the plan's sessions bound is
+not met at the measured rate; the measurement and the bound are owned by the hand-off's
+SIZE line, never restated here. Met when two hand-offs in a row read 5 or more, or a
+RULING re-sizes the plan.
+
 ## Wave table
 
 | Wave | Group | Slice | Item | Class | New files | Landing files | Hub text owed | Lane scope | Milestone | Entry conditions | chain | track |

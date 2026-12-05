@@ -1364,9 +1364,16 @@ still holds the previous kit for the matching step.
    docstring, the measured kit codes in `pyproject.toml`, and a FLEET-COMMON re-embed in
    `CLAUDE.md`.
 4. `python tools/kit_pin_subset.py`: stops on the first pin red in about a minute.
-   `tests/test_mypy_gate.py` is not in it (the tool's docstring has the measurement), so step 5
+   `tests/test_mypy_gate.py` is not in it (the tool's docstring has the measurement), so step 6
    is what grades step 3's `pyproject.toml` codes.
-5. The whole suite through `fleet_suite_gate.py`, then the commit, all of it one adoption commit.
+5. The targeted gate run, BEFORE the whole suite is queued (CS-W49-5): with the `.venv`
+   interpreter first on `PATH`, `python -m pytest tests/test_precommit_gate.py
+   tests/test_claude_hook.py tests/test_hook_toolchain.py tests/test_hook_interpreter_ladder.py`.
+   A red is diagnosed and fixed first - CS-1447's ruff pick is the known cause - and its
+   cause recorded. The adoption ANSWER names this run's result before the suite starts.
+   Why: the v35 whole suite waited about 25 minutes, ran 1,845 s and came back red in
+   areas the kit does not touch.
+6. The whole suite through `fleet_suite_gate.py`, then the commit, all of it one adoption commit.
 
 ## 13. Runbook: cutting a milestone tag
 
