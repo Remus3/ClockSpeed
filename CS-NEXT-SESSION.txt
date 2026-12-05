@@ -28,21 +28,22 @@ THE ORDERS - moon_sync_inbox: the MAIN orders THE 159 BASE lists at lines 20-21 
   (kit v32), -2005, -2145, 2026-11-27-1618 (kit v33), the -2239 FIX, 2026-11-29-1415 (W48), -1512, -1808 (kit v34)
   and 2026-12-03-1915 (kit v35), each ANSWERED.
 THE KEPT REFS - the branches THE 159 BASE lists at lines 22-23, the a232 agent branch (CS-1358, unlanded; its name
-  starts worktree-agent-a232), cs-1358-rebased (its s165 rebase), s165-done-rules (on main by patch), the live
+  starts worktree-agent-a232), cs-1358-rebased (its s165 rebase), the live
   branches of a worktree removed in sessions 160 to 164 (worktree-agent-a4ae, -a8b1), and from session 166 (4-char
-  prefixes, each unique): a7d5 (CS-454.2's candidate, KEEP), ac9c (CS-909's commit, KEEP), a7b3, a684, a87e (builders
-  whose work landed) and w2g1-r1. NEVER `git branch -D`; classify by content. Retired s165 (CS-1449): every ref
-  under refs/archive/s165/ (47) is the kept ref of its branch.
+  prefixes, each unique): a7d5 (CS-454.2's candidate, KEEP), ac9c (CS-909's commit, KEEP), a7b3 (a builder
+  whose work landed). NEVER `git branch -D`; classify by content. Retired s165 (CS-1449): every ref
+  under refs/archive/s165/ (47) is the kept ref of its branch. Retired s167 (MAIN W49 ORDER, CS-W49-1): s165-done-rules,
+  w2g1-r1, a684, a87e - each kept as refs/archive/s167/<name>, read back equal.
 
 W49 LEFT (MAIN ORDER 2026-12-04 2105, verified; file both as ROADMAP rows with leaf sections):
-- CS-W49-4: one order run per note label in 24 h. Candidate db00f282 on branch
-  worktree-agent-a46d36471fad3bbab was REFUTED three times; the last rebuttal was that an
+- CS-W49-4: one order run per note label in 24 h. Candidate: the tip of branch
+  worktree-agent-a46d (4-char prefix), unpublished, was REFUTED three times; the last rebuttal was that an
   unseen non-order note behind an already-run order is suppressed. Any rule safe against
   all three rebuttals reduces to the existing duplicate check, so first measure WHY the v34
   note re-ran four times (seen digests not recorded on a failed or unacked run?), then fix
   that cause.
-- CS-W49-6: the scratch sweep sidecar. Candidate 04278d9d on branch
-  worktree-agent-ad1e92afb4caa72d9 was REFUTED: with no session id in the environment, the
+- CS-W49-6: the scratch sweep sidecar. Candidate: the tip of branch
+  worktree-agent-ad1e (4-char prefix), unpublished, was REFUTED: with no session id in the environment, the
   sidecar is trusted unchecked, so a sweep can recycle another session's scratchpad. The
   kit stale() half was upheld. Still needed: pin the sidecar to the temp session tree and
   its own session, plus a session-start call (a hook in the frozen .claude/settings.json

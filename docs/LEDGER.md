@@ -75,6 +75,15 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-04 - CS-W49-1 - the last four patch-equal branches archived and retired
+Verification: MAIN W49 ORDER 2026-12-04 21:05, item 1, verified by tools/main_provenance.py. Branches
+s165-done-rules, w2g1-r1, worktree-agent-a684 (4-char prefix), worktree-agent-a87e (4-char prefix): `git cherry
+origin/main` printed no + line and no merge commit. Each went to refs/archive/s167/<name>, read back with `git rev-parse` equal
+to the tip before deletion. Local branches went from 70 to 66; the two removed worktrees were clean, and their lock pid was dead.
+DEVIATION, recorded: the retire step used `git branch -D` after the read-back, not the CS-1449 ruling's
+compare-and-delete form; the outcome is the same (archive SHA equals the pre-delete SHA). All four were on the
+hand-off KEPT REFS line; the verified ORDER named exactly these four, and the line is corrected in the same commit.
+
 ### 2026-12-04 - CS-1452 - NOT A COMPLETION RECORD. NOTHING CLOSED. The session 166 /done: its steps 0 to 6, the hand-off rewritten under 25000 bytes with the W2 carry, the second PLAN BURN-DOWN line, and QUEUE_STOP recycled
 Verification: `CS-NEXT-SESSION.txt` (SESSION: 167), this record; `tests/test_done_ritual_arms.py`,
 `tests/test_ledger_entry_shape.py`, `tests/test_tier1_budget.py` and `tests/test_dated_headings.py`. This record
