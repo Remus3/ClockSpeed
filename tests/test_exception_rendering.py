@@ -341,7 +341,7 @@ VENDORED_RENDER_RESIDUALS = {
         "above, and the missing-file reason names the command, not the path. "
         "Reversed as the row above."
     ),
-    ("ops/fleet_kit/fleet_headless.py", "str(exc)", 3776): (
+    ("ops/fleet_kit/fleet_headless.py", "str(exc)", 3780): (
         "CS-1330, FLEET item 11 - the `route set` command line prints a Refused "
         "from write_route() as its JSON error; an OSError there prints its class "
         "name only. MEASURED on the v20.1 bytes: the refusals are the "
@@ -358,7 +358,7 @@ VENDORED_RENDER_RESIDUALS = {
         "name, as the route CLI beside it does. Reversed by a kit version that "
         "renders a field, or by any caller in this tree."
     ),
-    ("ops/fleet_kit/fleet_headless.py", "str(exc)", 3834): (
+    ("ops/fleet_kit/fleet_headless.py", "str(exc)", 3838): (
         "CS-1282, FLEET item 11 - the kit's command-line entry, main(), renders "
         "a Refused whole into its one JSON stdout line. Reported to MAIN as kit "
         "defect 5 and REJECTED in kit version 11's ORDER (CS-1287): with the "
@@ -380,7 +380,7 @@ VENDORED_RENDER_RESIDUALS = {
         "stop-sentinel entry exactly as this tree's own ops/stop_sentinels.json "
         "declares it - relative paths, echoed back."
     ),
-    ("ops/fleet_kit/fleet_headless.py", "str(sentinel_exc)", 3423): (
+    ("ops/fleet_kit/fleet_headless.py", "str(sentinel_exc)", 3427): (
         "Kit v23 rollout, FLEET item 11 - kit v21 (CS 2356 item 5) gives spawn()'s "
         "stop-sentinel refusal its own re-raise site: a Refused from "
         "stop_sentinel_hit() is re-raised with code halted and its message. "
@@ -399,7 +399,7 @@ VENDORED_RENDER_RESIDUALS = {
         "a directory, no credentials file) - no message names the path. "
         "Reversed as the fallback row."
     ),
-    ("ops/fleet_kit/fleet_headless.py", "str(exc)", 3794): (
+    ("ops/fleet_kit/fleet_headless.py", "str(exc)", 3798): (
         "Kit v26 rollout, FLEET item 11 - the new `budget show` / `budget reset` "
         "command line prints a Refused as its JSON refusal, cut to 200 "
         "characters. MEASURED on the v26 bytes: the refusals are budget_reset's "
@@ -415,7 +415,7 @@ VENDORED_RENDER_RESIDUALS = {
         "stdin echoed back to that caller. Reversed if a ChecklistError is "
         "found rendering text the caller did not supply."
     ),
-    ("ops/fleet_kit/fleet_gitlock.py", "str(exc)", 562): (
+    ("ops/fleet_kit/fleet_gitlock.py", "str(exc)", 820): (
         "CS-1290, FLEET item 11 - the git lock's command-line entry, main(), "
         "writes a LockRefused whole to stderr before exit 3. MEASURED on the v13, v14 "
         "and v17 bytes: every LockRefused it raises is a kit literal, an integer (a "
@@ -426,10 +426,12 @@ VENDORED_RENDER_RESIDUALS = {
         "merge-sweep refusal renders its path through the same rel_in. Reversed "
         "if a LockRefused is found rendering an absolute path or text the "
         "caller did not supply. The line moved 494 -> 549 on the v17 bytes "
-        "(CS-1310) and 549 -> 562 on the v19 bytes (CS-1330), whose two "
-        "changed usage refusals are kit literals."
+        "(CS-1310), 549 -> 562 on the v19 bytes (CS-1330), whose two "
+        "changed usage refusals are kit literals, and 562 -> 820 on the v37 "
+        "bytes (index snapshot, owner-shape and rewrite-verb refusals, all "
+        "kit literals)."
     ),
-    ("ops/fleet_kit/fleet_suite_gate.py", "str(exc)", 1777): (
+    ("ops/fleet_kit/fleet_suite_gate.py", "str(exc)", 1778): (
         "CS-1290, FLEET item 11 - the suite gate's command-line entry, main(), "
         "writes a GateRefused whole to stderr before exit 3. MEASURED on the v13 to v15 "
         "bytes: every GateRefused it raises is a kit literal, an integer (a "

@@ -320,12 +320,12 @@ EXEMPTION_REASON_MINIMUM: Final = 40
 # call where a kit wrapper hands over to the command it exists to wrap, and that
 # command's duration is the caller's to bound, never the wrapper's.
 EXEMPTIONS: Final[dict[tuple[str, str, str, int], str]] = {
-    ("ops/fleet_kit/fleet_gitlock.py", "run", "subprocess.run", 542): (
+    ("ops/fleet_kit/fleet_gitlock.py", "run", "subprocess.run", 754): (
         "VENDORED kit v13-v23 git lock: runs the caller's git commit or git push"
         " inside the lock, and a push runs this tree's pre-push whole suite for"
         " tens of minutes; a wrapper timeout would kill a healthy push mid-hook."
     ),
-    ("ops/fleet_kit/fleet_suite_gate.py", "default_runner", "subprocess.Popen", 1713): (
+    ("ops/fleet_kit/fleet_suite_gate.py", "default_runner", "subprocess.Popen", 1714): (
         "VENDORED kit v13-v30 suite gate: runs the caller's WHOLE test suite inside a"
         " machine-wide slot (v18: a Popen waited on while its commit peak is"
         " sampled); the suite's own length is the caller's to bound, and the"
