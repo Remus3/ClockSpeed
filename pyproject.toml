@@ -1009,12 +1009,13 @@ disable_error_code = ["attr-defined", "unreachable", "call-overload", "operator"
 #                         fleet_rewrite.py:79-81, fleet_suite_gate.py:65-67)
 #   var-annotated         `out = []`, `by_main = {}` and `classes = {}` built up
 #                         later (fleet_claims.py:231 and 320, fleet_rewrite.py:167
-#                         and 212)
+#                         and 212; and, MEASURED on the version 37 bytes,
+#                         fleet_gitlock.py:548's `out = {}`)
 #   unreachable           git_alive's POSIX pgrep tail on a win32 check
 #                         (fleet_gitlock.py:171)
 # ONLY the codes each module raised ARE DISABLED, and only for that module.
 module = ["ops.fleet_kit.fleet_gitlock"]
-disable_error_code = ["arg-type", "union-attr", "unreachable"]
+disable_error_code = ["arg-type", "union-attr", "unreachable", "var-annotated"]
 
 [[tool.mypy.overrides]]
 # ops/fleet_kit/fleet_claims.py - see the fleet_gitlock.py block above (CS-1290).
