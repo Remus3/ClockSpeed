@@ -362,9 +362,26 @@ def _leading_text(node: ast.expr) -> str:
     return ""
 
 
-def _raised_messages(tree: ast.Module, exception: str) -> list[str]:
+def _template_text(node: ast.expr) -> str:
+    """A message expression as a ``str.format`` template, each placeholder ``{}``.
+
+    Kit v37 turned the suite gate's foreign-edit refusal from ``"...{} ...".format``
+    into an f-string, whose literal text no longer leads the expression whole.
+    """
+    if isinstance(node, ast.JoinedStr):
+        return "".join(
+            value.value
+            if isinstance(value, ast.Constant) and isinstance(value.value, str)
+            else "{}"
+            for value in node.values
+        )
+    return _leading_text(node)
+
+
+def _raised_messages(tree: ast.Module, exception: str, *, template: bool = False) -> list[str]:
+    render = _template_text if template else _leading_text
     return [
-        _leading_text(node.exc.args[0])
+        render(node.exc.args[0])
         for node in ast.walk(tree)
         if isinstance(node, ast.Raise)
         and isinstance(node.exc, ast.Call)
@@ -714,11 +731,14 @@ def _classify(log: str, roles: dict[str, list[re.Pattern[str]]]) -> str:
 def _real_lines() -> dict[str, str]:
     """One line per role exactly as the kit and the hook print it."""
     gate = _raised_messages(ast.parse(_text(SUITE_GATE)), "GateRefused")
+    gate_templates = _raised_messages(ast.parse(_text(SUITE_GATE)), "GateRefused", template=True)
     lock = _raised_messages(ast.parse(_text(GIT_LOCK)), "LockRefused")
     no_report = re.search(r'die "(pytest wrote no report[^"]*)"', _text(PRE_PUSH))
     return {
         "timeout": next((m for m in gate if "no suite slot free" in m), "") + "3600s",
-        "foreign": next((m for m in gate if "uncommitted edits" in m), "").format("tests"),
+        "foreign": next((m for m in gate_templates if "uncommitted edits" in m), "").format(
+            "tests"
+        ),
         "noreport": "clockspeed pre-push: " + (no_report.group(1) if no_report else ""),
         "lock": next((m for m in lock if "lock still held" in m), "") + "600s",
         "hook": "clockspeed pre-push: BLOCKED (pytest exit 1). Nothing was pushed.",
@@ -825,7 +845,7 @@ def test_measure_skips_a_refusal_line() -> None:
 
 def test_the_suite_gate_facts_hold() -> None:
     tree = ast.parse(_text(SUITE_GATE))
-    messages = _raised_messages(tree, "GateRefused")
+    messages = _raised_messages(tree, "GateRefused", template=True)
 
     assert isinstance(_module_constant(tree, "WAIT_S"), (int, float))
     assert _handler_returns(tree, "main", "GateRefused") == {3}
