@@ -1105,3 +1105,25 @@ Source: MAIN ORDER 2026-11-29 14:15, item CS-3. Class: process. Clause 1 landed;
 ### Filed 2026-11-29 by the MAIN W48 ORDER drive
 
 Source: MAIN ORDER 2026-11-29 14:15, item CS-4. Class: process. Not started: the write to `.claude/commands/done.md` was denied in the headless drive.
+
+## CS-1454
+
+### Acceptance
+
+1. `pyproject.toml` carries the interim `"ops/fleet_kit/**"` per-file-ignores entry holding only the measured v37 codes ARG001, D301, PLR0915 and RUF021, and `python -m ruff check .` exits 0 on the v37 tree (landed in the W50 drive).
+2. The kit v38 adoption commit deletes that entry, and `python -m ruff check .` still exits 0 without it.
+
+### Filed 2026-12-13 by the MAIN W50 ORDER drive
+
+Source: MAIN ORDER 2026-12-13 15:46, item W50-CS-2. Class: process. Clause 1 landed; clause 2 waits on kit v38.
+
+## CS-1455
+
+### Acceptance
+
+1. `docs/OPERATIONS.md` section 12.7 step 7 names `python -m ruff check .` and `python -m ruff format --check .` as run before an adoption commit is pushed (landed in the W50 drive).
+2. The v38 adoption commit body or its ledger entry names both passes.
+
+### Filed 2026-12-13 by the MAIN W50 ORDER drive
+
+Source: MAIN ORDER 2026-12-13 15:46, item W50-CS-3. Class: process. Clause 1 landed; clause 2 waits on kit v38.

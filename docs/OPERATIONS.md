@@ -1374,6 +1374,12 @@ still holds the previous kit for the matching step.
    Why: the v35 whole suite waited about 25 minutes, ran 1,845 s and came back red in
    areas the kit does not touch.
 6. The whole suite through `fleet_suite_gate.py`, then the commit, all of it one adoption commit.
+7. Before the adoption commit is pushed, CI's two ruff steps locally with the `.venv`
+   interpreter: `python -m ruff check .` and `python -m ruff format --check .`, both exit 0
+   (CS-1455, MAIN W50 ORDER item W50-CS-3). The commit body or the adoption's ledger entry
+   names both results. At version 38, step 3 also deletes the interim `"ops/fleet_kit/**"`
+   entry in `pyproject.toml` (CS-1454) and this step proves the kit is clean without it.
+   Why: the v37 adoption pushed six kit findings that turned tier1 red.
 
 ## 13. Runbook: cutting a milestone tag
 

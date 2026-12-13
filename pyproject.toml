@@ -534,6 +534,18 @@ ignore = [
   "PLR0913", "PLR0917", "PLR2004", "PTH105", "PTH123", "RUF100",
 ]
 
+# INTERIM, KIT VERSION 37 ONLY (CS-1454, MAIN W50 ORDER item W50-CS-2). The v37
+# bytes brought six findings the per-file entries above do not cover, and tier1's
+# `ruff check .` went red on them. MEASURED on the v37 bytes, 2026-12-13:
+#   ARG001   fleet_gitlock.py (gitdir) and fleet_headless.py (budget)
+#   D301     backslashes in fleet_headless.py's module and fleet_inbox.py docstrings
+#   PLR0915  a 51-statement function in fleet_lanes.py
+#   RUF021   an unparenthesised and/or chain in fleet_headless.py
+# This is the one glob the "one path, never a glob" rule above admits, and only
+# because MAIN ordered it with a stated end: kit version 38 is ruff-clean, and
+# the v38 adoption commit DELETES this entry (docs/OPERATIONS.md section 12.7).
+"ops/fleet_kit/**" = ["ARG001", "D301", "PLR0915", "RUF021"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["clockspeed"]
 
