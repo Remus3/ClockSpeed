@@ -347,7 +347,7 @@ VENDORED_RENDER_RESIDUALS = {
         "name only. MEASURED on the v20.1 bytes: the refusals are the "
         "route-invalid kit literals of the rows above. Reversed as those rows."
     ),
-    ("ops/fleet_kit/fleet_lanes.py", "str(exc)", 2043): (
+    ("ops/fleet_kit/fleet_lanes.py", "str(exc)", 2108): (
         "CS-1330, FLEET item 11 - kit v20's LANE-95 command line, main(), prints "
         "a ValueError or an OSError from checkpoint() / resume_point() as its "
         "JSON error, cut to 200 characters. THIS ONE CAN CARRY A PATH: an "
@@ -445,7 +445,7 @@ VENDORED_RENDER_RESIDUALS = {
         "command word - an absolute word is never checked, so never echoed - "
         "and v19 to v20.1 add no GateRefused."
     ),
-    ("ops/fleet_kit/fleet_rewrite.py", "str(exc)", 766): (
+    ("ops/fleet_kit/fleet_rewrite.py", "str(exc)", 765): (
         "CS-1290, FLEET item 11 - the rewrite helper's command-line entry, "
         "main(), writes a Refused whole to stderr before exit 3. MEASURED on the "
         "v13 and v14 bytes: every Refused it raises is a kit literal, an integer (an "

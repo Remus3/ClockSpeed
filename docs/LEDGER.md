@@ -75,6 +75,18 @@ machine-checked artifact that produces it.
 
 ## Entries
 
+### 2026-12-14 - CS-1455 - CI's two ruff steps ran and passed before the kit v38 adoption push
+Verification: `docs/OPERATIONS.md` section 12.7 step 7; the v38 adoption commit (subject `chore(kit,CS-1454,CS-1455):
+adopt fleet kit v38`). On the v38 tree with the .venv interpreter: `python -m ruff check .` exit 0 (All checks passed)
+and `python -m ruff format --check .` exit 0 (478 files already formatted). Gated by `tests/test_precommit_gate.py`.
+
+### 2026-12-14 - CS-1454 - the interim ops/fleet_kit/** ruff ignore deleted in the kit v38 adoption commit
+Verification: `pyproject.toml` [tool.ruff.lint.per-file-ignores] holds no `"ops/fleet_kit/**"` entry; `python -m ruff
+check .` exit 0 without it. The four codes it held still fire on the v38 bytes under this tree's selection and moved to
+exact-path entries (ARG001 fleet_gitlock and fleet_headless; D301 fleet_headless and fleet_inbox; PLR0915 fleet_lanes;
+RUF021 fleet_headless and fleet_claims); every kit entry was re-measured to exactly its firing codes. Test:
+`tests/test_precommit_gate.py`, `tests/test_fleet_kit.py::test_fleet_kit_conformance`.
+
 ### 2026-12-04 - CS-W49-1 - the last four patch-equal branches archived and retired
 Verification: MAIN W49 ORDER 2026-12-04 21:05, item 1, verified by tools/main_provenance.py. Branches
 s165-done-rules, w2g1-r1, worktree-agent-a684 (4-char prefix), worktree-agent-a87e (4-char prefix): `git cherry

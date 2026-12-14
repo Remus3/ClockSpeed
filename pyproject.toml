@@ -366,9 +366,9 @@ ignore = [
 # Version 30 (MEASURED on its bytes): RUF100 - five `noqa: BLE001` comments in
 # the pinned-proxy probe and the drive RAM and suite-gate reads, a rule this file does not select.
 "ops/fleet_kit/fleet_headless.py" = [
-  "A001", "A002", "D102", "D103", "D107", "D205", "D209", "D403", "D415", "FURB167", "N818",
-  "PLC0415", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "PLW1510", "RUF100",
-  "SLF001",
+  "A001", "A002", "ARG001", "D102", "D103", "D107", "D205", "D209", "D301", "D403",
+  "D415", "N818", "PLC0415", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004",
+  "RUF021", "RUF100", "SLF001",
 ]
 
 # THE SIX PYTHON MODULES FLEET-KIT VERSION 9 ADDED (CS-1272), vendored and pinned
@@ -401,27 +401,28 @@ ignore = [
 # hook, which must never block), FURB167 (fleet_inbox.py spells re.M), PERF401
 # and RUF023 (fleet_inbox.py's loop append and unsorted __slots__), SLF001
 # (fleet_watch.py's own module-level helpers reach its class's private methods).
-"ops/fleet_kit/fleet_checklist.py" = ["D102", "D107", "D205", "D209", "PLC0415", "PLR2004"]
+"ops/fleet_kit/fleet_checklist.py" = [
+  "D102", "D107", "D205", "D209", "PLC0415", "PLR2004",
+]
 # Version 23 (CS-1354, MEASURED on its bytes) adds the v22 worktree reap:
 # FURB188 PTH100 PTH104 RUF005 in the porcelain parser and the rename probe, and
 # PLR0915 for main() with its reap subcommand. Version 26 (MEASURED on its
 # bytes) adds PTH112 - the ORPHANED-folder check spells os.path.isdir.
 "ops/fleet_kit/fleet_done.py" = [
-  "D103", "D205", "D209", "FURB167", "FURB188", "PLC0415", "PLR0911", "PLR0912",
-  "PLR0915", "PLR2004", "PLW1510", "PTH100", "PTH104", "PTH105", "PTH109", "PTH112",
-  "RUF005", "RUF100", "S110", "UP017", "UP032",
+  "D103", "D205", "D209", "E501", "PLC0415", "PLR0911", "PLR0912", "PLR0915", "PLR2004",
+  "PTH100", "PTH104", "PTH105", "PTH109", "PTH112", "RUF005",
 ]
 "ops/fleet_kit/fleet_inbox.py" = [
-  "D101", "D102", "D103", "D105", "D107", "D205", "D209", "D403", "FURB167", "N818",
-  "PERF401", "PLC0415", "PLR0911", "PLR2004", "PTH105", "PTH109", "RUF023", "UP017",
+  "D101", "D102", "D103", "D105", "D107", "D205", "D209", "D301", "D403", "N818",
+  "PERF401", "PLC0415", "PLR0911", "PLR2004", "PTH105", "PTH109",
 ]
 # Version 30 (MEASURED on its bytes): fleet_lanes.py adds S110 - lane_model()'s
 # best-effort try/except/pass: an unreadable lane_model key names no model.
 "ops/fleet_kit/fleet_lanes.py" = [
   "D103", "D205", "D209", "D403", "N818", "PLC0415", "PLR0911", "PLR0912", "PLR0913",
-  "PLR2004", "PLW1510", "RUF100", "S110",
+  "PLR0915", "PLR2004", "PLW2901", "RUF100",
 ]
-"ops/fleet_kit/fleet_secrets.py" = ["D105", "D107", "D205", "D209", "N818", "PLW1510"]
+"ops/fleet_kit/fleet_secrets.py" = ["D105", "D107", "D205", "D209", "N818"]
 "ops/fleet_kit/fleet_watch.py" = [
   "ARG002", "D102", "D107", "D205", "D209", "N818", "PLC0415", "PLR0911", "PLR0913",
   "PLR2004", "SLF001",
@@ -434,7 +435,7 @@ ignore = [
 #   D103     its five public functions carry no docstring of their own
 #   PTH109   project_root's os.getcwd(), upstream's spelling
 #   PTH123   log()'s builtin open() in append mode
-"ops/fleet_kit/fleet_subagent_first.py" = ["D103", "PTH109", "PTH123"]
+"ops/fleet_kit/fleet_subagent_first.py" = ["D103", "PTH109", "PTH123", "RUF100"]
 
 # THE SIX PYTHON MODULES FLEET-KIT VERSIONS 12 AND 13 ADDED (CS-1290), vendored
 # here at version 13 and pinned exactly as the modules above are: one exact
@@ -476,17 +477,16 @@ ignore = [
 #   UP032    .format() calls
 #   ARG001   fleet_claims.py claim_shell keeps its cwd parameter (kit v24 KIT-CLAIMS-CWD)
 "ops/fleet_kit/fleet_claims.py" = [
-  "ARG001", "B007", "D103", "D205", "D209", "D403", "E501", "FURB167", "FURB188", "PERF102",
-  "PLC0415", "PLR0911", "PLR0912", "PLR2004", "PTH100", "PTH109", "PTH111", "PTH123",
-  "RUF100", "SIM114", "UP032",
+  "ARG001", "D103", "D205", "D209", "D403", "E501", "PLC0415", "PLR0911", "PLR0912",
+  "PLR2004", "PTH100", "PTH109", "PTH111", "PTH123", "RUF021", "RUF100",
 ]
 "ops/fleet_kit/fleet_gitlock.py" = [
-  "D103", "D205", "D209", "D403", "E501", "N818", "PLC0415", "PLR0911", "PLR0913", "PLR2004",
-  "PLW1510", "PTH109", "PTH123", "RUF059", "SLF001", "UP032",
+  "ARG001", "D103", "D205", "D209", "D403", "E501", "N818", "PLC0415", "PLR0911",
+  "PLR0913", "PLR2004", "PTH109", "PTH123", "SLF001",
 ]
 "ops/fleet_kit/fleet_identity.py" = [
-  "B905", "D103", "D205", "D209", "D301", "D403", "E501", "FURB167", "PERF401", "PLR0911",
-  "PLR2004", "PLW1510", "PLW2901", "PTH109", "PTH123", "UP032",
+  "B905", "D103", "D205", "D209", "D301", "D403", "E501", "PERF401", "PLR0911",
+  "PLR2004", "PLW2901", "PTH109", "PTH123",
 ]
 # Version 32 (MEASURED on its bytes): fleet_identity.py adds PLR0911 (main()'s
 # return ladder, which gains the ci-check subcommand).
@@ -496,14 +496,13 @@ ignore = [
 # Version 30 (MEASURED on its bytes): fleet_rewrite.py adds PLR2004 (a literal 2
 # in the ref-line split) and PTH101 and PTH118 (rehearse's os.chmod(os.path.join(...))).
 "ops/fleet_kit/fleet_rewrite.py" = [
-  "D103", "D205", "D209", "D403", "E501", "FURB188", "N818", "PLR0912", "PLR2004",
-  "PLW1510", "PTH101", "PTH118", "PTH123", "RUF059", "SLF001", "UP032",
+  "D103", "D205", "D209", "D403", "E501", "N818", "PLR0912", "PLR2004", "PTH101",
+  "PTH118", "PTH123", "SLF001",
 ]
 "ops/fleet_kit/fleet_suite_gate.py" = [
-  "D102", "D103", "D105", "D107", "D205", "D209", "D301", "E501", "FURB167", "I001",
-  "N818", "PLC0415", "PLR0912", "PLR0913", "PLR0915", "PLR1714", "PLR2004", "PLW1510",
-  "PLW2901", "PTH100", "PTH105", "PTH109", "PTH117", "PTH123", "RET504", "RUF100",
-  "UP032",
+  "D102", "D103", "D105", "D107", "D205", "D209", "D301", "N818", "PLC0415", "PLR0912",
+  "PLR0913", "PLR0915", "PLR1714", "PLR2004", "PLW2901", "PTH100", "PTH105", "PTH109",
+  "PTH117", "PTH123", "RET504", "RUF100",
 ]
 # Version 20 patch 1 (CS-1330, MEASURED on its bytes): fleet_suite_gate.py adds
 # PTH105 (an os.replace); fleet_test_guard.py adds D205 and D209 (two fixture
@@ -511,7 +510,7 @@ ignore = [
 # (CS-1354, MEASURED on its bytes): fleet_suite_gate.py adds D102 (the CPU
 # sampler's methods), PLR0912 and PLR0915 (acquire() and run() with the v21 slot,
 # memory and CPU admission) and PLW2901 (cmd_label() normalising each word).
-"ops/fleet_kit/fleet_test_guard.py" = ["D205", "D209", "PLC0415", "PT022", "RUF100"]
+"ops/fleet_kit/fleet_test_guard.py" = ["D205", "D209", "PLC0415", "RUF100"]
 
 # THE ONE PYTHON MODULE FLEET-KIT VERSION 19 ADDED (CS-1330), the STATUS BOARD
 # renderer of FLEET-COMMON item 18, vendored and pinned exactly as the modules
@@ -530,21 +529,23 @@ ignore = [
 # (MEASURED on its bytes) adds PLR0912 (build() with the 20-row overflow)
 # and PLR0913 and PLR0917 (render()'s nine parameters).
 "ops/fleet_kit/fleet_board.py" = [
-  "C420", "D103", "D205", "D209", "E501", "FURB167", "PERF401", "PLC0415", "PLR0912",
-  "PLR0913", "PLR0917", "PLR2004", "PTH105", "PTH123", "RUF100",
+  "C420", "D103", "D205", "D209", "E501", "PERF401", "PLC0415", "PLR0912", "PLR0913",
+  "PLR2004", "PTH105", "PTH123", "RUF100",
 ]
 
-# INTERIM, KIT VERSION 37 ONLY (CS-1454, MAIN W50 ORDER item W50-CS-2). The v37
-# bytes brought six findings the per-file entries above do not cover, and tier1's
-# `ruff check .` went red on them. MEASURED on the v37 bytes, 2026-12-13:
-#   ARG001   fleet_gitlock.py (gitdir) and fleet_headless.py (budget)
-#   D301     backslashes in fleet_headless.py's module and fleet_inbox.py docstrings
-#   PLR0915  a 51-statement function in fleet_lanes.py
-#   RUF021   an unparenthesised and/or chain in fleet_headless.py
-# This is the one glob the "one path, never a glob" rule above admits, and only
-# because MAIN ordered it with a stated end: kit version 38 is ruff-clean, and
-# the v38 adoption commit DELETES this entry (docs/OPERATIONS.md section 12.7).
-"ops/fleet_kit/**" = ["ARG001", "D301", "PLR0915", "RUF021"]
+# KIT VERSION 38 RE-MEASURE (CS-1454, MAIN v38 ORDER section 6). Every
+# "ops/fleet_kit/<file>" entry above now holds EXACTLY the codes MEASURED firing
+# on the v38 bytes (`ruff check ops/fleet_kit` with every kit entry removed,
+# 2026-12-14); the history in each entry's own comment is superseded where it
+# names a code no longer listed. v38 made the kit clean under ruff's defaults, so
+# the default-family codes (UP032, UP017, FURB167, FURB188, PLW1510, RUF059, S110,
+# B007, PERF102, SIM114, RUF023, I001, PT022, PLR0917 and the like) are gone. This
+# tree's stricter selection (D, PTH, PL, ARG, N, E501, RUF ...) still fires on kit
+# code MAIN does not change for style, so those codes stay. The v37 interim glob
+# "ops/fleet_kit/**" is DELETED; its four codes still fire on v38 and moved to
+# exact-path entries: ARG001 (fleet_gitlock, fleet_headless), D301
+# (fleet_headless, fleet_inbox), PLR0915 (fleet_lanes), RUF021 (fleet_headless,
+# fleet_claims).
 
 [tool.ruff.lint.isort]
 known-first-party = ["clockspeed"]
@@ -1031,8 +1032,11 @@ disable_error_code = ["arg-type", "union-attr", "unreachable", "var-annotated"]
 
 [[tool.mypy.overrides]]
 # ops/fleet_kit/fleet_claims.py - see the fleet_gitlock.py block above (CS-1290).
+# MEASURED on the version 38 bytes by a bare `python -m mypy`: union-attr at
+# fleet_claims.py:1249, the claims deny log's `ti.get("command")` on a value typed
+# `... | None` and not narrowed (MAIN v38 ORDER section 3 d).
 module = ["ops.fleet_kit.fleet_claims"]
-disable_error_code = ["var-annotated"]
+disable_error_code = ["union-attr", "var-annotated"]
 
 [[tool.mypy.overrides]]
 # ops/fleet_kit/fleet_rewrite.py - see the fleet_gitlock.py block above (CS-1290).

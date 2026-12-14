@@ -331,13 +331,13 @@ EXEMPTIONS: Final[dict[tuple[str, str, str, int], str]] = {
         " sampled); the suite's own length is the caller's to bound, and the"
         " gate's own wait for a slot is already bounded (exit 3)."
     ),
-    ("ops/fleet_kit/fleet_rewrite.py", "rehearse", "subprocess.run", 619): (
+    ("ops/fleet_kit/fleet_rewrite.py", "rehearse", "subprocess.run", 618): (
         "VENDORED kit v29-v30 rewrite helper: `rehearse` runs git filter-repo over"
         " the planned history in a scratch bare repo under the state dir, never the"
         " real store; it is the same whole-history pass `run` makes, so its length"
         " scales with the history, and nothing in this tree runs it."
     ),
-    ("ops/fleet_kit/fleet_rewrite.py", "run", "subprocess.run", 675): (
+    ("ops/fleet_kit/fleet_rewrite.py", "run", "subprocess.run", 674): (
         "VENDORED kit v13-v30 rewrite helper: runs git filter-repo over the whole"
         " history on the operator's explicit confirm; nothing in this tree runs"
         " it, and killing a rewrite mid-way is the damage the bundle guards."

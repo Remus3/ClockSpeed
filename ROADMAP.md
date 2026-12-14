@@ -330,5 +330,3 @@ CS-1412 - the wave annex gives no writer order for a file several slices write, 
 CS-1414 - a new tracked file with no provenance row is found only by the wave's one push: name new files per slice and stamp them at each group landing - acceptance: in detail - tier: 2 - detail: `docs/item_notes.md`
 CS-1451 - MAIN W48 CS-3: a filing record's adversary pass runs after its first commit, so fixes land as same-day correction commits - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
 CS-1452 - MAIN W48 CS-4: no /done line burns the plan down; write units done of 501, units per session, sessions left - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
-CS-1454 - MAIN W50-CS-2: kit v37 findings turned tier1 ruff red; interim ops/fleet_kit/** ignore now, deleted in the v38 adoption commit - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
-CS-1455 - MAIN W50-CS-3: CI ruff check and format run locally before any kit adoption commit is pushed - acceptance: in detail - tier: 1 - detail: `docs/item_notes.md`
